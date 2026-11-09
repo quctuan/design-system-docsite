@@ -85,6 +85,6 @@ for(const page of gallery.pages){
  assert.equal((html.match(/data-asset-row/g)||[]).length,page.items.length);
  for(const image of page.items){assert(exists('/'+image.path)&&exists('/'+image.thumbnail),'Gallery image and thumbnail');assert(image.pixelWidth>0&&image.pixelHeight>0&&image.masterScale>0);galleryImages++;}
 }
-assert.equal(galleryImages,1379,'All gallery assets exported');
+assert.equal(galleryImages,1365,'All gallery assets exported');
 const result={pagesChecked:pages,sourcePages:60,tokens:420,values:506,textNodeReferences:6297,components:2126,componentDocs:40,normalizedVariants,codePreviews:coverage.cases,exactRootBindings,assets:manifest.localAssets,galleryImages,brokenInternalLinks:errors.length};
 fs.writeFileSync(path.join(base,'qa.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));

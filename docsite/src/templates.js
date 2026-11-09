@@ -551,10 +551,63 @@ export function previewBox(p,I,live){
 }
 export function componentPage(p,I){return renderMobileComponent(p,I,I.componentSpecs[p.source.pageId]);}
 function relatedCards(p,I){const all=I.pages.filter(x=>x.pageKind===p.pageKind),idx=all.indexOf(p);return `<div class="link-cards">${all.filter(x=>x!==p).slice(Math.max(0,idx-2),Math.max(0,idx-2)+4).map(x=>`<a href="${x.route}"><strong>${escape(x.displayName)}</strong><span>${escape(description(x).slice(0,110))}</span></a>`).join('')}</div>`;}
+function renderAssetCard(a,extraClass=''){
+ const baseW=Math.round(a.pixelWidth/a.masterScale),baseH=Math.round(a.pixelHeight/a.masterScale);
+ const isBanner=baseW>baseH*1.4;
+ const isPortrait=baseH>baseW*1.3;
+ const shapeClass=isBanner?'asset-card-banner':isPortrait?'asset-card-portrait':'asset-card-square';
+ return `<article class="asset-card ${shapeClass} ${extraClass}" data-asset-row data-name="${escape((a.name+' '+(a.subtitle||'')+' '+(a.category||'')).toLowerCase())}">
+  <a class="asset-image" href="/${a.path}" target="_blank" aria-label="Xem ${escape(a.name)}">
+   <img src="/${a.thumbnail||a.path}" width="${a.pixelWidth}" height="${a.pixelHeight}" alt="${escape(a.name)}" loading="lazy">
+  </a>
+  <div class="asset-card-body">
+   <div class="asset-card-title-row">
+    <h3>${escape(a.name)}</h3>
+    ${a.platform?`<span class="tag">${escape(a.platform)}</span>`:''}
+   </div>
+   ${a.subtitle?`<p class="asset-card-subtitle">${escape(a.subtitle)}</p>`:''}
+   <div class="asset-card-specs">
+    <span>${baseW} × ${baseH} px</span>
+    <span>·</span>
+    <span>${a.format==='jpg'?'JPG':'PNG'} @${a.masterScale}× (${a.pixelWidth} × ${a.pixelHeight})</span>
+   </div>
+   <div class="asset-card-actions">
+    ${sourceLink(a.id)}
+    <details class="asset-download" name="asset-download">
+     <summary>${icon('download',14)} Download ${icon('chevron',12)}</summary>
+     <div class="asset-download-menu">${[1,2,4].filter(s=>s<=a.masterScale).map(s=>`<button data-asset-download="${escape(a.id)}" data-scale="${s}"><span>${a.format==='jpg'?'JPG':'PNG'} ${s}×</span><span>${Math.round(a.pixelWidth*s/a.masterScale)} × ${Math.round(a.pixelHeight*s/a.masterScale)}</span></button>`).join('')}</div>
+    </details>
+   </div>
+  </div>
+ </article>`;
+}
+
 export function assetsPage(p,I){
  const items=I.assetGallery?.pages.find(g=>g.pageId===p.source.pageId)?.items||[];
- const labels={'Logo & App icon':'Logo và app icon của dự án.','Screenshots on Store':'Hình ảnh giới thiệu ứng dụng trên các cửa hàng.','Icons':'Thư viện icon của design system.','Illustrations':'Thư viện illustration của design system.'};
- return pageHeader(p.displayName,labels[p.displayName]||'Assets của design system.')+`<div class="asset-toolbar"><input type="search" data-asset-filter placeholder="Tìm ảnh…" aria-label="Tìm asset"><span class="meta" data-asset-count>${items.length} ảnh</span>${sourceLink(p.source.pageId,'Mở Figma')}</div>`+section('gallery','Gallery',`<div class="asset-gallery ${p.displayName==='Icons'?'icon-gallery':''}">${items.map(a=>`<article class="asset-card" data-asset-row data-name="${escape(a.name.toLowerCase())}"><a class="asset-image" href="/${a.path}" target="_blank" aria-label="Xem ${escape(a.name)}"><img src="/${a.thumbnail||a.path}" width="${a.pixelWidth}" height="${a.pixelHeight}" alt="${escape(a.name)}" loading="lazy"></a><div class="asset-card-body"><h3>${escape(a.name)}</h3><p class="meta">${Math.round(a.pixelWidth/a.masterScale)} × ${Math.round(a.pixelHeight/a.masterScale)}</p><div class="asset-card-actions">${sourceLink(a.id)}<details class="asset-download" name="asset-download"><summary>${icon('download',14)} Download ${icon('chevron',12)}</summary><div class="asset-download-menu">${[1,2,4].filter(s=>s<=a.masterScale).map(s=>`<button data-asset-download="${escape(a.id)}" data-scale="${s}"><span>${a.format==='jpg'?'JPG':'PNG'} ${s}×</span><span>${Math.round(a.pixelWidth*s/a.masterScale)} × ${Math.round(a.pixelHeight*s/a.masterScale)}</span></button>`).join('')}</div></details></div></div></article>`).join('')}</div><p class="asset-empty" hidden>Không tìm thấy ảnh.</p>`);
+ const labels={'Logo & App icon':'Hệ thống App Icon chuẩn của ứng dụng My VNPT trên iOS và Android theo các chủ đề Default, Lễ Quốc Khánh và Tết.','Screenshots on Store':'Bộ hình ảnh giới thiệu ứng dụng My VNPT chính thức trên App Store (iOS), Google Play (Android) và màn hình khởi động (Splash screen).','Icons':'Thư viện icon của design system.','Illustrations':'Thư viện illustration của design system.'};
+ const toolbar=`<div class="asset-toolbar"><input type="search" data-asset-filter placeholder="Tìm asset…" aria-label="Tìm asset"><span class="asset-count-badge" data-asset-count>${items.length} assets</span>${sourceLink(p.source.pageId,'Mở Figma')}</div>`;
+ if(p.source.pageId==='11647:32064'){
+  const groups=[
+   ['default','Default','Phiên bản App Icon mặc định cho iOS (Square) và Android (Round).',items.filter(x=>x.category==='Default')],
+   ['le-quoc-khanh','Lễ Quốc Khánh','Phiên bản App Icon sự kiện Lễ Quốc Khánh 2/9.',items.filter(x=>x.category==='Lễ Quốc Khánh')],
+   ['tet','Tết','Phiên bản App Icon sự kiện Tết Nguyên Đán.',items.filter(x=>x.category==='Tết')]
+  ];
+  return pageHeader(p.displayName,labels[p.displayName])+toolbar+
+   groups.map(([id,title,desc,list])=>section(id,title,`<p class="section-lead">${escape(desc)}</p><div class="asset-gallery logo-gallery">${list.map(a=>renderAssetCard(a,'logo-asset-card')).join('')}</div>`)).join('')+
+   `<p class="asset-empty" hidden>Không tìm thấy ảnh.</p>`;
+ }
+ if(p.source.pageId==='6144:2616'){
+  const iosItems=items.filter(x=>x.category==='App Store (iOS)');
+  const gpBanner=items.filter(x=>x.category==='Google Play (Android)'&&x.name.includes('Feature image'));
+  const gpScreens=items.filter(x=>x.category==='Google Play (Android)'&&!x.name.includes('Feature image'));
+  const splashItems=items.filter(x=>x.category==='Splash screen');
+  return pageHeader(p.displayName,labels[p.displayName])+toolbar+
+   section('app-store-ios','App Store (iOS · 1320 × 2868)',`<p class="section-lead">Bộ 7 màn hình giới thiệu ứng dụng My VNPT trên Apple App Store (tỉ lệ 6.9" Display · 1320 × 2868 px).</p><div class="asset-gallery store-portrait-gallery">${iosItems.map(a=>renderAssetCard(a,'store-asset-card')).join('')}</div>`)+
+   section('google-play-android','Google Play (Android · 1080 × 1920 & Feature Image)',`<p class="section-lead">Ảnh bìa Feature Image (1024 × 500 px) và bộ 7 màn hình giới thiệu ứng dụng trên Google Play Store (1080 × 1920 px · export @2x 2160 × 3840 px).</p>${gpBanner.length?`<div class="store-banner-wrap">${gpBanner.map(a=>renderAssetCard(a,'store-banner-card')).join('')}</div>`:''}<div class="asset-gallery store-portrait-gallery">${gpScreens.map(a=>renderAssetCard(a,'store-asset-card')).join('')}</div>`)+
+   section('splash-screen','Splash Screen & Motion Steps',`<p class="section-lead">Màn hình khởi động ứng dụng (375 × 812 px) và chuỗi 5 bước chuyển động giọt nước lan tỏa (393 × 852 px).</p><div class="asset-gallery store-splash-gallery">${splashItems.map(a=>renderAssetCard(a,'store-asset-card')).join('')}</div>`)+
+   `<p class="asset-empty" hidden>Không tìm thấy ảnh.</p>`;
+ }
+ return pageHeader(p.displayName,labels[p.displayName]||'Assets của design system.')+toolbar+section('gallery','Gallery',`<div class="asset-gallery ${p.displayName==='Icons'?'icon-gallery':''}">${items.map(a=>`<article class="asset-card" data-asset-row data-name="${escape(a.name.toLowerCase())}"><a class="asset-image" href="/${a.path}" target="_blank" aria-label="Xem ${escape(a.name)}"><img src="/${a.thumbnail||a.path}" width="${a.pixelWidth}" height="${a.pixelHeight}" alt="${escape(a.name)}" loading="lazy"></a><div class="asset-card-body"><h3>${escape(a.name)}</h3><p class="meta">${Math.round(a.pixelWidth/a.masterScale)} × ${Math.round(a.pixelHeight/a.masterScale)}</p><div class="asset-card-actions">${sourceLink(a.id)}<details class="asset-download" name="asset-download"><summary>${icon('download',14)} Download ${icon('chevron',12)}</summary><div class="asset-download-menu">${[1,2,4].filter(s=>s<=a.masterScale).map(s=>`<button data-asset-download="${escape(a.id)}" data-scale="${s}"><span>${a.format==='jpg'?'JPG':'PNG'} ${s}×</span><span>${Math.round(a.pixelWidth*s/a.masterScale)} × ${Math.round(a.pixelHeight*s/a.masterScale)}</span></button>`).join('')}</div></details></div></div></article>`).join('')}</div><p class="asset-empty" hidden>Không tìm thấy ảnh.</p>`);
 }
 export function sourcePage(p,I){
  if(p.group==='assets')return assetsPage(p,I);
@@ -563,6 +616,7 @@ export function sourcePage(p,I){
  if(p.pageKind==='index')body+=section('contents','Contents',`<div class="link-cards">${I.pages.filter(x=>x.pageKind!=='separator' && (p.group==='getting-started'||x.group===p.group)&&x!==p).map(x=>`<a href="${x.route}"><strong>${escape(x.displayName)}</strong><span>${escape(x.group)}</span></a>`).join('')}</div>`);
  if(p.pageKind==='guideline')body+=section('rules','Do & Don’t',`<div class="rule-grid">${['do','dont'].map(t=>`<div class="rule-column ${t}"><h3>${t==='do'?'Do':'Don’t'}</h3><ul>${I.guidelineContext.rules.filter(r=>r.polarity===t).map(r=>`<li>${escape(r.exactSourceText)} ${sourceLink(r.textNodeIds[0])}</li>`).join('')}</ul></div>`).join('')}</div>${note('Các illustration ví dụ Do/Don’t trong guideline đang WIP ở nguồn. Các rule text được giữ nguyên.','Source status')}`);
  body+=section('source-reference','Source reference',sourceGallery(p,I));
+ if(p.pageKind==='cover')return body;
  if(p.content.components.length)body+=section('catalogue',p.group==='assets'?'Asset catalogue':'Component catalogue',componentCatalog(p));
  body+=section('source-content','Source content',textArchive(p));
  if(Object.keys(p.content.variables).length)body+=section('token-bindings','Token bindings',bindingTable(p,I));
