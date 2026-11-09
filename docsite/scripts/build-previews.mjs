@@ -128,7 +128,7 @@ export function buildPreviews({root,out,I,write,json}){
    const extracted=extractVariantAnatomyAndCode({dom,p,v,variant,spec,catalog});
    Object.assign(variant,extracted);
    const body=serialize(dom),url=`/previews/${spec.slug}/${v.id.replace(':','-')}.html`;
-   const dark=variant.variantProperties.Type==='Dark',canvas=p.displayName==='Bottomsheet'?(dark?'#34404b':'#f3f4f6'):(p.displayName==='Progress Bar'?'#eaecf0':'#fff');
+   const dark=variant.variantProperties.Type==='Dark',canvas=p.displayName==='Bottomsheet'?(dark?'#34404b':'#f3f4f6'):(['Progress Bar','Steps'].includes(p.displayName)?'#eaecf0':'#fff');
    const props=variant.variantProperties;
    const transition=p.displayName==='Toggle'?{Type:props.Type==='On'?'Off':'On'}:
     p.displayName==='Filter'?{Active:props.Active==='On'?'Off':'On'}:

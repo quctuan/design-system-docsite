@@ -48,7 +48,7 @@ async function showCodePreview(id,request,variant){
  const url=item.url+'?brand='+encodeURIComponent(activeBrand);
  if(frame.getAttribute('src')!==url)frame.src=url;
  frame.parentElement.style.height=Math.max(360,Math.min(item.height+80,760))+'px';
- frame.parentElement.style.background=item.canvas||(data.componentSpec?.name==='Progress Bar'?'#eaecf0':'#fff');
+ frame.parentElement.style.background=item.canvas||(['Progress Bar','Steps'].includes(data.componentSpec?.name)?'#eaecf0':'#fff');
  $$('.example-preview-box iframe').forEach(exFrame=>{
   const baseSrc=exFrame.getAttribute('src')?.split('?')[0];
   if(baseSrc){const nextUrl=baseSrc+'?brand='+encodeURIComponent(activeBrand);if(exFrame.getAttribute('src')!==nextUrl)exFrame.src=nextUrl;}
