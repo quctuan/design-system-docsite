@@ -134,7 +134,7 @@ function renderExampleBlock(c,spec,hasMultipleFamilies){
      <button type="button" class="mini-button" data-select-example="${escape(c.id)}">${icon('code',12)} Open in Playground</button>
     </div>
    </div>
-   <div class="preview-panel live-preview-panel${spec.name==='Bottomsheet'?' bottomsheet-canvas':''}" data-panel="preview" style="height:${height}px;background:${c.canvas}">
+   <div class="preview-panel live-preview-panel${spec.name==='Bottomsheet'?' bottomsheet-canvas':(spec.name==='Progress Bar'?' progress-bar-canvas':'')}" data-panel="preview" style="height:${height}px;background:${c.canvas||(spec.name==='Progress Bar'?'#eaecf0':'#fff')}">
     <iframe title="${escape(spec.name+' · '+title)}" src="${c.url}" loading="lazy" class="live-preview-frame"></iframe>
    </div>
    <div class="code-panel" data-panel="code" hidden>
@@ -169,7 +169,7 @@ export function renderMobileComponent(p,I,spec){
     </div>
    </div>
    ${propControls}
-   <div class="preview-panel live-preview-panel${spec.name==='Bottomsheet'?' bottomsheet-canvas':''}" data-panel="preview" id="component-preview-panel" role="tabpanel" style="height:${Math.max(360,Math.min(defaultCase.height+80,760))}px">
+   <div class="preview-panel live-preview-panel${spec.name==='Bottomsheet'?' bottomsheet-canvas':(spec.name==='Progress Bar'?' progress-bar-canvas':'')}" data-panel="preview" id="component-preview-panel" role="tabpanel" style="height:${Math.max(360,Math.min(defaultCase.height+80,760))}px;background:${defaultCase.canvas||(spec.name==='Progress Bar'?'#eaecf0':'#fff')}">
     <iframe data-component-frame title="${escape(spec.name)} live preview" src="${defaultCase.url}" class="live-preview-frame"></iframe>
    </div>
    <div class="code-panel" data-panel="code" id="component-code-panel" role="tabpanel" hidden>

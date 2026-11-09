@@ -48,7 +48,7 @@ async function showCodePreview(id,request,variant){
  const url=item.url+'?brand='+encodeURIComponent(activeBrand);
  if(frame.getAttribute('src')!==url)frame.src=url;
  frame.parentElement.style.height=Math.max(360,Math.min(item.height+80,760))+'px';
- frame.parentElement.style.background=item.canvas||'#fff';
+ frame.parentElement.style.background=item.canvas||(data.componentSpec?.name==='Progress Bar'?'#eaecf0':'#fff');
  $$('.example-preview-box iframe').forEach(exFrame=>{
   const baseSrc=exFrame.getAttribute('src')?.split('?')[0];
   if(baseSrc){const nextUrl=baseSrc+'?brand='+encodeURIComponent(activeBrand);if(exFrame.getAttribute('src')!==nextUrl)exFrame.src=nextUrl;}
@@ -189,7 +189,17 @@ $('[data-style-filter]')?.addEventListener('input',e=>{
 filterTokens();
 $$('[data-token]').forEach(b=>b.addEventListener('click',()=>{const t=data.tokens.find(t=>t.figmaVariableId===b.dataset.token&&t.mode===b.dataset.mode);if(!t)return;$('#token-detail').innerHTML=`<span class="tag">${escape(t.collection)} · ${escape(t.mode)}</span><h2>${escape(t.name)}</h2>${t.type==='color'?`<div class="big-swatch" style="--swatch:${cssValue(t)}"></div>`:''}<p>CSS mapping: <code>${escape(tokenVar(t))}</code></p>${codeBlock(JSON.stringify(t,null,2))}`;$('#token-dialog').showModal();}));
 $('[data-token-close]')?.addEventListener('click',()=>$('#token-dialog').close());
-const menu=$('[data-menu]');menu.addEventListener('click',()=>{const v=$('#navigation').classList.toggle('open');menu.setAttribute('aria-expanded',v)});
+const menu=$('[data-menu]');menu?.addEventListener('click',()=>{const v=$('#navigation').classList.toggle('open');menu.setAttribute('aria-expanded',v)});
+const sidebarNav=$('#navigation');
+if(sidebarNav){
+ const savedScroll=sessionStorage.getItem('sidebar-scroll');
+ if(savedScroll!==null)sidebarNav.scrollTop=Number(savedScroll);
+ const activeItem=$('.nav-item.active',sidebarNav);
+ if(activeItem)activeItem.scrollIntoView({block:'nearest'});
+ sidebarNav.addEventListener('scroll',()=>{sessionStorage.setItem('sidebar-scroll',String(sidebarNav.scrollTop));},{passive:true});
+ document.addEventListener('click',e=>{if(e.target.closest('.nav-item'))sessionStorage.setItem('sidebar-scroll',String(sidebarNav.scrollTop));});
+ $$('.header-nav a, .site-brand').forEach(a=>a.addEventListener('click',()=>sessionStorage.removeItem('sidebar-scroll')));
+}
 const navGroups=$$('.nav-group');navGroups.forEach(group=>group.addEventListener('toggle',()=>{if(group.open)navGroups.forEach(other=>{if(other!==group)other.open=false})}));
 const assetFilter=$('[data-asset-filter]');assetFilter?.addEventListener('input',()=>{const q=assetFilter.value.trim().toLowerCase();let visible=0;$$('[data-asset-row]').forEach(row=>{row.hidden=!row.dataset.name.includes(q);if(!row.hidden)visible++});$('[data-asset-count]').textContent=visible+' ảnh';$('.asset-empty').hidden=visible>0});
 $$('[data-asset-download]').forEach(button=>button.addEventListener('click',async()=>{

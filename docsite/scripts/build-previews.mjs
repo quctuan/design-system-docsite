@@ -68,9 +68,10 @@ function semantics(dom,p,v){
  if(p.displayName==='Alert')set(root,'role',/Destructive|Warning/.test(props.Type)?'alert':'status');
  walk(root,n=>{
   if(!n.tagName)return;const a=attrs(n),text=txt(n).trim();
+  if(n!==root&&n.tagName==='button'&&root.tagName==='button'){n.tagName=n.nodeName='div';}
   if(n.tagName!=='button'&&/^Buttons\/\s*Button/.test(a['data-name']||'')){btn(n);set(n,'data-demo-action','');}
   if(p.displayName==='Keyboard'&&/^(Key|Shift Key|Delete Key|Return|Space)$/.test(a['data-name']||'')){btn(n);set(n,'data-demo-action','');}
-  if(p.displayName==='Inputs'&&n.tagName==='p'&&/Place holder|Place\s*holder|Filled content|Typing|●|Search/i.test(text))makeInput(n,/Search/.test(v.family)?'search':/Text area/.test(v.family)?'textarea':'input',v);
+  if(p.displayName==='Inputs'&&n.tagName==='p'&&!/Typing|Active/i.test(props.State||props.Type||'')&&/Place holder|Place\s*holder|Filled content|●|Search/i.test(text))makeInput(n,/Search/.test(v.family)?'search':/Text area/.test(v.family)?'textarea':'input',v);
   if(p.displayName==='Bottomsheet'&&n.tagName==='p'&&text==='Search')makeInput(n,'search',v);
   if(p.displayName==='OTP'&&(/_OTP/.test(v.family)?n===root:a['data-name']==='_OTP Field'||/^type=/.test(a['data-name']||''))){
    const field=(n.childNodes||[]).find(x=>x.tagName==='p')||n;makeInput(field,'otp',v);}
@@ -127,7 +128,7 @@ export function buildPreviews({root,out,I,write,json}){
    const extracted=extractVariantAnatomyAndCode({dom,p,v,variant,spec,catalog});
    Object.assign(variant,extracted);
    const body=serialize(dom),url=`/previews/${spec.slug}/${v.id.replace(':','-')}.html`;
-   const dark=variant.variantProperties.Type==='Dark',canvas=p.displayName==='Bottomsheet'?(dark?'#34404b':'#f3f4f6'):'#fff';
+   const dark=variant.variantProperties.Type==='Dark',canvas=p.displayName==='Bottomsheet'?(dark?'#34404b':'#f3f4f6'):(p.displayName==='Progress Bar'?'#eaecf0':'#fff');
    const props=variant.variantProperties;
    const transition=p.displayName==='Toggle'?{Type:props.Type==='On'?'Off':'On'}:
     p.displayName==='Filter'?{Active:props.Active==='On'?'Off':'On'}:
