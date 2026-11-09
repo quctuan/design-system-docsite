@@ -48,7 +48,7 @@ function makeInput(n,name,variant){
  const value=txt(n).trim(),a=attrs(n);const disabled=/disable/i.test(variant.variantProperties?.State||'');
  const password=/password/i.test(variant.variantProperties?.Type||'');
  n.tagName=n.nodeName=name==='textarea'?'textarea':'input';n.childNodes=[];
- set(n,'aria-label',name==='search'?'Search':name==='otp'?'OTP':'Input');set(n,'style',(a.style||'')+';border:0;padding:0;background:transparent;outline:none;min-width:0;max-width:100%;resize:vertical');
+ set(n,'aria-label',name==='search'?'Search':name==='otp'?'OTP':'Input');set(n,'style',(a.style||'')+';border:0;padding:0;background:transparent;outline:none;width:100%;flex:1 1 0%;min-width:0;max-width:100%;resize:vertical');
  if(name!=='textarea'){set(n,'type',password?'password':name==='search'?'search':'text');if(name==='otp'){set(n,'inputmode','numeric');set(n,'maxlength','1');}}
  if(disabled)set(n,'disabled','');
  if(/place\s*holder|search|placeholder/i.test(value))set(n,'placeholder',value);
@@ -73,6 +73,38 @@ function semantics(dom,p,v){
   if(p.displayName==='Keyboard'&&/^(Key|Shift Key|Delete Key|Return|Space)$/.test(a['data-name']||'')){btn(n);set(n,'data-demo-action','');}
   if(p.displayName==='Inputs'&&n.tagName==='p'&&!/Typing|Active/i.test(props.State||props.Type||'')&&/Place holder|Place\s*holder|Filled content|●|Search/i.test(text))makeInput(n,/Search/.test(v.family)?'search':/Text area/.test(v.family)?'textarea':'input',v);
   if(p.displayName==='Bottomsheet'&&n.tagName==='p'&&text==='Search')makeInput(n,'search',v);
+  if(p.displayName==='Bottomsheet'&&a['data-name']==='Inputs/Search input'){
+   const inputContainer=(n.childNodes||[]).find(c=>attrs(c)['data-name']==='Input')||n;
+   const currStyle=attrs(inputContainer).style||'';
+   set(inputContainer,'style',currStyle+';padding-left:16px;padding-right:16px;padding-top:12px;padding-bottom:12px;gap:8px');
+   const content=(inputContainer.childNodes||[]).find(c=>attrs(c)['data-name']==='Content');
+   if(content){set(content,'style',(attrs(content).style||'')+';gap:12px');}
+   if(!inputContainer.childNodes.some(c=>attrs(c)['data-name']==='Xmark-circle')){
+    inputContainer.childNodes.push({
+     nodeName:'div',tagName:'div',attrs:[
+      {name:'data-name',value:'Xmark-circle'},
+      {name:'style',value:'overflow:clip;position:relative;flex-shrink:0;width:20px;height:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .15s ease'}
+     ],
+     childNodes:[{
+      nodeName:'div',tagName:'div',attrs:[{name:'data-name',value:'Live area'},{name:'style',value:'position:absolute;inset:8.33%'}],
+      childNodes:[{
+       nodeName:'img',tagName:'img',attrs:[
+        {name:'alt',value:'Clear'},
+        {name:'src',value:'/assets/b2f64451-ac38-4d87-91f4-dc66c7b8b3d2.svg'},
+        {name:'style',value:'position:absolute;display:block;inset:0px;width:100%;height:100%'},
+        {name:'width',value:'16.6667'},
+        {name:'height',value:'16.6667'}
+       ],childNodes:[]
+      }]
+     }]
+    });
+   }
+  }
+  if(p.displayName==='Inputs'&&/Big Input/i.test(v.family||'')){
+   if(n.tagName==='p'&&/^(?:100\.000|12\.345|0842 024 333|084|100|Nhập số tiền|Nhập số điện thoại)$/.test(text)){
+    set(n,'style',(a.style||'')+';font-weight:700');
+   }
+  }
   if(p.displayName==='OTP'&&(/_OTP/.test(v.family)?n===root:a['data-name']==='_OTP Field'||/^type=/.test(a['data-name']||''))){
    const field=(n.childNodes||[]).find(x=>x.tagName==='p')||n;makeInput(field,'otp',v);}
   if(p.displayName==='Bottomsheet'&&a['data-name']==='Buttons/ Button Glass'){btn(n);set(n,'aria-label','Close bottom sheet');set(n,'data-dismiss','');}
@@ -92,7 +124,7 @@ function badgeHTML(p,v,layer,contexts,root){
  const child=v.variantProperties.Icon==='Icon trailing'?text+icons:icons+text;
  return `<div data-node-id="${v.id}" style="display:flex;align-items:center;gap:${f.itemSpacing}px;padding:${f.paddingTop}px ${f.paddingRight}px ${f.paddingBottom}px ${f.paddingLeft}px;border-radius:${f.cornerRadius}px;background:${templateBG|| (paint?rgb({...paint.color,a:paint.opacity}):'transparent')};${stroke?`outline:${templateStroke||f.strokeWeight+'px solid '+rgb(stroke.color)};outline-offset:-${f.strokeWeight}px;`:''}">${child}</div>`;
 }
-const reset=`*{box-sizing:border-box}html,body{margin:0;min-height:100%;color-scheme:light}body{font-family:'SF Pro Display',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:16px;line-height:24px;color:#34404b;-webkit-font-smoothing:antialiased}p{margin:0}input::placeholder,textarea::placeholder{color:inherit;opacity:1}button,input,textarea{font:inherit;color:inherit}button{padding:0;background:none;border:0}img{display:block}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #3079ff;outline-offset:3px}[hidden]{display:none!important}.stage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px;overflow:auto}.component{position:relative;flex:none;max-width:100%}.status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:430px){.stage{padding:16px}}`;
+const reset=`*{box-sizing:border-box}html,body{margin:0;min-height:100%;color-scheme:light}body{font-family:'SF Pro Display',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:16px;line-height:24px;color:#34404b;-webkit-font-smoothing:antialiased}p{margin:0}input::placeholder,textarea::placeholder{color:inherit;opacity:1}button,input,textarea{font:inherit;color:inherit}button{padding:0;background:none;border:0}img{display:block}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #3079ff;outline-offset:3px}[hidden]{display:none!important}.stage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px;overflow:auto}.component{position:relative;flex:none;max-width:100%}.status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:430px){.stage{padding:16px}}input[type="search"]::-webkit-search-decoration,input[type="search"]::-webkit-search-cancel-button,input[type="search"]::-webkit-search-results-button,input[type="search"]::-webkit-search-results-decoration{-webkit-appearance:none;appearance:none;display:none!important}`;
 export function buildPreviews({root,out,I,write,json}){
  const dir=path.join(root,'source/live-contexts');let contexts=fs.readdirSync(dir).map(f=>JSON.parse(fs.readFileSync(path.join(dir,f),'utf8'))).filter(c=>!c.code.trim().startsWith('<'));
  const previous=[...JSON.parse(fs.readFileSync(path.join(root,'source/prototypes.json'))),...JSON.parse(fs.readFileSync(path.join(root,'source/code-contexts.json'))).contexts,...JSON.parse(fs.readFileSync(path.join(root,'source/additional-code-contexts.json')))];
@@ -139,7 +171,7 @@ export function buildPreviews({root,out,I,write,json}){
     variant.family==='_Tab states'?{Selected:props.Selected==='On'?'Off':'On'}:null;
    const counterpart=transition&&spec.variants.find(x=>x.family===variant.family&&x.id!==v.id&&Object.keys(props).every(k=>x.variantProperties[k]===(transition[k]??props[k])));
    const interactive=['Toggle','Checkbox & Radio Option','Tabs','Filter'].includes(p.displayName)&&counterpart;
-   const script=`const query=new URLSearchParams(location.search);document.body.dataset.brand=query.get('brand')||'VNPT';\nconst root=document.querySelector('[data-variant]');\n${interactive?`root.addEventListener('click',()=>{if(root.disabled)return;if(parent===window)location.href=${JSON.stringify('/previews/'+spec.slug+'/'+counterpart.id.replace(':','-')+'.html')}+'?'+query;else parent.postMessage({type:'vnpt-variant',id:${JSON.stringify(counterpart.id)},slug:${JSON.stringify(spec.slug)}},location.origin);});`:`root.addEventListener('click',()=>{if(root.tagName==='BUTTON'&&!root.disabled){document.querySelector('[role="status"]').textContent='Activated '+root.getAttribute('aria-label');if(parent!==window)parent.postMessage({type:'vnpt-action',label:root.getAttribute('aria-label')},location.origin);}});`}\nfor(const b of document.querySelectorAll('[data-demo-action]'))b.addEventListener('click',()=>{if(!b.disabled){document.querySelector('.status').textContent='Activated '+b.getAttribute('aria-label');if(parent!==window)parent.postMessage({type:'vnpt-action',label:b.getAttribute('aria-label')},location.origin);}});\nfor(const b of document.querySelectorAll('[data-dismiss]'))b.addEventListener('click',()=>{root.hidden=true;document.querySelector('[data-reopen]').hidden=false;});\ndocument.querySelector('[data-reopen]')?.addEventListener('click',e=>{root.hidden=false;e.currentTarget.hidden=true;});`;
+   const script=`const query=new URLSearchParams(location.search);document.body.dataset.brand=query.get('brand')||'VNPT';\nconst root=document.querySelector('[data-variant]');\n${interactive?`root.addEventListener('click',()=>{if(root.disabled)return;if(parent===window)location.href=${JSON.stringify('/previews/'+spec.slug+'/'+counterpart.id.replace(':','-')+'.html')}+'?'+query;else parent.postMessage({type:'vnpt-variant',id:${JSON.stringify(counterpart.id)},slug:${JSON.stringify(spec.slug)}},location.origin);});`:`root.addEventListener('click',()=>{if(root.tagName==='BUTTON'&&!root.disabled){document.querySelector('[role="status"]').textContent='Activated '+root.getAttribute('aria-label');if(parent!==window)parent.postMessage({type:'vnpt-action',label:root.getAttribute('aria-label')},location.origin);}});`}\nfor(const b of document.querySelectorAll('[data-demo-action]'))b.addEventListener('click',()=>{if(!b.disabled){document.querySelector('.status').textContent='Activated '+b.getAttribute('aria-label');if(parent!==window)parent.postMessage({type:'vnpt-action',label:b.getAttribute('aria-label')},location.origin);}});\nfor(const b of document.querySelectorAll('[data-dismiss]'))b.addEventListener('click',()=>{root.hidden=true;document.querySelector('[data-reopen]').hidden=false;});\ndocument.querySelector('[data-reopen]')?.addEventListener('click',e=>{root.hidden=false;e.currentTarget.hidden=true;});\nfor(const input of document.querySelectorAll('input[type="search"]')){const box=input.closest('[data-name="Input"]')||input.closest('.ds-search-field')||input.parentElement;const clear=box?.querySelector('[data-name="Xmark-circle"]')||box?.querySelector('.search-clear');if(clear){const sync=()=>{const hasVal=Boolean(input.value);clear.style.opacity=hasVal?'1':'0';clear.style.pointerEvents=hasVal?'auto':'none';};input.addEventListener('input',sync);clear.addEventListener('click',()=>{input.value='';sync();input.focus();});sync();}}`;
    const source=`<!doctype html>\n<!-- VNPT ${p.displayName} · ${v.id} · ${v.name} -->\n<!-- Browser preview implementation; native app uses Swift / Kotlin / Java. -->\n<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(p.displayName)} · ${esc(v.name)}</title>\n<style>\n${reset}\n${tokens}\nbody{background:${canvas}}\n</style></head>\n<body data-brand="VNPT"><main class="stage"><div class="component">\n${body}\n</div>${p.displayName==='Bottomsheet'?'<button data-reopen hidden type="button">Mở lại Bottomsheet</button>':''}<span role="status" class="status" aria-live="polite"></span></main>\n<script>\n${script}\n</script></body></html>`;
    write(url.slice(1),source);
    const files=[...new Set([...body.matchAll(/src="(\/assets\/[^" ]+)"/g)].map(m=>m[1]))];for(const f of files)if(!fs.existsSync(path.join(root,'public',f)))throw Error('Missing visible asset '+f);

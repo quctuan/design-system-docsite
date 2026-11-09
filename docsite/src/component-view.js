@@ -8,8 +8,10 @@ function pascalCase(str){const c=camelCase(str);return c.charAt(0).toUpperCase()
 
 function cleanExampleTitle(c,hasMultipleFamilies){
  const vals=Object.entries(c.properties||{}).map(([k,v])=>{
+  if(k==='Active'&&/^(off|false|no)$/i.test(v))return 'Disabled';
   if(/^(on|true|yes)$/i.test(v))return k;
   if(/^(off|false|no)$/i.test(v))return null;
+  if(/disable/i.test(v))return 'Disabled';
   return v;
  }).filter(Boolean);
  const label=vals.length?vals.join(' · '):c.name.replace(/[A-Za-z0-9_ ]+=/g,'').replace(/,/g,' · ');

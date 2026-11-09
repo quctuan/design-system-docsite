@@ -12,7 +12,7 @@ export function declarations(classes){
   let m=c.match(/^(-?)([a-z][a-z-]*)-\[(.*)\]$/);
   if(m){let [,neg,k,v]=m;v=v.replace(/_/g,' ').replace(/(\d(?:%|px|rem|em|vh|vw))([+-])(?=[\d.])/g,'$1 $2 ');if(neg)v=`calc(${v} * -1)`;
    v=v.replace(/var\(--([^,]+),/g,(_,name)=>`var(--figma-${name.toLowerCase().replace(/[^a-z0-9]+/g,'-')},`);
-   if(k==='font'&&(v.startsWith('family-name:')||v.startsWith("'"))){rules.push('font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif');const w=v.match(/:(Bold|Medium|Semibold|Regular)/i)?.[1];if(w)rules.push('font-weight:'+({bold:700,medium:500,semibold:600,regular:400}[w.toLowerCase()]));continue;}
+   if(k==='font'&&(v.startsWith('family-name:')||/^['"]/.test(v)||/SF[ _]Pro/i.test(v))){rules.push('font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif');const w=v.match(/:(Bold|Medium|Semibold|Regular)/i)?.[1];if(w)rules.push('font-weight:'+({bold:700,medium:500,semibold:600,regular:400}[w.toLowerCase()]||400));continue;}
    if(k==='font'){rules.push('font-weight:'+v.replace(',normal)',',400)'));continue;}
    if(k==='text'){rules.push((v.startsWith('length:')?'font-size:':v.startsWith('color:')?'color:':/^(?:#|rgb|white|black)/.test(v)?'color:':'font-size:')+v.replace(/^(length|color):/,''));continue;}
    if(k==='bg'){rules.push('background:'+v);continue;}
