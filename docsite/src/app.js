@@ -11,7 +11,7 @@ theme(localStorage.getItem('ds-theme')||'system');
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{if(localStorage.getItem('ds-theme')==='system')theme('system')});
 $$('button[data-theme]').forEach(b=>b.addEventListener('click',()=>theme(b.dataset.theme)));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b&&b.closest('.code-block'))copy($('code',b.closest('.code-block')).textContent);});
-$$('[data-copy-value]').forEach(b=>b.addEventListener('click',()=>copy(b.dataset.copyValue)));
+$$('[data-copy-value]').forEach(b=>b.addEventListener('click',()=>{copy(b.dataset.copyValue);const v=b.dataset.copyValue;if(v&&v.length<=36)toast(`Copied ${v}`);}));
 $$('[data-copy-prompt]').forEach(b=>b.addEventListener('click',()=>copy(`Use the VNPT Design System documented at ${location.origin}. Read ${location.origin}/agents.md first. Component: ${data.page?.displayName||document.title}. Source specification: ${location.origin}/data/pages/${data.page?.source?.pageId?.replace(':','-')}.json. Choose an actual variant, preserve token names and aliases, and use VNPT or VIBE CLUB brand mode.`)));
 const variantSelect=$('[data-variant-select]'),brandSelect=$('[data-spec-brand]'),playgroundBrand=$('[data-playground-brand]');
 let variantRequest=0;
@@ -144,8 +144,49 @@ const bookmark=$('[data-bookmark]');if(bookmark){const key='ds-bookmark-'+locati
 $$('[data-preview]').forEach(root=>{$$('[data-preview-tab]',root).forEach(b=>b.addEventListener('click',()=>{const value=b.dataset.previewTab;$$('[data-preview-tab]',root).forEach(x=>x.setAttribute('aria-selected',String(x===b)));$$('[data-panel]',root).forEach(x=>x.hidden=x.dataset.panel!==value)}))});
 $$('[data-install]').forEach(root=>{$$('[data-install-tab]',root).forEach(b=>b.addEventListener('click',()=>{$$('[data-install-tab]',root).forEach(x=>x.setAttribute('aria-selected',String(x===b)));$$('[data-install-panel]',root).forEach(x=>x.hidden=x.dataset.installPanel!==b.dataset.installTab)}))});
 for(const [input,rows]of[['[data-text-filter]','[data-text-row]'],['[data-component-filter]','[data-component-row]']]){$(input)?.addEventListener('input',e=>{$$(rows).forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(e.target.value.toLowerCase()))})}
-function filterTokens(){const q=$('[data-token-filter]')?.value.toLowerCase()||'',mode=$('[data-mode-filter]')?.value;let count=0;$$('[data-token-row]').forEach(r=>{r.hidden=!!((mode&&r.dataset.mode!==mode)||!r.dataset.name.includes(q));if(!r.hidden)count++});if($('[data-token-count]'))$('[data-token-count]').textContent=count+' values'}
-$('[data-token-filter]')?.addEventListener('input',filterTokens);$('[data-mode-filter]')?.addEventListener('change',filterTokens);filterTokens();
+let activePaletteGroup='all';
+function filterTokens(){
+ const q=$('[data-token-filter]')?.value.toLowerCase()||'',mode=$('[data-mode-filter]')?.value;
+ let count=0;
+ $$('[data-token-row]').forEach(r=>{
+  const matchMode=!mode||r.dataset.mode===mode;
+  const matchPalette=activePaletteGroup==='all'||!r.dataset.paletteGroup||r.dataset.paletteGroup===activePaletteGroup;
+  const matchQuery=!q||r.dataset.name.includes(q);
+  r.hidden=!(matchMode&&matchPalette&&matchQuery);
+  if(!r.hidden)count++;
+ });
+ $$('[data-palette-block]').forEach(block=>{
+  const visibleItems=$$('[data-token-row]',block).filter(x=>!x.hidden);
+  block.hidden=visibleItems.length===0;
+ });
+ if($('[data-token-filter]')){
+  $$('.doc-section').forEach(sec=>{
+   const rows=$$('[data-token-row]',sec);
+   if(rows.length)sec.hidden=rows.every(r=>r.hidden);
+  });
+ }
+ if($('[data-token-count]'))$('[data-token-count]').textContent=count+' values';
+}
+$('[data-token-filter]')?.addEventListener('input',filterTokens);$('[data-mode-filter]')?.addEventListener('change',filterTokens);
+$$('[data-palette-filter]').forEach(btn=>btn.addEventListener('click',()=>{
+ activePaletteGroup=btn.dataset.paletteFilter;
+ $$('[data-palette-filter]').forEach(b=>b.setAttribute('aria-selected',String(b===btn)));
+ filterTokens();
+}));
+$$('[data-brand-view]').forEach(btn=>btn.addEventListener('click',()=>{
+ const view=btn.dataset.brandView;
+ $$('[data-brand-view]').forEach(b=>b.setAttribute('aria-selected',String(b===btn)));
+ $('#main')?.setAttribute('data-active-brand-view',view);
+}));
+$('[data-style-filter]')?.addEventListener('input',e=>{
+ const q=e.target.value.trim().toLowerCase();
+ $$('[data-style-card]').forEach(c=>{c.hidden=!(!q||c.dataset.name.includes(q));});
+ $$('.doc-section').forEach(sec=>{
+  const cards=$$('[data-style-card]',sec);
+  if(cards.length)sec.hidden=cards.every(c=>c.hidden);
+ });
+});
+filterTokens();
 $$('[data-token]').forEach(b=>b.addEventListener('click',()=>{const t=data.tokens.find(t=>t.figmaVariableId===b.dataset.token&&t.mode===b.dataset.mode);if(!t)return;$('#token-detail').innerHTML=`<span class="tag">${escape(t.collection)} · ${escape(t.mode)}</span><h2>${escape(t.name)}</h2>${t.type==='color'?`<div class="big-swatch" style="--swatch:${cssValue(t)}"></div>`:''}<p>CSS mapping: <code>${escape(tokenVar(t))}</code></p>${codeBlock(JSON.stringify(t,null,2))}`;$('#token-dialog').showModal();}));
 $('[data-token-close]')?.addEventListener('click',()=>$('#token-dialog').close());
 const menu=$('[data-menu]');menu.addEventListener('click',()=>{const v=$('#navigation').classList.toggle('open');menu.setAttribute('aria-expanded',v)});

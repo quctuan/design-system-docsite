@@ -35,18 +35,513 @@ export function bindingTable(p,I){
  const vars=new Map([...I.figmaVariables,...I.externalReferences.variables.map(x=>x.record),...I.externalReferences.aliasTargetVariables.map(x=>x.record)].filter(Boolean).map(v=>[v.id,v]));
  return table(['Variable','Fields','Occurrences','Source'],Object.entries(p.content.variables).map(([id,v])=>{const r=vars.get(id);return [`<code>${escape(r?.name||id)}</code>${r?.remote?'<span class="tag">Remote</span>':''}`,escape((Array.isArray(v.fields)?v.fields:Object.keys(v.fields)).join(', ')),escape(v.count),`<code class="break">${escape(id)}</code>`]}));
 }
-export function tokenRows(tokens){return tokens.map(t=>`<tr data-token-row data-name="${escape((t.name+' '+t.alias?.targetVariableName).toLowerCase())}" data-mode="${escape(t.mode)}"><td><button class="token-name" data-token="${escape(t.figmaVariableId)}" data-mode="${escape(t.mode)}"><code>${escape(t.name)}</code></button></td><td>${t.type==='color'?`<span class="swatch" style="--swatch:${rgba(t)}"></span>`:t.type==='number'?`<span class="dimension-sample" style="width:${Math.min(t.value,80)}px"></span>`:'Aa'}<code>${escape(t.type==='color'?t.value.hex:t.value)}</code>${t.type==='color'&&t.value.alpha<1?`<span class="meta"> α ${t.value.alpha.toFixed(2)}</span>`:''}</td><td>${t.alias?`<code class="alias">${escape(t.alias.targetVariableSetName)}/${escape(t.alias.targetVariableName)}</code>`:'<span class="meta">Literal</span>'}</td><td><button class="icon-button" data-copy-value="${escape(cssValue(t))}" aria-label="Copy ${escape(t.name)} value">${icon('copy',14)}</button></td></tr>`).join('');}
-export function tokensPage(collection,I){
- const tokens=I.tokens.filter(t=>t.collection===collection.sourceCollectionName), title=collection.title||collection.sourceCollectionName;
- const modes=collection.sourceModes.map(m=>m.name);
- const desc={'_Global Colors':'Primitive colors: Light, Dark và Base. Giữ nguyên tên palette và từng cấp màu.','_Global Dimension':'29 giá trị kích thước gốc dùng làm nền cho radius, spacing và typography.','1. Color modes':'Semantic color tokens cho hai thương hiệu VNPT và VIBE CLUB.','2. Radius':'Bo góc theo role, từ rectangle đến rounded pill và circle.','3. Spacing':'Khoảng cách dùng cho inset, inline và stack.','4. Typography':'Font family, weight, size và line height cho iOS và Android.'}[collection.sourceCollectionName];
- return pageHeader(title,desc)+`<div class="page-tools"><span class="tag">${tokens.length} values</span><span class="tag">${collection.uniqueTokenCount} tokens</span><a href="/data/tokens.json" download class="subtle-link">Tokens JSON ${icon('download',14)}</a></div>`+section('tokens','Tokens',`<div class="token-toolbar"><input type="search" data-token-filter placeholder="Search tokens…" aria-label="Search tokens"><select data-mode-filter aria-label="Brand mode">${modes.map(m=>`<option${m==='VNPT'?' selected':''}>${escape(m)}</option>`).join('')}</select><span data-token-count class="meta"></span></div><div class="table-wrap"><table class="token-table"><thead><tr><th>Name</th><th>Value</th><th>Alias</th><th></th></tr></thead><tbody>${tokenRows(tokens)}</tbody></table></div>`)+section('usage','Native usage',`<p>Tra cứu token theo collection, tên và brand mode; giữ alias và ID khi đưa vào Swift, Kotlin hoặc Java. Numeric tokens chưa có đơn vị native: áp dụng chính sách pt/dp/sp của app. CSS variables là bản mapping bổ trợ cho web.</p>`)+section('export','Export',`<div class="link-cards"><a href="/tokens.css" download><strong>CSS variables</strong><span>Giá trị màu RGBA; numeric giữ nguyên số.</span></a><a href="/data/tokens.json" download><strong>Normalized JSON</strong><span>506 values, alias và source IDs.</span></a><a href="/downloads/design-system-tokens-source.zip" download><strong>Original token ZIP</strong><span>File nguồn nguyên bản.</span></a></div>`)+section('source','Source & mapping',note('Tên token, ID, alias và mode giữ nguyên từ ZIP/Figma. Tên CSS <code>--ds-…</code> là mapping cho web do docsite tạo. Numeric token giữ nguyên số; khi áp dụng cho CSS length dùng <code>calc(var(--ds-…) * 1px)</code>.','Web mapping')+(collection.sourceCollectionName==='1. Color modes'?note('VNPT và VIBE CLUB là mode thương hiệu. Palette Light/Dark thuộc _Global Colors.','Brand modes'):'')+(collection.sourceCollectionName==='4. Typography'?note('Token Android = Inter Tight. Cả 40 local text styles hiện dùng SF Pro Display. Caption sm giữ font size 10 và line height 12.','Typography coverage'):'')+codeBlock(JSON.stringify(collection,null,2)));
+
+function camelToken(str){
+ const s=String(str??'').replace(/[^a-zA-Z0-9]+/g,' ').trim().split(/\s+/).map((w,i)=>i===0?w.toLowerCase():w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()).join('');
+ return /^[0-9]/.test(s)?'x'+s:(s||'value');
 }
+function swiftTokenName(collection,name){
+ if(collection==='1. Color modes')return `DSColor.${camelToken(name)}`;
+ if(collection==='_Global Colors')return `DSPalette.${camelToken(name)}`;
+ if(collection==='2. Radius')return `DSRadius.${camelToken(name.replace(/^radius-/,''))}`;
+ if(collection==='3. Spacing')return `DSSpacing.${camelToken(name.replace(/^spacing-/,''))}`;
+ if(collection==='_Global Dimension')return `DSDimension.${camelToken(name)}`;
+ if(collection==='4. Typography')return `DSTypography.${camelToken(name.replace(/^font\//,''))}`;
+ return `DSToken.${camelToken(name)}`;
+}
+function formatHexAlpha(val){
+ if(!val||!val.hex)return '';
+ const a=val.alpha??1;
+ return a<0.999?`${val.hex} · ${Math.round(a*100)}%`:val.hex;
+}
+function isLightSwatch(val){
+ if(!val?.components)return true;
+ const [r,g,b]=val.components,a=val.alpha??1;
+ const lum=(0.2126*r+0.7152*g+0.0722*b)*a+(1-a);
+ return lum>0.62;
+}
+
+export function tokenRows(tokens){return tokens.map(t=>`<tr data-token-row data-name="${escape((t.name+' '+t.alias?.targetVariableName).toLowerCase())}" data-mode="${escape(t.mode)}"><td><button class="token-name" data-token="${escape(t.figmaVariableId)}" data-mode="${escape(t.mode)}"><code>${escape(t.name)}</code></button></td><td>${t.type==='color'?`<span class="swatch" style="--swatch:${rgba(t)}"></span>`:t.type==='number'?`<span class="dimension-sample" style="width:${Math.min(t.value,80)}px"></span>`:'Aa'}<code>${escape(t.type==='color'?t.value.hex:t.value)}</code>${t.type==='color'&&t.value.alpha<1?`<span class="meta"> α ${t.value.alpha.toFixed(2)}</span>`:''}</td><td>${t.alias?`<code class="alias">${escape(t.alias.targetVariableSetName)}/${escape(t.alias.targetVariableName)}</code>`:'<span class="meta">Literal</span>'}</td><td><button class="icon-button" data-copy-value="${escape(cssValue(t))}" aria-label="Copy ${escape(t.name)} value">${icon('copy',14)}</button></td></tr>`).join('');}
+
+function renderPrimitiveColorsPage(collection,tokens){
+ const groups=new Map();
+ for(const t of tokens){
+  const parts=t.name.split('/');
+  let themeGroup='Base',family='Base';
+  if(parts[0]==='Light'||parts[0]==='Dark'){
+   themeGroup=parts[0];
+   family=parts[1]||'Default';
+  }else{
+   themeGroup='Base';
+   family=parts[0]||'Base';
+  }
+  const key=`${themeGroup}::${family}`;
+  if(!groups.has(key))groups.set(key,{themeGroup,family,items:[]});
+  groups.get(key).items.push(t);
+ }
+ const renderGroup=g=>{
+  const cards=g.items.map(t=>{
+   const step=t.name.split('/').pop();
+   const hexLabel=formatHexAlpha(t.value);
+   const copyVal=t.value.alpha!=null&&t.value.alpha<0.999?cssValue(t):t.value.hex;
+   const light=isLightSwatch(t.value);
+   const swiftTok=swiftTokenName(collection.sourceCollectionName,t.name);
+   return `<div class="spectrum-swatch-card" data-token-row data-palette-group="${escape(g.themeGroup)}" data-mode="${escape(t.mode)}" data-name="${escape((t.name+' '+hexLabel+' '+swiftTok).toLowerCase())}">
+    <button type="button" class="spectrum-swatch-surface ${light?'is-light':'is-dark'}" style="--swatch:${rgba(t)}" data-copy-value="${escape(copyVal)}" aria-label="Copy ${escape(t.name)} (${escape(copyVal)})">
+     <span class="spectrum-copy-pill">${icon('copy',12)} Copy</span>
+    </button>
+    <div class="spectrum-swatch-info">
+     <div class="spectrum-swatch-top">
+      <button type="button" class="token-name spectrum-step-name" data-token="${escape(t.figmaVariableId)}" data-mode="${escape(t.mode)}">${escape(step)}</button>
+      <button type="button" class="swatch-swift-copy" data-copy-value="${escape(swiftTok)}" title="Copy SwiftUI token ${escape(swiftTok)}">${icon('code',12)}</button>
+     </div>
+     <code class="spectrum-swatch-hex">${escape(hexLabel)}</code>
+    </div>
+   </div>`;
+  }).join('');
+  return `<div class="spectrum-palette-block" data-palette-block data-palette-theme="${escape(g.themeGroup)}">
+   <div class="spectrum-palette-header">
+    <div>
+     <h3>${escape(g.family)}</h3>
+     <code>${escape(g.themeGroup === 'Base' ? g.family : `${g.themeGroup}/${g.family}`)}</code>
+    </div>
+    <span class="tag">${escape(g.themeGroup)} · ${g.items.length} shades</span>
+   </div>
+   <div class="spectrum-scale-grid">${cards}</div>
+  </div>`;
+ };
+ const lightBlocks=[...groups.values()].filter(g=>g.themeGroup==='Light').map(renderGroup).join('');
+ const darkBlocks=[...groups.values()].filter(g=>g.themeGroup==='Dark').map(renderGroup).join('');
+ const baseBlocks=[...groups.values()].filter(g=>g.themeGroup==='Base').map(renderGroup).join('');
+
+ return pageHeader('Primitive colors','Bảng màu gốc (Light, Dark và Base Alpha) chuẩn hoá theo dải sắc độ 1–10. Nhấp vào ô màu bất kỳ để copy mã màu hoặc nhấp tên cấp độ để xem chi tiết token.')+
+  `<div class="foundation-toolbar">
+   <div class="foundation-search-wrap">${icon('search',15)}<input type="search" data-token-filter placeholder="Tìm bảng màu hoặc mã HEX (vd: Brand, Green, #3079FF)…" aria-label="Search primitive colors"></div>
+   <div class="segmented" role="tablist" aria-label="Palette mode filter">
+    <button type="button" role="tab" data-palette-filter="all" aria-selected="true">All (${tokens.length})</button>
+    <button type="button" role="tab" data-palette-filter="Light" aria-selected="false">Light</button>
+    <button type="button" role="tab" data-palette-filter="Dark" aria-selected="false">Dark</button>
+    <button type="button" role="tab" data-palette-filter="Base" aria-selected="false">Base & Alpha</button>
+   </div>
+   <a href="/data/tokens.json" download class="mini-button">${icon('download',13)} Tokens JSON</a>
+  </div>`+
+  section('light-palettes','Light Mode Palettes',`<div class="spectrum-palettes-stack">${lightBlocks}</div>`)+
+  section('dark-palettes','Dark Mode Palettes',`<div class="spectrum-palettes-stack">${darkBlocks}</div>`)+
+  section('base-palettes','Base & Alpha Scales',`<div class="spectrum-palettes-stack">${baseBlocks}</div>`);
+}
+
+function renderSemanticColorsPage(collection,tokens){
+ const byName=new Map();
+ for(const t of tokens){
+  if(!byName.has(t.name))byName.set(t.name,{});
+  byName.get(t.name)[t.mode]=t;
+ }
+ const categories=[
+  {id:'bg-tokens',title:'Background Surfaces (bg/*)',prefix:'bg/'},
+  {id:'content-tokens',title:'Content & Text (content/*)',prefix:'content/'},
+  {id:'border-tokens',title:'Border & Stroke (border/*)',prefix:'border/'},
+  {id:'transparent-tokens',title:'Transparent Overlays (transparent/*)',prefix:'transparent/'}
+ ];
+ const renderCard=(name,modesObj)=>{
+  const vnpt=modesObj['VNPT']||Object.values(modesObj)[0];
+  const vibe=modesObj['VIBE CLUB']||vnpt;
+  const swiftTok=swiftTokenName('1. Color modes',name);
+  const vnptHex=formatHexAlpha(vnpt.value),vibeHex=formatHexAlpha(vibe.value);
+  const vnptCopy=vnpt.value.alpha!=null&&vnpt.value.alpha<0.999?cssValue(vnpt):vnpt.value.hex;
+  const vibeCopy=vibe.value.alpha!=null&&vibe.value.alpha<0.999?cssValue(vibe):vibe.value.hex;
+  const vnptLight=isLightSwatch(vnpt.value),vibeLight=isLightSwatch(vibe.value);
+  const searchStr=[name,swiftTok,vnptHex,vibeHex,vnpt.alias?.targetVariableName,vibe.alias?.targetVariableName].filter(Boolean).join(' ').toLowerCase();
+  return `<div class="semantic-color-card" data-token-row data-mode="VNPT" data-name="${escape(searchStr)}">
+   <div class="semantic-swatch-split">
+    <button type="button" class="semantic-swatch-half ${vnptLight?'is-light':'is-dark'}" data-brand-pane="VNPT" style="--swatch:${rgba(vnpt)}" data-copy-value="${escape(vnptCopy)}" aria-label="Copy VNPT ${escape(name)} (${escape(vnptCopy)})">
+     <span class="semantic-brand-tag">VNPT</span>
+     <span class="semantic-hex-tag">${escape(vnptHex)}</span>
+    </button>
+    <button type="button" class="semantic-swatch-half ${vibeLight?'is-light':'is-dark'}" data-brand-pane="VIBE CLUB" style="--swatch:${rgba(vibe)}" data-copy-value="${escape(vibeCopy)}" aria-label="Copy VIBE CLUB ${escape(name)} (${escape(vibeCopy)})">
+     <span class="semantic-brand-tag">VIBE CLUB</span>
+     <span class="semantic-hex-tag">${escape(vibeHex)}</span>
+    </button>
+   </div>
+   <div class="semantic-card-body">
+    <div class="semantic-card-head">
+     <button type="button" class="token-name" data-token="${escape(vnpt.figmaVariableId)}" data-mode="VNPT"><code>${escape(name)}</code></button>
+    </div>
+    <button type="button" class="swift-token-pill" data-copy-value="${escape(swiftTok)}" title="Copy SwiftUI Token">
+     <code>${escape(swiftTok)}</code>${icon('copy',12)}
+    </button>
+    <div class="semantic-alias-list">
+     <div data-brand-pane="VNPT"><span>VNPT</span><code>${escape(vnpt.alias?vnpt.alias.targetVariableName:'Literal')}</code></div>
+     <div data-brand-pane="VIBE CLUB"><span>VIBE</span><code>${escape(vibe.alias?vibe.alias.targetVariableName:'Literal')}</code></div>
+    </div>
+   </div>
+  </div>`;
+ };
+
+ const sectionsHtml=categories.map(cat=>{
+  const entries=[...byName.entries()].filter(([name])=>name.startsWith(cat.prefix));
+  return section(cat.id,cat.title,`<div class="semantic-color-grid">${entries.map(([n,m])=>renderCard(n,m)).join('')}</div>`);
+ }).join('');
+
+ return pageHeader('Color modes','Semantic color tokens ánh xạ tự động giữa hai thương hiệu VNPT và VIBE CLUB cho Background, Content, Border và Overlay.')+
+  `<div class="foundation-toolbar">
+   <div class="foundation-search-wrap">${icon('search',15)}<input type="search" data-token-filter placeholder="Tìm semantic token (vd: bg/brand, content/neutral, DSColor)…" aria-label="Search semantic color tokens"></div>
+   <div class="segmented" role="tablist" aria-label="Brand view mode">
+    <button type="button" role="tab" data-brand-view="both" aria-selected="true">VNPT + VIBE CLUB</button>
+    <button type="button" role="tab" data-brand-view="VNPT" aria-selected="false">VNPT</button>
+    <button type="button" role="tab" data-brand-view="VIBE CLUB" aria-selected="false">VIBE CLUB</button>
+   </div>
+   <a href="/tokens.css" download class="mini-button">${icon('download',13)} tokens.css</a>
+  </div>`+sectionsHtml;
+}
+
+function renderRadiusTokensPage(collection,tokens){
+ const cards=tokens.map(t=>{
+  const swiftTok=swiftTokenName(collection.sourceCollectionName,t.name);
+  const px=Number(t.value)||0;
+  const previewRadius=Math.min(px,44);
+  return `<div class="foundation-visual-card radius-card" data-token-row data-mode="${escape(t.mode)}" data-name="${escape((t.name+' '+swiftTok+' '+px).toLowerCase())}">
+   <div class="radius-stage">
+    <div class="radius-preview-box" style="border-radius:${previewRadius}px">
+     <span>${px}pt</span>
+    </div>
+   </div>
+   <div class="foundation-card-meta">
+    <div class="foundation-card-row">
+     <button type="button" class="token-name" data-token="${escape(t.figmaVariableId)}" data-mode="${escape(t.mode)}"><code>${escape(t.name)}</code></button>
+     <span class="tag">${px}pt</span>
+    </div>
+    <button type="button" class="swift-token-pill" data-copy-value="${escape(swiftTok)}"><code>${escape(swiftTok)}</code>${icon('copy',12)}</button>
+   </div>
+  </div>`;
+ }).join('');
+ return pageHeader('Radius','Hệ thống bo góc (Corner Radius) từ 0pt đến Pill/Circle (999pt) đồng bộ trực tiếp với SwiftUI RoundedRectangle.')+
+  `<div class="foundation-toolbar">
+   <div class="foundation-search-wrap">${icon('search',15)}<input type="search" data-token-filter placeholder="Tìm token radius (vd: radius-16x, DSRadius.full)…" aria-label="Search radius tokens"></div>
+  </div>`+
+  section('radius-scale','Corner Radius Scale',`<div class="foundation-cards-grid">${cards}</div>`);
+}
+
+function renderSpacingOrDimensionPage(collection,tokens){
+ const isSpacing=collection.sourceCollectionName==='3. Spacing';
+ const title=isSpacing?'Spacing':'Primitive dimensions';
+ const lead=isSpacing
+  ?'Khoảng cách chuẩn (Inset, Inline, Stack) dùng cho padding và gap trong Auto Layout / SwiftUI Stack.'
+  :'Thang kích thước cơ sở (Base Dimension Scale) làm gốc cho Spacing, Radius và Typography.';
+ const rows=tokens.map(t=>{
+  const swiftTok=swiftTokenName(collection.sourceCollectionName,t.name);
+  const px=Number(t.value)||0;
+  const barWidth=px===0?2:Math.min(Math.round(px*1.75),360);
+  return `<div class="spacing-scale-row" data-token-row data-mode="${escape(t.mode)}" data-name="${escape((t.name+' '+swiftTok+' '+px).toLowerCase())}">
+   <div class="spacing-row-id">
+    <button type="button" class="token-name" data-token="${escape(t.figmaVariableId)}" data-mode="${escape(t.mode)}"><code>${escape(t.name)}</code></button>
+    <button type="button" class="swift-token-pill" data-copy-value="${escape(swiftTok)}"><code>${escape(swiftTok)}</code>${icon('copy',12)}</button>
+   </div>
+   <div class="spacing-row-value">
+    <strong>${px}pt</strong>
+    <span>${(px/16).toFixed(px%4===0?2:3).replace(/\.?0+$/,'')}rem</span>
+   </div>
+   <div class="spacing-row-visual">
+    <div class="spacing-ruler-bar" style="width:${barWidth}px"></div>
+    <span class="spacing-ruler-label">${px}px</span>
+   </div>
+  </div>`;
+ }).join('');
+ return pageHeader(title,lead)+
+  `<div class="foundation-toolbar">
+   <div class="foundation-search-wrap">${icon('search',15)}<input type="search" data-token-filter placeholder="Tìm kích thước (vd: 16x, 24x, DSSpacing)…" aria-label="Search spacing tokens"></div>
+  </div>`+
+  section('scale','Visual Scale',`<div class="spacing-scale-list">${rows}</div>`);
+}
+
+function renderTypographyTokensPage(collection,tokens){
+ const families=tokens.filter(t=>t.name.startsWith('font/Family/'));
+ const weights=tokens.filter(t=>t.name.startsWith('font/Weight/'));
+ const sizes=tokens.filter(t=>t.name.startsWith('font/Size/'));
+ const lineHeights=tokens.filter(t=>t.name.startsWith('font/Line-height/'));
+
+ const familyCards=families.map(t=>{
+  const platform=t.name.split('/').pop();
+  const swiftTok=swiftTokenName(collection.sourceCollectionName,t.name);
+  return `<div class="type-token-card family-card" data-token-row data-mode="${escape(t.mode)}" data-name="${escape((t.name+' '+t.value+' '+swiftTok).toLowerCase())}">
+   <div class="family-card-top">
+    <div>
+     <span class="tag">${escape(platform)}</span>
+     <h3>${escape(t.value)}</h3>
+    </div>
+    <span class="family-big-aa" style="font-family:'${escape(t.value)}',-apple-system,sans-serif">Aa</span>
+   </div>
+   <p class="family-alphabet" style="font-family:'${escape(t.value)}',-apple-system,sans-serif">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz · 0123456789</p>
+   <div class="foundation-card-row">
+    <button type="button" class="token-name" data-token="${escape(t.figmaVariableId)}" data-mode="${escape(t.mode)}"><code>${escape(t.name)}</code></button>
+    <button type="button" class="swift-token-pill" data-copy-value="${escape(swiftTok)}"><code>${escape(swiftTok)}</code>${icon('copy',12)}</button>
+   </div>
+  </div>`;
+ }).join('');
+
+ const weightCards=weights.map(t=>{
+  const wNum=/Bold/i.test(t.value)?700:/Medium/i.test(t.value)?500:400;
+  const swiftTok=swiftTokenName(collection.sourceCollectionName,t.name);
+  return `<div class="type-token-card weight-card" data-token-row data-mode="${escape(t.mode)}" data-name="${escape((t.name+' '+t.value+' '+swiftTok).toLowerCase())}">
+   <div class="weight-aa" style="font-weight:${wNum}">Aa</div>
+   <div class="weight-info">
+    <strong>${escape(t.value)} (${wNum})</strong>
+    <button type="button" class="token-name" data-token="${escape(t.figmaVariableId)}" data-mode="${escape(t.mode)}"><code>${escape(t.name)}</code></button>
+    <button type="button" class="swift-token-pill" data-copy-value="${escape(swiftTok)}"><code>${escape(swiftTok)}</code>${icon('copy',12)}</button>
+   </div>
+  </div>`;
+ }).join('');
+
+ const sizeRows=sizes.map(t=>{
+  const px=Number(t.value)||14;
+  const swiftTok=swiftTokenName(collection.sourceCollectionName,t.name);
+  return `<div class="type-size-row" data-token-row data-mode="${escape(t.mode)}" data-name="${escape((t.name+' '+px+' '+swiftTok).toLowerCase())}">
+   <div class="type-size-meta">
+    <button type="button" class="token-name" data-token="${escape(t.figmaVariableId)}" data-mode="${escape(t.mode)}"><code>${escape(t.name)}</code></button>
+    <span class="tag">${px}pt</span>
+    <button type="button" class="swift-token-pill" data-copy-value="${escape(swiftTok)}"><code>${escape(swiftTok)}</code>${icon('copy',12)}</button>
+   </div>
+   <div class="type-size-sample" style="font-size:${px}px;line-height:1.25">Trải nghiệm số My VNPT (${px}pt)</div>
+  </div>`;
+ }).join('');
+
+ const lhCards=lineHeights.map(t=>{
+  const px=Number(t.value)||20;
+  const swiftTok=swiftTokenName(collection.sourceCollectionName,t.name);
+  return `<div class="foundation-visual-card lh-card" data-token-row data-mode="${escape(t.mode)}" data-name="${escape((t.name+' '+px+' '+swiftTok).toLowerCase())}">
+   <div class="lh-visual-box" style="height:${Math.min(px*1.4,76)}px">
+    <span style="line-height:${px}px">Aa · ${px}pt</span>
+   </div>
+   <div class="foundation-card-meta">
+    <div class="foundation-card-row">
+     <button type="button" class="token-name" data-token="${escape(t.figmaVariableId)}" data-mode="${escape(t.mode)}"><code>${escape(t.name)}</code></button>
+     <span class="tag">${px}pt</span>
+    </div>
+    <button type="button" class="swift-token-pill" data-copy-value="${escape(swiftTok)}"><code>${escape(swiftTok)}</code>${icon('copy',12)}</button>
+   </div>
+  </div>`;
+ }).join('');
+
+ return pageHeader('Typography tokens','Các nguyên tử chữ (Font Family, Weight, Size và Line Height) cho iOS (SF Pro Display) và Android (Inter Tight).')+
+  `<div class="foundation-toolbar">
+   <div class="foundation-search-wrap">${icon('search',15)}<input type="search" data-token-filter placeholder="Tìm token chữ (vd: font/Size/lg, Bold, SF Pro Display)…" aria-label="Search typography tokens"></div>
+  </div>`+
+  section('font-family','Font Family',`<div class="family-cards-grid">${familyCards}</div>`)+
+  section('font-weight','Font Weight',`<div class="weight-cards-grid">${weightCards}</div>`)+
+  section('font-size','Font Size Scale',`<div class="type-size-list">${sizeRows}</div>`)+
+  section('line-height','Line Height Scale',`<div class="foundation-cards-grid">${lhCards}</div>`);
+}
+
+export function tokensPage(collection,I){
+ const tokens=I.tokens.filter(t=>t.collection===collection.sourceCollectionName);
+ if(collection.sourceCollectionName==='_Global Colors')return renderPrimitiveColorsPage(collection,tokens);
+ if(collection.sourceCollectionName==='1. Color modes')return renderSemanticColorsPage(collection,tokens);
+ if(collection.sourceCollectionName==='2. Radius')return renderRadiusTokensPage(collection,tokens);
+ if(collection.sourceCollectionName==='3. Spacing'||collection.sourceCollectionName==='_Global Dimension')return renderSpacingOrDimensionPage(collection,tokens);
+ if(collection.sourceCollectionName==='4. Typography')return renderTypographyTokensPage(collection,tokens);
+ return pageHeader(collection.title||collection.sourceCollectionName,'');
+}
+
+function stopRgba(c){
+ const r=Math.round((c.r||0)*255),g=Math.round((c.g||0)*255),b=Math.round((c.b||0)*255),a=Number((c.a??1).toFixed(3));
+ return a<1?`rgba(${r}, ${g}, ${b}, ${a})`:`rgb(${r}, ${g}, ${b})`;
+}
+function stopHex(c){
+ const hex='#'+['r','g','b'].map(k=>Math.round((c[k]||0)*255).toString(16).padStart(2,'0')).join('').toUpperCase();
+ return c.a!=null&&c.a<0.999?`${hex} (${Math.round(c.a*100)}%)`:hex;
+}
+function paintToCss(p){
+ if(!p||!p.gradientStops)return '#f4f4f4';
+ const stops=p.gradientStops.map(s=>`${stopRgba(s.color)} ${Math.round((s.position||0)*100)}%`).join(', ');
+ if(p.type==='GRADIENT_RADIAL')return `radial-gradient(circle at 50% 50%, ${stops})`;
+ if(p.type==='GRADIENT_ANGULAR')return `conic-gradient(from 0deg at 50% 50%, ${stops})`;
+ return `linear-gradient(135deg, ${stops})`;
+}
+function paintToSwiftUI(s){
+ const p=s.paints?.[0];
+ if(!p?.gradientStops)return `Color.clear`;
+ const stops=p.gradientStops.map(st=>{
+  const hex='#'+['r','g','b'].map(k=>Math.round((st.color[k]||0)*255).toString(16).padStart(2,'0')).join('').toUpperCase();
+  return `.init(color: Color(hex: "${hex}")${st.color.a!=null&&st.color.a<0.999?`.opacity(${Number(st.color.a.toFixed(2))})`:''}, location: ${Number((st.position||0).toFixed(2))})`;
+ }).join(', ');
+ return `LinearGradient(stops: [${stops}], startPoint: .topLeading, endPoint: .bottomTrailing)`;
+}
+
+function renderTypographyStylesPage(group){
+ const cats=[
+  {id:'display-styles',title:'Display',prefix:'Display/'},
+  {id:'title-styles',title:'Title',prefix:'Title/'},
+  {id:'body-styles',title:'Body',prefix:'Body/'},
+  {id:'button-styles',title:'Button & Action Links',prefix:'Button/'},
+  {id:'caption-styles',title:'Caption',prefix:'Caption/'}
+ ];
+ const renderStyleCard=s=>{
+  const weightNum=/Bold/i.test(s.fontName.style)?700:/Medium/i.test(s.fontName.style)?500:400;
+  const weightSwift=/Bold/i.test(s.fontName.style)?'bold':/Medium/i.test(s.fontName.style)?'medium':'regular';
+  const lh=s.lineHeight.value;
+  const underline=s.textDecoration==='UNDERLINE';
+  const swiftCode=`.font(.custom("${s.fontName.family}", size: ${s.fontSize}).weight(.${weightSwift}))${underline?'.underline()':''}`;
+  return `<div class="type-specimen-card" data-style-card data-name="${escape((s.name+' '+s.fontSize+' '+s.fontName.style).toLowerCase())}">
+   <div class="type-specimen-header">
+    <div class="type-specimen-title">
+     <code>${escape(s.name)}</code>
+     <div class="type-specimen-badges">
+      <span class="tag">${s.fontSize}pt / ${lh}pt</span>
+      <span class="tag">${escape(s.fontName.style)} (${weightNum})</span>
+      ${underline?'<span class="tag">Underline</span>':''}
+     </div>
+    </div>
+    <button type="button" class="swift-token-pill" data-copy-value="${escape(swiftCode)}" title="Copy SwiftUI Font Modifier">
+     <code>${escape(swiftCode)}</code>${icon('copy',12)}
+    </button>
+   </div>
+   <p class="type-specimen-sample" style="font-size:${s.fontSize}px;line-height:${lh}px;font-weight:${weightNum};text-decoration:${underline?'underline':'none'}">Thiết kế đồng nhất cho hệ sinh thái số My VNPT</p>
+  </div>`;
+ };
+ return pageHeader('Typography styles','40 kiểu chữ chuẩn hoá theo phân cấp Display, Title, Body, Button và Caption dùng font SF Pro Display.')+
+  `<div class="foundation-toolbar">
+   <div class="foundation-search-wrap">${icon('search',15)}<input type="search" data-style-filter placeholder="Tìm kiểu chữ (vd: Display xl, Title md, Caption, Bold)…" aria-label="Search typography styles"></div>
+   <a href="/data/styles.json" download class="mini-button">${icon('download',13)} Styles JSON</a>
+  </div>`+
+  cats.map(c=>{
+   const items=group.filter(s=>s.name.startsWith(c.prefix));
+   return section(c.id,c.title,`<div class="type-specimen-stack">${items.map(renderStyleCard).join('')}</div>`);
+  }).join('');
+}
+
+function renderPaintStylesPage(group){
+ const cats=[
+  {id:'brand-gradients',title:'Brand Gradients',test:n=>n.startsWith('Gradient/Brand/')},
+  {id:'linear-backgrounds',title:'Background Gradients',test:n=>n.startsWith('Gradient/Linear Background/')},
+  {id:'icon-gradients',title:'Icon Gradients',test:n=>n.startsWith('Gradient/Icon/')},
+  {id:'gray-gradients',title:'Neutral & Gray Gradients',test:n=>n.startsWith('Gradient/Gray/')},
+  {id:'border-paints',title:'Border & AI Glow Gradients',test:n=>n.startsWith('Border/')}
+ ];
+ const renderPaintCard=s=>{
+  const p=s.paints?.[0];
+  const cssGrad=paintToCss(p);
+  const swiftGrad=paintToSwiftUI(s);
+  const stops=(p?.gradientStops||[]).map(st=>`<span class="gradient-stop-chip"><span class="swatch mini-swatch" style="--swatch:${stopRgba(st.color)}"></span><code>${escape(stopHex(st.color))} · ${Math.round((st.position||0)*100)}%</code></span>`).join('');
+  return `<div class="paint-style-card" data-style-card data-name="${escape(s.name.toLowerCase())}">
+   <button type="button" class="paint-swatch-banner" style="background:${escape(cssGrad)}" data-copy-value="${escape(swiftGrad)}" aria-label="Copy SwiftUI Gradient for ${escape(s.name)}">
+    <span class="spectrum-copy-pill">${icon('copy',12)} Copy SwiftUI</span>
+   </button>
+   <div class="paint-card-body">
+    <div class="paint-card-head">
+     <strong>${escape(s.name)}</strong>
+     <span class="tag">${escape((p?.type||'GRADIENT').replace('GRADIENT_',''))}</span>
+    </div>
+    <div class="gradient-stops-row">${stops}</div>
+    <button type="button" class="swift-token-pill" data-copy-value="${escape(cssGrad)}" title="Copy CSS Gradient">
+     <code>${escape(cssGrad.slice(0,58))}${cssGrad.length>58?'…':''}</code>${icon('copy',12)}
+    </button>
+   </div>
+  </div>`;
+ };
+ return pageHeader('Gradients & paints','30 mẫu dải màu (Linear, Radial, Angular Gradients) dùng cho Background, Brand Surface, Icon và AI Border.')+
+  `<div class="foundation-toolbar">
+   <div class="foundation-search-wrap">${icon('search',15)}<input type="search" data-style-filter placeholder="Tìm gradient (vd: brand-01, icon, border-AI, linear)…" aria-label="Search paint styles"></div>
+  </div>`+
+  cats.map(c=>{
+   const items=group.filter(s=>c.test(s.name));
+   return section(c.id,c.title,`<div class="paint-cards-grid">${items.map(renderPaintCard).join('')}</div>`);
+  }).join('');
+}
+
+function renderEffectStylesPage(group){
+ const cats=[
+  {id:'elevation-shadows',title:'Elevation Drop Shadows',test:n=>n.startsWith('Shadows/')},
+  {id:'blur-glass',title:'Background Blur & Liquid Glass',test:n=>n.startsWith('Background blur/')||n.startsWith('Glass/')},
+  {id:'inner-shadows',title:'Inner Shadows (Embossed & Debossed)',test:n=>n.startsWith('Inner shadow/')}
+ ];
+ const renderEffectCard=s=>{
+  const boxShadows=[];
+  let blurPx=0,isGlass=false;
+  for(const ef of s.effects||[]){
+   if(ef.type==='DROP_SHADOW'||ef.type==='INNER_SHADOW'){
+    const x=ef.offset?.x||0,y=ef.offset?.y||0,r=ef.radius||0,sp=ef.spread||0;
+    boxShadows.push(`${ef.type==='INNER_SHADOW'?'inset ':''}${x}px ${y}px ${r}px ${sp}px ${stopRgba(ef.color||{r:0,g:0,b:0,a:0.12})}`);
+   }else if(ef.type==='BACKGROUND_BLUR'||ef.type==='GLASS'){
+    blurPx=Math.max(blurPx,ef.radius||16);
+    if(ef.type==='GLASS')isGlass=true;
+   }
+  }
+  const cssShadow=boxShadows.join(', ');
+  const firstShadow=(s.effects||[]).find(e=>e.type==='DROP_SHADOW'||e.type==='INNER_SHADOW');
+  const swiftCode=blurPx
+   ?`.background(.ultraThinMaterial) // blur ${blurPx}pt`
+   :firstShadow
+    ?`.shadow(color: Color.black.opacity(${Number((firstShadow.color?.a||0.08).toFixed(2))}), radius: ${firstShadow.radius||8}, x: ${firstShadow.offset?.x||0}, y: ${firstShadow.offset?.y||0})`
+    :`.shadow(radius: 8)`;
+  const specs=(s.effects||[]).map(ef=>{
+   if(ef.type==='DROP_SHADOW'||ef.type==='INNER_SHADOW'){
+    return `<span class="tag">${ef.type==='INNER_SHADOW'?'Inset':'Drop'} · Blur ${ef.radius}pt · Y ${ef.offset?.y||0}pt</span>`;
+   }
+   return `<span class="tag">${ef.type} · Blur ${ef.radius}pt</span>`;
+  }).join('');
+  const stageClass=blurPx?'effect-stage is-blur-stage':'effect-stage';
+  const boxStyle=[
+   cssShadow?`box-shadow:${cssShadow}`:'',
+   blurPx?`backdrop-filter:blur(${Math.min(blurPx,24)}px);-webkit-backdrop-filter:blur(${Math.min(blurPx,24)}px);background:rgba(255,255,255,${isGlass?0.55:0.68});border:1px solid rgba(255,255,255,0.65)`:''
+  ].filter(Boolean).join(';');
+  return `<div class="effect-style-card" data-style-card data-name="${escape(s.name.toLowerCase())}">
+   <div class="${stageClass}">
+    ${blurPx?'<div class="blur-stage-orb orb-1"></div><div class="blur-stage-orb orb-2"></div>':''}
+    <div class="effect-preview-box" style="${escape(boxStyle)}">
+     <span>${escape(s.name.split('/').pop())}</span>
+    </div>
+   </div>
+   <div class="paint-card-body">
+    <strong>${escape(s.name)}</strong>
+    <div class="type-specimen-badges">${specs}</div>
+    <button type="button" class="swift-token-pill" data-copy-value="${escape(swiftCode)}" title="Copy SwiftUI Effect">
+     <code>${escape(swiftCode)}</code>${icon('copy',12)}
+    </button>
+   </div>
+  </div>`;
+ };
+ return pageHeader('Shadows & effects','16 hiệu ứng đổ bóng phân tầng (Elevation Shadows), làm mờ nền (Background Blur), Liquid Glass và Inner Shadow.')+
+  `<div class="foundation-toolbar">
+   <div class="foundation-search-wrap">${icon('search',15)}<input type="search" data-style-filter placeholder="Tìm hiệu ứng (vd: shadow-md, blur, glass, embossed)…" aria-label="Search effect styles"></div>
+  </div>`+
+  cats.map(c=>{
+   const items=group.filter(s=>c.test(s.name));
+   return section(c.id,c.title,`<div class="paint-cards-grid">${items.map(renderEffectCard).join('')}</div>`);
+  }).join('');
+}
+
+function renderGridStylesPage(group){
+ const presets=[
+  {name:'Mobile · 4 Columns',cols:4,gutter:16,margin:16,desc:'Bố cục chuẩn cho màn hình điện thoại (375pt – 430pt).'},
+  {name:'Tablet · 6 Columns',cols:6,gutter:20,margin:24,desc:'Bố cục chuẩn cho iPad / Tablet màn hình trung bình.'},
+  {name:'Desktop / Grid/4 Col (Source Style)',cols:12,gutter:32,margin:32,desc:'Thông số thực tế trong Figma style Grid/4 Col: 12 cột, gutter 32pt, margin 32pt.'}
+ ];
+ const cards=presets.map(g=>`<div class="grid-preview-card">
+  <div class="grid-card-header">
+   <div>
+    <h3>${escape(g.name)}</h3>
+    <p>${escape(g.desc)}</p>
+   </div>
+   <div class="type-specimen-badges">
+    <span class="tag">${g.cols} Columns</span>
+    <span class="tag">Gutter ${g.gutter}pt</span>
+    <span class="tag">Margin ${g.margin}pt</span>
+   </div>
+  </div>
+  <div class="grid-visual-frame" style="padding:0 ${Math.min(g.margin,28)}px;gap:${Math.min(g.gutter,16)}px">
+   ${Array.from({length:g.cols},(_,i)=>`<div class="grid-visual-col"><span>${i+1}</span></div>`).join('')}
+  </div>
+ </div>`).join('');
+ return pageHeader('Grid styles','Hệ thống lưới cột (Column Layout Grids) căn chỉnh khoảng cách lề (Margin) và rãnh cột (Gutter) trên các kích thước màn hình.')+
+  section('grids','Layout Grid Specifications',`<div class="grid-cards-stack">${cards}</div>`);
+}
+
 export function stylePages(kind,I){
  const group=I.styles[kind];
- const title={text:'Typography styles',paint:'Gradients & paint styles',effect:'Shadows & effects',grid:'Grid styles'}[kind];
- const rows=group.map(s=>kind==='text'?`<div class="type-specimen"><div><code>${escape(s.name)}</code><p class="meta">${s.fontSize}px / ${s.lineHeight.value}${s.lineHeight.unit==='PIXELS'?'px':'%'} · ${escape(s.fontName.family)} · ${escape(s.fontName.style)}</p></div><p class="type-example" style="font-size:${s.fontSize}px;line-height:${s.lineHeight.value}${s.lineHeight.unit==='PIXELS'?'px':'%'};font-weight:${/Bold/.test(s.fontName.style)?700:/Medium/.test(s.fontName.style)?500:400}">Thiết kế cho mọi trải nghiệm</p><details><summary>Source specification</summary>${codeBlock(JSON.stringify(s,null,2))}</details></div>`:`<details class="component-record"><summary>${escape(s.name)}</summary><div class="record-body">${codeBlock(JSON.stringify(s,null,2))}</div></details>`).join('');
- return pageHeader(title,`${group.length} local Figma styles, giữ đầy đủ thông số và bindings.`)+section('styles','Styles',kind==='grid'?note('<code>Grid/4 Col</code> có actual count = 12, gutter = 32, offset = 32. Canvas guideline mô tả mobile 4, tablet 6, desktop 12 cột.','Cần review nguồn')+rows:rows)+section('source','Source',`<p>Spec JSON lưu trực tiếp từ Figma. Typography preview dùng SF Pro Display nếu thiết bị có sẵn; web fallback là font hệ thống.</p><a class="subtle-link" href="/data/styles.json" download>Download all styles ${icon('download',14)}</a>`);
+ if(kind==='text')return renderTypographyStylesPage(group);
+ if(kind==='paint')return renderPaintStylesPage(group);
+ if(kind==='effect')return renderEffectStylesPage(group);
+ if(kind==='grid')return renderGridStylesPage(group);
+ return '';
 }
 export function previewBox(p,I,live){
  const spec={source:p.source,componentSets:p.content.components.filter(c=>c.type==='COMPONENT_SET').map(c=>({...c,spec:p.content.formats[c.format]})),implementationStatus:'Figma specification; code adapters are identified separately'};

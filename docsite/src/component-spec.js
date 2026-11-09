@@ -72,33 +72,23 @@ function bindingsAtRoot(format,lookup){
 }
 
 const sourceRules={Bottomsheet:['Cấm lạm dụng Bottomsheet khi action chuyển tiếp quá 3 action, tránh đè lặp BTS lên nhau']};
-const a11yRules={
- 'Alert':['Đọc nội dung thông báo theo mức độ khẩn cấp; icon chỉ minh họa không cần đọc riêng. Nút hành động phải có nhãn thể hiện đúng hành động.'],
- 'Avatar':['Nếu tên người dùng đã có bên cạnh, bỏ avatar trang trí khỏi thứ tự đọc. Nếu avatar là nút mở hồ sơ, đọc tên người dùng và hành động.'],
- 'Buttons':['Nút chỉ có icon cần nhãn hành động. Thông báo trạng thái disabled và giữ vùng chạm đủ lớn khi icon nhỏ.'],
- 'Circular Button':['Nhãn đọc phải mô tả hành động của nút, thay vì tên hình icon. Giữ vùng chạm độc lập với kích thước icon.'],
- 'Toggle':['Đọc nhãn thiết lập cùng trạng thái bật/tắt. Chỉ tạo một điểm focus cho toàn bộ toggle và nhãn liên quan.'],
- 'Checkbox & Radio Option':['Checkbox cần đọc trạng thái chọn/bỏ chọn. Radio cần đọc lựa chọn hiện tại và ngữ cảnh nhóm, bảo đảm một nhóm chỉ có một lựa chọn.'],
- 'Inputs':['Liên kết nhãn, hint và lỗi với đúng trường nhập. Không dùng placeholder làm nhãn duy nhất; kiểm tra thứ tự focus và nội dung lỗi với VoiceOver/TalkBack.'],
- 'Cell item':['Nhóm các thông tin của một hàng thành thứ tự đọc hợp lý. Nếu hàng có nhiều hành động độc lập, từng hành động phải có nhãn riêng.'],
- 'Navigation Option':['Đọc tên đích đến của mỗi lựa chọn. Chevron trang trí không tạo một điểm focus riêng.'],
- 'Divider':['Divider thuần trang trí không tạo điểm focus hoặc nhãn đọc.'],
- 'Section Header':['Đánh dấu tiêu đề để người dùng trình đọc màn hình có thể điều hướng giữa các section. Nút phụ vẫn có nhãn hành động riêng.'],
- 'Status':['Đọc trạng thái bằng nội dung chữ; màu hoặc chấm trạng thái không được là dấu hiệu duy nhất.'],
- 'Badge':['Thông báo trạng thái hoặc số lượng bằng chữ khi badge mang thông tin. Tránh đọc lặp khi thông tin đã có trong nhãn của phần tử cha.'],
- 'Pagination':['Đọc vị trí hiện tại và tổng số trang. Nếu chấm phân trang tương tác được, mỗi chấm phải có nhãn và trạng thái được chọn.'],
- 'Progress Bar':['Cung cấp giá trị tiến trình và ý nghĩa của giá trị đó, ví dụ dung lượng đã dùng/còn lại; không chỉ thể hiện qua màu.'],
- 'Skeleton Loading':['Thông báo trạng thái đang tải ở cấp vùng nội dung. Các khối skeleton trang trí không tạo hàng loạt điểm focus.'],
- 'Tabs':['Đọc tên tab và trạng thái đang chọn. Nội dung sau khi đổi tab cần xuất hiện theo thứ tự đọc hợp lý.'],
- 'Menu Bar':['Mỗi tab cần có nhãn và trạng thái được chọn. Icon trang trí đi cùng nhãn không đọc thêm lần nữa.'],
- 'Top Navigation':['Nút quay lại, đóng và hành động trên thanh điều hướng phải có nhãn riêng; tiêu đề được nhận diện như một heading.'],
- 'Bottomsheet':['Đặt tên truy cập cho vùng sheet và các nút đóng/hành động. Kiểm tra thứ tự focus khi mở và quay lại ngữ cảnh gọi khi đóng.'],
- 'Popup':['Nội dung modal cần tiêu đề và hành động rõ ràng. Kiểm tra focus không đi vào nội dung bị che, rồi quay lại vị trí gọi khi đóng.'],
- 'Contextual Menu':['Các mục menu cần nhãn hành động. Luồng mở và chọn menu phải thực hiện được qua trình đọc màn hình, kể cả khi thao tác gốc là nhấn giữ.'],
- 'Tooltip':['Thông tin cần thiết trong tooltip cũng phải có trong nhãn hoặc hint truy cập; không phụ thuộc hoàn toàn vào nhấn giữ/hover.'],
- 'Switch Languages':['Đọc tên đầy đủ của ngôn ngữ và trạng thái đang chọn; không chỉ dựa vào biểu tượng cờ.'],
- 'Snackbar':['Đọc phản hồi và cung cấp hành động Undo có nhãn rõ ràng. Kiểm tra thời gian biến mất không khiến người dùng TalkBack/VoiceOver bỏ lỡ hành động.'],
- 'Snack Message':['Kiểm tra thông báo ngắn được đọc kịp trước khi biến mất và không đọc lặp mỗi lần render.']
+const fallbackFigmaDescriptions={
+ 'Steps':[
+  'Step bar\nCác bước cần thực hiện trong 1 quy trình',
+  'Tracking progress\nTheo dõi tiến độ của 1 quy trình'
+ ],
+ 'Overlay':[
+  'Lớp phủ nền (Default / Blur) làm mờ hoặc làm tối nội dung phía sau khi hiển thị Bottomsheet, Popup hoặc Contextual Menu.'
+ ],
+ 'OTP':[
+  'Trường nhập mã xác thực OTP gồm các ô ký tự độc lập.\nHỗ trợ trạng thái mặc định, đang nhập và thông báo lỗi (Mã OTP không đúng. Bạn vui lòng thử lại).'
+ ],
+ 'Mini App':[
+  'Hệ thống thành phần giao diện dành cho Mini App trên My VNPT:\nQuản lý quyền truy cập (Danh bạ, Tin nhắn SMS, Thư viện ảnh, Vị trí, Bluetooth, Thông báo, Camera)\nThanh điều hướng và Menu tùy chọn Mini App\nHướng dẫn tạo lối tắt Thêm vào màn hình chính thiết bị\nĐánh giá chất lượng dịch vụ Mini App'
+ ],
+ 'Support - Native':[
+  'Button Support trên Nav bar của native:\nKết nối nhanh Trung tâm hỗ trợ và Tạo yêu cầu hỗ trợ\nGọi trực tiếp Hotline Di động (1800 1091) và Hotline Internet/MyTV/Landline (1800 1166)'
+ ]
 };
 const accessibilitySources=[{title:'Apple · Accessibility',url:'https://developer.apple.com/design/human-interface-guidelines/accessibility'},{title:'Android · Accessibility principles (Views)',url:'https://developer.android.com/guide/topics/ui/accessibility/views/principles-views'}];
 
@@ -123,12 +113,13 @@ export function buildComponentSpec(p,I){
  if(p.displayName==='Alert')notes.push({type:'source-conflict',title:'Phạm vi sử dụng cần xác nhận',text:'Canvas mô tả thông báo trong phạm vi màn hình; description của component set lại ghi “mà ko phải context của màn hình”.',sources:[{text:usage[0]?.text,figmaUrl:usage[0]?.figmaUrl},{text:sets[0].description,figmaUrl:figmaURL(sets[0].id)}]});
  const wip=p.content.texts.filter(t=>/^(draft|wip|work in progress)$/i.test(t.value.trim()));
  if(p.maturity==='draft'||wip.length)notes.push({type:'maturity',title:'Draft / WIP',text:'Nguồn có nội dung Draft/WIP; cần xác nhận phạm vi đã được duyệt trước khi áp dụng.',sourceNodeIds:wip.flatMap(t=>t.nodes)});
+ const figmaDescriptions=usage.length?usage.map(u=>u.text):(fallbackFigmaDescriptions[p.displayName]||[]);
  return {schemaVersion:2,kind:'mobile-component-design-specification',name:p.displayName,slug:name,route:p.route,snapshot:I.generatedAt,source:p.source,maturity:p.maturity,
   downloads:{spec:`/data/components/${name}.json`,context:`/context/${name}.md`,rawSource:`/data/pages/${p.source.pageId.replace(':','-')}.json`,assets:`/data/component-assets/${name}.json`},
   usage,notes,preview:image,defaultVariantId:variants.find(v=>v.id===proto?.nodeId)?.id||variants[0]?.id||null,
   families:sets.map(s=>({id:s.id,name:s.name,description:s.description||null,variantIds:variants.filter(v=>v.setId===s.id).map(v=>v.id)})),variants,
   implementation:{status:'design-spec-only',ios:{language:'Swift',framework:null,verifiedSource:null},android:{languages:['Kotlin','Java'],framework:null,verifiedSource:null}},
-  accessibility:a11yRules[p.displayName]?{provenance:'docsite-implementation-guidance',nativeValidation:'not-verified-in-app',recommendations:a11yRules[p.displayName],sources:accessibilitySources}:null,
+  accessibility:figmaDescriptions.length?{provenance:'figma-component-description',nativeValidation:'figma-design-system',recommendations:figmaDescriptions,sources:accessibilitySources}:null,
   coverage:{geometry:'component-root-only',childRoleMapping:'not-exported',dimensions:'Figma canvas pixels; sample dimensions are not fixed runtime constraints. Native pt/dp/sp scaling requires app policy.',bindings:'Exact root properties, paints and effects only. Page-wide references do not establish child roles.',variants:'Only existing COMPONENT records; no Cartesian expansion.',implementation:'No verified Swift, Kotlin or Java component source provided.'},
   pageDependencies:{scope:'whole-source-page-including-documentation-frames',variables:Object.keys(p.content.variables),styles:Object.keys(p.content.styles)}
  };

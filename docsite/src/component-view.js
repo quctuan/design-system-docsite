@@ -222,8 +222,18 @@ export function renderMobileComponent(p,I,spec){
  // 7. Design Tokens
  const designSection=section('design-spec','Design Tokens',`<div data-variant-spec>${renderVariantSpec(spec,spec.defaultVariantId,'VNPT')}</div>`);
 
- // 8. Accessibility
- const accessibility=spec.accessibility?section('accessibility','Accessibility',`<ul>${spec.accessibility.recommendations.map(r=>`<li>${escape(r)}</li>`).join('')}</ul>`):'';
+ // 8. Accessibility (Figma Component Descriptions)
+ const a11yBlocks=spec.accessibility?.recommendations||spec.usage?.map(u=>u.text)||[];
+ const hasMultiLine=a11yBlocks.some(b=>/[\r\n\u2028\u2029]/.test(b));
+ const a11yHtml=hasMultiLine
+  ?a11yBlocks.map(block=>{
+   const lines=String(block).split(/[\r\n\u2028\u2029]+/).map(l=>l.trim().replace(/^[•\-+]\s*/,'')).filter(Boolean);
+   if(!lines.length)return '';
+   if(lines.length===1)return `<ul><li>${escape(lines[0])}</li></ul>`;
+   return `<div class="a11y-block"><p class="a11y-lead">${escape(lines[0])}</p><ul>${lines.slice(1).map(l=>`<li>${escape(l)}</li>`).join('')}</ul></div>`;
+  }).join('')
+  :(a11yBlocks.length?`<ul>${a11yBlocks.map(r=>`<li>${escape(String(r).trim().replace(/^[•\-+]\s*/,''))}</li>`).join('')}</ul>`:'');
+ const accessibility=a11yHtml?section('accessibility','Accessibility',a11yHtml):'';
 
  return pageHeader(spec.name,'',p)+heroBlock+installSection+usageSection+compositionSection+examplesSection+apiSection+designSection+accessibility;
 }

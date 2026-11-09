@@ -43,9 +43,22 @@ for(const [name,d] of Object.entries(live)){
 }
 const pageNav=inventory.pages.filter(p=>p.pageKind!=='separator').map(p=>({title:p.displayName,route:p.route,group:p.group,draft:p.maturity==='draft',pageId:p.source.pageId}));
 const colTitles={'_Global Colors':'Primitive colors','_Global Dimension':'Primitive dimensions','1. Color modes':'Color modes','2. Radius':'Radius','3. Spacing':'Spacing','4. Typography':'Typography tokens'};
-const colNav=inventory.collections.map(c=>({title:colTitles[c.sourceCollectionName],route:c.route,group:'foundations-and-tokens',collection:c.sourceCollectionName}));
+const colOrder=['1. Color modes','_Global Colors','4. Typography','3. Spacing','2. Radius','_Global Dimension'];
+const colNav=colOrder.map(name=>inventory.collections.find(c=>c.sourceCollectionName===name)).filter(Boolean).map(c=>({title:colTitles[c.sourceCollectionName],route:c.route,group:'foundations-and-tokens',collection:c.sourceCollectionName}));
 const extra=[{title:'Installation',route:'/docs/getting-started/installation',group:'getting-started'},{title:'Agent integration',route:'/docs/integrations/agents',group:'integrations'},{title:'Source notes',route:'/docs/integrations/source-notes',group:'integrations'},{title:'Typography styles',route:'/docs/foundations-and-tokens/typography-styles',group:'foundations-and-tokens',style:'text'},{title:'Gradients & paints',route:'/docs/foundations-and-tokens/paint-styles',group:'foundations-and-tokens',style:'paint'},{title:'Shadows & effects',route:'/docs/foundations-and-tokens/effect-styles',group:'foundations-and-tokens',style:'effect'},{title:'Grid styles',route:'/docs/foundations-and-tokens/grid-styles',group:'foundations-and-tokens',style:'grid'}];
-const nav=[...pageNav.filter(p=>p.group==='getting-started'),...extra.filter(p=>p.group==='getting-started'||p.group==='integrations'),...colNav,...extra.filter(p=>p.style),...pageNav.filter(p=>p.group!=='getting-started')].map(n=>({...n,title:n.title==='COMPONENTS'||n.title==='APPLICATION COMPONENTS'?'Overview':n.title}));
+const foundationsNav=[
+ colNav.find(c=>c.collection==='1. Color modes'),
+ colNav.find(c=>c.collection==='_Global Colors'),
+ extra.find(e=>e.style==='text'),
+ colNav.find(c=>c.collection==='4. Typography'),
+ colNav.find(c=>c.collection==='3. Spacing'),
+ colNav.find(c=>c.collection==='2. Radius'),
+ colNav.find(c=>c.collection==='_Global Dimension'),
+ extra.find(e=>e.style==='paint'),
+ extra.find(e=>e.style==='effect'),
+ extra.find(e=>e.style==='grid')
+].filter(Boolean);
+const nav=[...pageNav.filter(p=>p.group==='getting-started'),...extra.filter(p=>p.group==='getting-started'||p.group==='integrations'),...foundationsNav,...pageNav.filter(p=>p.group!=='getting-started'&&p.group!=='foundations-and-tokens')].map(n=>({...n,title:n.title==='COMPONENTS'||n.title==='APPLICATION COMPONENTS'?'Overview':n.title}));
 
 const componentPages=inventory.pages.filter(p=>['component','application-component'].includes(p.pageKind));
 const componentSpecs=Object.fromEntries(componentPages.map(p=>[p.source.pageId,buildComponentSpec(p,inventory)]));
