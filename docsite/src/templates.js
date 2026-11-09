@@ -618,7 +618,7 @@ export function sourcePage(p,I){
  body+=section('source-reference','Source reference',sourceGallery(p,I));
  if(p.pageKind==='cover')return body;
  if(p.content.components.length)body+=section('catalogue',p.group==='assets'?'Asset catalogue':'Component catalogue',componentCatalog(p));
- body+=section('source-content','Source content',textArchive(p));
+ if(p.pageKind!=='guideline'&&p.group!=='guidelines-and-history')body+=section('source-content','Source content',textArchive(p));
  if(Object.keys(p.content.variables).length)body+=section('token-bindings','Token bindings',bindingTable(p,I));
  body+=section('source','Source',`<p>${sourceLink(p.source.pageId,p.source.pageName)} · Snapshot ${escape(I.generatedAt)}</p><a href="/data/pages/${p.source.pageId.replace(':','-')}.json" download class="subtle-link">Download page JSON ${icon('download',14)}</a>`);
  return body;
