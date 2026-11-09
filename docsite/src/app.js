@@ -1,6 +1,6 @@
 import {escape,icon,codeBlock,tokenVar,cssValue} from '/templates.js';
 import {componentContext} from '/component-spec.js';
-import {renderVariantSpec} from '/component-view.js';
+import {renderVariantSpec,renderVariantAnatomy} from '/component-view.js';
 const data=JSON.parse(document.querySelector('#page-data').textContent);
 const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
 let toastTimer;
@@ -13,29 +13,60 @@ $$('button[data-theme]').forEach(b=>b.addEventListener('click',()=>theme(b.datas
 $$('[data-copy]').forEach(b=>b.addEventListener('click',()=>copy($('code',b.closest('.code-block')).textContent)));
 $$('[data-copy-value]').forEach(b=>b.addEventListener('click',()=>copy(b.dataset.copyValue)));
 $$('[data-copy-prompt]').forEach(b=>b.addEventListener('click',()=>copy(`Use the VNPT Design System documented at ${location.origin}. Read ${location.origin}/agents.md first. Component: ${data.page?.displayName||document.title}. Source specification: ${location.origin}/data/pages/${data.page?.source?.pageId?.replace(':','-')}.json. Choose an actual variant, preserve token names and aliases, and use VNPT or VIBE CLUB brand mode. Follow source guidelines and review source notes.`)));
-const variantSelect=$('[data-variant-select]'),brandSelect=$('[data-spec-brand]');
+const variantSelect=$('[data-variant-select]'),brandSelect=$('[data-spec-brand]'),playgroundBrand=$('[data-playground-brand]'),canvasBgSelect=$('[data-canvas-bg]');
 let variantRequest=0;
 let currentPreviewSource='';
-async function showCodePreview(id,request){
- const frame=$('[data-component-frame]'),code=$('[data-component-code]');if(!frame)return;
+
+function syncPropPills(variant){
+ if(!variant)return;
+ $$('[data-prop-family]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.propFamily===variant.family)));
+ const props=variant.variantProperties||{};
+ // Determine available options in current family
+ const familyVariants=data.componentSpec.variants.filter(v=>v.family===variant.family);
+ $$('[data-prop-dim]').forEach(b=>{
+  const dim=b.dataset.propDim,val=b.dataset.propVal;
+  const active=props[dim]===val;
+  const existsInFamily=familyVariants.some(v=>(v.variantProperties||{})[dim]===val);
+  b.setAttribute('aria-pressed',String(active));
+  b.classList.toggle('prop-pill-muted',!existsInFamily);
+ });
+ const badge=$('[data-active-variant-badge]');
+ if(badge){
+  const m=data.componentSpec.variantMatrix?.find(x=>x.id===variant.id);
+  badge.textContent=`Node ${variant.id}${m?` · ${m.dimensions} (${m.sizing})`:''}`;
+ }
+}
+
+async function showCodePreview(id,request,variant){
+ const frame=$('[data-component-frame]'),code=$('[data-component-code]'),swiftView=$('[data-code-view="swiftui"]'),cleanHtmlView=$('[data-code-view="clean-html"]');
+ if(!frame)return;
+ if(swiftView&&variant?.swiftuiCode)swiftView.innerHTML=codeBlock(variant.swiftuiCode,'SwiftUI · iOS 1:1 Figma Mapping');
+ if(cleanHtmlView&&variant?.cleanHtmlCode)cleanHtmlView.innerHTML=codeBlock(variant.cleanHtmlCode,'HTML · Scoped Figma CSS Variables');
  const item=data.codePreview?.cases.find(c=>c.id===id);
- const prompt=$('[data-copy-component-prompt]');prompt.disabled=true;currentPreviewSource='';
+ const prompt=$('[data-copy-component-prompt]');prompt.disabled=false;currentPreviewSource='';
  if(!item){frame.hidden=true;code.innerHTML='<p class="callout">Variant này hiện có design spec và Figma source; chưa có preview code đã đối chiếu. Chọn một ví dụ Usage để xem code chạy được.</p>';frame.parentElement.querySelector('.preview-unavailable')?.remove();frame.parentElement.insertAdjacentHTML('beforeend','<p class="preview-unavailable meta">Chưa có preview code cho variant này. Design spec bên dưới vẫn là dữ liệu Figma gốc.</p>');return;}
  frame.hidden=false;frame.parentElement.querySelector('.preview-unavailable')?.remove();
- const url=item.url+'?brand='+encodeURIComponent(brandSelect?.value||'VNPT');
+ const activeBrand=brandSelect?.value||'VNPT';
+ const url=item.url+'?brand='+encodeURIComponent(activeBrand);
  if(frame.getAttribute('src')!==url)frame.src=url;
- frame.parentElement.style.height=Math.max(452,Math.min(item.height+64,920))+'px';
+ frame.parentElement.style.height=Math.max(400,Math.min(item.height+80,880))+'px';
+ if(!canvasBgSelect||canvasBgSelect.value==='auto')frame.parentElement.style.background=item.canvas||'#fff';
  $('[data-download-preview]').href=item.url;$('[data-open-preview]').href=url;
  code.innerHTML=codeBlock('Đang tải code…','HTML · CSS · JavaScript');
  try{const response=await fetch(item.url);if(!response.ok)throw Error(response.status);const source=await response.text();if(request!==variantRequest)return;currentPreviewSource=source;code.innerHTML=codeBlock(source,'HTML · CSS · JavaScript');prompt.disabled=false;}catch{if(request===variantRequest)code.innerHTML='<p>Không tải được code. Chọn lại variant để thử lại.</p>';}
 }
+
 async function showVariant(){
  if(!data.componentSpec||!variantSelect)return;
  const request=++variantRequest;
  const variant=data.componentSpec.variants.find(v=>v.id===variantSelect.value);
- const copyButton=$('[data-copy-agent-context]');copyButton.disabled=true;$('[data-copy-component-prompt]').disabled=true;
- if(!variant.rootFields){
-  $('[data-variant-spec]').setAttribute('aria-busy','true');
+ if(!variant)return;
+ const copyButton=$('[data-copy-agent-context]');copyButton.disabled=true;
+ if(playgroundBrand&&brandSelect&&playgroundBrand.value!==brandSelect.value)playgroundBrand.value=brandSelect.value;
+ syncPropPills(variant);
+ if(!variant.rootFields||!variant.anatomy){
+  $('[data-variant-spec]')?.setAttribute('aria-busy','true');
+  $('[data-variant-anatomy]')?.setAttribute('aria-busy','true');
   try{
    const response=await fetch(`/data/component-variants/${data.componentSpec.slug}/${variant.id.replace(':','-')}.json`);
    if(!response.ok)throw Error(response.status);
@@ -43,28 +74,89 @@ async function showVariant(){
   }catch{if(request===variantRequest){$('[data-variant-spec]').innerHTML='<p>Không tải được spec. Chọn lại variant để thử lại.</p>';$('[data-variant-spec]').setAttribute('aria-busy','false');}return;}
  }
  if(request!==variantRequest)return;
- await showCodePreview(variant.id,request);if(request!==variantRequest)return;
- $('[data-variant-spec]').innerHTML=renderVariantSpec(data.componentSpec,variantSelect.value,brandSelect.value);
+ await showCodePreview(variant.id,request,variant);if(request!==variantRequest)return;
+ const activeBrand=brandSelect?.value||'VNPT';
+ if($('[data-variant-anatomy]')){
+  $('[data-variant-anatomy]').innerHTML=renderVariantAnatomy(data.componentSpec,variantSelect.value,activeBrand);
+  $('[data-variant-anatomy]').setAttribute('aria-busy','false');
+ }
+ $('[data-variant-spec]').innerHTML=renderVariantSpec(data.componentSpec,variantSelect.value,activeBrand);
  $('[data-variant-spec]').setAttribute('aria-busy','false');copyButton.disabled=false;
  $('[data-selected-figma]').href=variant.figmaUrl;
- const params=new URLSearchParams(location.search);params.set('variant',variant.id);params.set('brand',brandSelect.value);
+ const params=new URLSearchParams(location.search);params.set('variant',variant.id);params.set('brand',activeBrand);
  history.replaceState(null,'',location.pathname+'?'+params+location.hash);
 }
+
 if(data.componentSpec&&variantSelect){
  const params=new URLSearchParams(location.search);
  if(data.componentSpec.variants.some(v=>v.id===params.get('variant')))variantSelect.value=params.get('variant');
- if(['VNPT','VIBE CLUB'].includes(params.get('brand')))brandSelect.value=params.get('brand');
- variantSelect.addEventListener('change',showVariant);brandSelect.addEventListener('change',showVariant);
+ if(['VNPT','VIBE CLUB'].includes(params.get('brand'))){
+  brandSelect.value=params.get('brand');
+  if(playgroundBrand)playgroundBrand.value=params.get('brand');
+ }
+ variantSelect.addEventListener('change',showVariant);
+ brandSelect.addEventListener('change',()=>{if(playgroundBrand)playgroundBrand.value=brandSelect.value;showVariant();});
+ playgroundBrand?.addEventListener('change',()=>{brandSelect.value=playgroundBrand.value;showVariant();});
+ canvasBgSelect?.addEventListener('change',()=>{
+  const panel=$('#component-preview-panel');
+  if(!panel)return;
+  if(canvasBgSelect.value==='auto'){
+   const item=data.codePreview?.cases.find(c=>c.id===variantSelect.value);
+   panel.style.background=item?.canvas||'#fff';
+  }else{
+   panel.style.background=canvasBgSelect.value;
+  }
+ });
+ // Interactive property pills
+ $$('[data-prop-family]').forEach(btn=>btn.addEventListener('click',()=>{
+  const targetFamily=btn.dataset.propFamily;
+  const current=data.componentSpec.variants.find(v=>v.id===variantSelect.value);
+  const candidates=data.componentSpec.variants.filter(v=>v.family===targetFamily);
+  if(!candidates.length)return;
+  const curProps=current?.variantProperties||{};
+  let best=candidates[0],bestScore=-1;
+  for(const c of candidates){
+   const score=Object.entries(c.variantProperties||{}).reduce((n,[k,val])=>n+(curProps[k]===val?1:0),0);
+   if(score>bestScore){best=c;bestScore=score;}
+  }
+  variantSelect.value=best.id;
+  showVariant();
+ }));
+ $$('[data-prop-dim]').forEach(btn=>btn.addEventListener('click',()=>{
+  const dim=btn.dataset.propDim,val=btn.dataset.propVal;
+  const current=data.componentSpec.variants.find(v=>v.id===variantSelect.value);
+  const curProps=current?.variantProperties||{};
+  const sameFamily=data.componentSpec.variants.filter(v=>v.family===current?.family&&(v.variantProperties||{})[dim]===val);
+  const pool=sameFamily.length?sameFamily:data.componentSpec.variants.filter(v=>(v.variantProperties||{})[dim]===val);
+  if(!pool.length)return;
+  let best=pool[0],bestScore=-1;
+  for(const c of pool){
+   const score=Object.entries(c.variantProperties||{}).reduce((n,[k,vVal])=>n+(k!==dim&&curProps[k]===vVal?2:0),0)+(c.family===current?.family?5:0);
+   if(score>bestScore){best=c;bestScore=score;}
+  }
+  variantSelect.value=best.id;
+  showVariant();
+ }));
  showVariant();
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-component-code] [data-copy]');if(b)copy($('code',b.closest('.code-block')).textContent);});
+
+// Code language sub-tabs (SwiftUI / Clean HTML / Full Runtime)
+$$('[data-code-lang]').forEach(btn=>btn.addEventListener('click',()=>{
+ const lang=btn.dataset.codeLang;
+ $$('[data-code-lang]').forEach(b=>b.setAttribute('aria-selected',String(b===btn)));
+ $$('[data-code-view]').forEach(v=>v.hidden=v.dataset.codeView!==lang);
+}));
+
+document.addEventListener('click',e=>{const b=e.target.closest('#component-code-panel [data-copy], [data-component-code] [data-copy]');if(b)copy($('code',b.closest('.code-block')).textContent);});
 $('[data-copy-component-prompt]')?.addEventListener('click',()=>{
  const v=data.componentSpec.variants.find(v=>v.id===variantSelect.value);
- copy(`Use the VNPT Design System at ${location.origin}. Read ${location.origin}/agents.md.\nComponent: ${data.componentSpec.name}. Actual Figma variant: ${v.id}, ${v.name}. Brand: ${brandSelect.value}.\nFor iOS use Swift; for Android use Kotlin/Java with the app repository's framework. The code below is a runnable browser preview, not a native SDK. Preserve the selected design specification, token identities and assets when implementing native code.\n\n${componentContext(data.componentSpec,v.id,location.origin)}\n\nRunnable preview: ${location.origin}${data.codePreview.cases.find(c=>c.id===v.id).url}\n\n`+String.fromCharCode(96).repeat(3)+'html\n'+currentPreviewSource+'\n'+String.fromCharCode(96).repeat(3));
+ const previewCase=data.codePreview?.cases.find(c=>c.id===v.id);
+ copy(`Use the VNPT Design System at ${location.origin}. Read ${location.origin}/agents.md.\nComponent: ${data.componentSpec.name}. Actual Figma variant: ${v.id}, ${v.name}. Brand: ${brandSelect.value}.\nTarget: iOS SwiftUI (1:1 Figma node tree, auto-layout, and design tokens).\n\n${componentContext(data.componentSpec,v.id,location.origin)}${previewCase?`\nRunnable browser preview: ${location.origin}${previewCase.url}`:''}`);
 });
 $$('[data-select-example]').forEach(b=>b.addEventListener('click',async()=>{variantSelect.value=b.dataset.selectExample;await showVariant();$('[data-preview-tab="code"]').click();$('#preview-variants').scrollIntoView({behavior:'smooth'});}));
+$$('[data-select-matrix]').forEach(b=>b.addEventListener('click',async()=>{variantSelect.value=b.dataset.selectMatrix;await showVariant();$('#preview-variants').scrollIntoView({behavior:'smooth'});}));
 window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==$('[data-component-frame]')?.contentWindow)return;if(e.data.type==='vnpt-variant'&&e.data.slug===data.componentSpec?.slug&&data.codePreview.cases.some(c=>c.id===e.data.id)){variantSelect.value=e.data.id;showVariant();}if(e.data.type==='vnpt-action')toast(e.data.label+' activated');});
-const usageFilter=$('[data-usage-filter]');usageFilter?.addEventListener('input',()=>{let count=0;$$('[data-usage-case]').forEach(c=>{c.hidden=!c.dataset.name.includes(usageFilter.value.toLowerCase());if(!c.hidden)count++;});$('[data-usage-count]').textContent=count+' examples';$('.usage-empty').hidden=count>0;});
+const usageFilter=$('[data-usage-filter]');usageFilter?.addEventListener('input',()=>{let count=0;$$('[data-usage-case]').forEach(c=>{c.hidden=!c.dataset.name.includes(usageFilter.value.toLowerCase());if(!c.hidden)count++;});$('[data-usage-count]').textContent=count+' variants';$('.usage-empty').hidden=count>0;});
 const usageResize=new ResizeObserver(entries=>{for(const {target:stage} of entries){const frame=$('iframe',stage),w=Number(frame.dataset.width),h=Number(frame.dataset.height),scale=Math.min((stage.clientWidth-20)/w,(stage.clientHeight-20)/h,1);frame.style.width=w+'px';frame.style.height=h+'px';frame.style.transform=`translate(-50%,-50%) scale(${scale})`;}});$$('.usage-stage').forEach(s=>usageResize.observe(s));
 $$('[data-copy-agent-context]').forEach(b=>b.addEventListener('click',()=>copy(componentContext(data.componentSpec,variantSelect?.value,location.origin)+`\nSelected brand mode: ${brandSelect?.value||'VNPT'}\n`)));
 const bookmark=$('[data-bookmark]');if(bookmark){const key='ds-bookmark-'+location.pathname;bookmark.setAttribute('aria-pressed',String(localStorage.getItem(key)==='true'));bookmark.addEventListener('click',()=>{const v=bookmark.getAttribute('aria-pressed')!=='true';bookmark.setAttribute('aria-pressed',v);localStorage.setItem(key,String(v));toast(v?'Bookmarked':'Bookmark removed')})}
@@ -102,7 +194,6 @@ input.addEventListener('keydown',e=>{const rows=$$('.search-result');if(e.key===
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();dialog.open?dialog.close():openSearch()}});
 for(const d of [dialog,$('#token-dialog')])d.addEventListener('click',e=>{const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()});
 const tocLinks=$$('.toc-tree a');const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){tocLinks.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}}, {rootMargin:'-90px 0px -60% 0px'});$$('.doc-section').forEach(s=>observer.observe(s));
-// Legacy web preview interactions; not native Swift/Kotlin/Java implementations.
 const live=$('[data-live]');
 if(live&&data.live){const d=data.live;
  if(d.kind==='alert'){

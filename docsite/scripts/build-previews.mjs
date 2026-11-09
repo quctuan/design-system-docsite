@@ -7,14 +7,15 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {parseFragment,serialize} from 'parse5';
 import {declarations,unknown} from './preview-css.mjs';
 import {sceneHTML} from './scene-preview.mjs';
+import {buildTokenCatalog,extractVariantAnatomyAndCode} from './anatomy-swiftui.mjs';
 const require=createRequire(import.meta.url);
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const normal=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'');
-const cssName=s=>'--figma-'+s.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const rgb=c=>c?`rgba(${Math.round(c.r*255)},${Math.round(c.g*255)},${Math.round(c.b*255)},${c.a??1})`:'transparent';
 const attrs=n=>Object.fromEntries((n.attrs||[]).map(a=>[a.name,a.value]));
 const set=(n,k,v)=>{n.attrs=n.attrs||[];const a=n.attrs.find(a=>a.name===k);if(a)a.value=String(v);else n.attrs.push({name:k,value:String(v)});};
 const txt=n=>n.nodeName==='#text'?n.value:(n.childNodes||[]).map(txt).join('');
+const normVars=s=>String(s??'').replace(/var\(--(?!figma-|gradient-)([^,)]+)/g,(_,name)=>'var(--figma-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
 function walk(n,fn){fn(n);for(const c of n.childNodes||[])walk(c,fn);}
 function componentFactory(context){
  let code=context.code;
@@ -28,23 +29,13 @@ function componentFactory(context){
  const module={exports:{}};new Function('require','module','exports','React',compiled)(require,module,module.exports,React);
  return {render:v=>renderToStaticMarkup(React.createElement(module.exports.default,Object.fromEntries(Object.entries(v.variantProperties||{}).map(([key,value])=>{const p=propNames.find(p=>normal(p.name)===normal(key));return [p?.name||key,p?.boolean?/^(?:on|true|yes)$/i.test(value):value];})))),propNames};
 }
-function tokensCSS(I){
- const rules=[];for(const brand of ['VNPT','VIBE CLUB']){
-  const values=new Map();for(const t of I.tokens.filter(t=>t.collection!=='1. Color modes'||t.mode===brand)){
-   let v=t.value;if(t.type==='color')v=rgb({r:v.components[0],g:v.components[1],b:v.components[2],a:v.alpha});else if(v&&typeof v==='object'&&'r' in v)v=rgb(v);if(typeof v==='object')continue;
-   if(/font\/weight\//i.test(t.name))v=({Bold:700,Medium:500,Regular:400,Semibold:600}[v]??v);
-   else if(typeof v==='number')v+='px';
-   values.set(cssName(t.name),v);
-  }
-  rules.push(`[data-brand="${brand}"]{${[...values].map(([k,v])=>`${k}:${v}`).join(';')}}`);
- }return rules.join('\n');
-}
 function styleDOM(html,root){
  const dom=parseFragment(html);dom.childNodes=dom.childNodes.filter(n=>n.nodeName!=='link');
- walk(dom,n=>{if(!n.tagName)return;const a=attrs(n);if(a.class){let css=declarations(a.class);
+ walk(dom,n=>{if(!n.tagName)return;const a=attrs(n);const inlineStyle=a.style?normVars(a.style):'';if(a.class){let css=declarations(a.class);
   if(css.includes('border-width:')&&css.includes('border-style:')){const parts=css.split(';'),width=parts.findLast(x=>x.startsWith('border-width:')).slice(13),color=parts.findLast(x=>x.startsWith('border-color:'))?.slice(13)||'currentColor',style=parts.findLast(x=>x.startsWith('border-style:')).slice(13);css=parts.filter(x=>!/^border-(width|style|color):/.test(x)).concat(`outline:${width} ${style} ${color}`,`outline-offset:calc(${width} * -1)`).join(';');}
   if(n.tagName==='img'&&a.src?.endsWith('.svg'))css=css.split(';').filter(s=>!/^((?:min-|max-)?width|(?:min-|max-)?height):/.test(s)).join(';');
-  set(n,'style',css+(a.style?';'+a.style:''));n.attrs=n.attrs.filter(a=>a.name!=='class');}
+  set(n,'style',css+(inlineStyle?';'+inlineStyle:''));n.attrs=n.attrs.filter(a=>a.name!=='class');}
+  else if(inlineStyle){set(n,'style',inlineStyle);}
   if('data-sf-symbol' in a){const id=attrs(n.parentNode)['data-node-id'];const symbols=JSON.parse(fs.readFileSync(path.join(root,'source/sf-symbol-map.json')));const symbol=symbols.find(s=>s.id===id)||symbols.at(-1);n.tagName=n.nodeName='img';set(n,'src',symbol.url);set(n,'alt','');set(n,'style','display:block;align-self:center;flex:none');}
   const next=attrs(n);
   if(n.tagName==='img'&&next.src?.endsWith('.svg')){
@@ -96,7 +87,7 @@ function badgeHTML(p,v,layer,contexts,root){
  const color=attrs(templateText).style.match(/(?:^|;)color:([^;]+)/)?.[1]||rgb(fills[0]);
  const templateBG=attrs(templateRoot).style.match(/(?:^|;)background:([^;]+)/)?.[1],templateStroke=attrs(templateRoot).style.match(/(?:^|;)outline:([^;]+)/)?.[1];
  let icons='';if(v.variantProperties.Icon!=='False'){const children=templateRoot.childNodes||[];icons=children.filter(n=>n.tagName&&n.tagName!=='p').map(n=>{const sz=layer[1].find(c=>c[0]!=='TEXT')?.[2];if(sz){const a=attrs(n),original=Number(a.style.match(/(?:^|;)width:(\d+(?:\.\d+)?)px/)?.[1]);set(n,'style',(a.style||'')+`;width:${sz}px;height:${sz}px`);if(original&&original!==sz)walk(n,c=>{if(c.tagName==='img')set(c,'style',(attrs(c).style||'')+`;transform:scale(${sz/original});transform-origin:top left`);});}return serialize({nodeName:'#document-fragment',childNodes:[n]});}).join('');}
- const text=`<p style="font-family:'SF Pro Display',-apple-system,sans-serif;font-size:${size}px;font-weight:${weight};line-height:${line.value||size*1.3}px;color:${color};white-space:nowrap">${esc(label)}</p>`;
+ const text=`<p data-name="Label" style="font-family:'SF Pro Display',-apple-system,sans-serif;font-size:${size}px;font-weight:${weight};line-height:${line.value||size*1.3}px;color:${color};white-space:nowrap">${esc(label)}</p>`;
  const child=v.variantProperties.Icon==='Icon trailing'?text+icons:icons+text;
  return `<div data-node-id="${v.id}" style="display:flex;align-items:center;gap:${f.itemSpacing}px;padding:${f.paddingTop}px ${f.paddingRight}px ${f.paddingBottom}px ${f.paddingLeft}px;border-radius:${f.cornerRadius}px;background:${templateBG|| (paint?rgb({...paint.color,a:paint.opacity}):'transparent')};${stroke?`outline:${templateStroke||f.strokeWeight+'px solid '+rgb(stroke.color)};outline-offset:-${f.strokeWeight}px;`:''}">${child}</div>`;
 }
@@ -109,7 +100,9 @@ export function buildPreviews({root,out,I,write,json}){
  contexts=contexts.map(c=>({...c,code:localize(c.code)}));
  const factories=new Map(contexts.map(c=>[c.nodeId,componentFactory(c)]));
  const layers=new Map(JSON.parse(fs.readFileSync(path.join(root,'source/badge-layer-specs.json'))).map(x=>[x[0],x]));
- const tokens=tokensCSS(I),catalogue={},issues=[];
+ const catalog=buildTokenCatalog(I);
+ const tokens=catalog.buildTokensCSS(),catalogue={},issues=[];
+ const varLookup=varId=>{const e=catalog.byVarId.get(varId);return e?catalog.cssName(e.name):null;};
  const scenes=JSON.parse(fs.readFileSync(path.join(root,'source/additional-preview-scenes.json'))),sceneAssets=JSON.parse(fs.readFileSync(path.join(root,'source/additional-scene-assets.json'))),sceneInstances=JSON.parse(fs.readFileSync(path.join(root,'source/additional-scene-instances.json')));
  for(const p of I.pages.filter(p=>['component','application-component'].includes(p.pageKind))){
   const spec=I.componentSpecs[p.source.pageId],cases=[];
@@ -118,11 +111,11 @@ export function buildPreviews({root,out,I,write,json}){
    if(scenes[v.id])html=sceneHTML(scenes[v.id],sceneAssets,sceneInstances,instance=>{
     const factory=factories.get(instance.parent)||factories.get(instance.main);
     if(factory)return factory.render({variantProperties:Object.fromEntries(Object.entries(instance.properties).filter(([,v])=>v.type!=='INSTANCE_SWAP').map(([k,v])=>[k.split('#')[0],v.value]))});
-    if(instance.main==='9323:38484')return '<div style="position:relative;overflow:hidden;width:20px;height:20px"><div style="position:absolute;inset:8.33%"><img src="/assets/1104b480-0449-4fe2-b471-97e0e6a4d782.svg" alt=""></div></div>';
-    if(instance.main==='9323:38498')return '<img src="/assets/6ce3fbd5-5c38-4cbc-a102-fac98b1aa9ac.svg" alt="">';
+    if(instance.main==='9323:38484')return '<div data-name="Icon" style="position:relative;overflow:hidden;width:20px;height:20px"><div style="position:absolute;inset:8.33%"><img src="/assets/1104b480-0449-4fe2-b471-97e0e6a4d782.svg" alt=""></div></div>';
+    if(instance.main==='9323:38498')return '<img data-name="Icon" src="/assets/6ce3fbd5-5c38-4cbc-a102-fac98b1aa9ac.svg" alt="">';
     throw Error('No code or exact matching asset for '+instance.id);
-   });
-   else if(p.displayName==='Overlay')html=`<div data-node-id="${v.id}" style="width:375px;height:812px;background:rgba(10,22,45,${v.variantProperties.Type==='Blur'?'0.9':'0.6'});${v.variantProperties.Type==='Blur'?'backdrop-filter:blur(16px)':''}"></div>`;
+   },varLookup);
+   else if(p.displayName==='Overlay')html=`<div data-node-id="${v.id}" data-name="Backdrop Overlay" style="width:375px;height:812px;background:rgba(10,22,45,${v.variantProperties.Type==='Blur'?'0.9':'0.6'});${v.variantProperties.Type==='Blur'?'backdrop-filter:blur(16px)':''}"></div>`;
    else if(p.displayName==='Badge')html=badgeHTML(p,v,layers.get(v.id),contexts.filter(c=>p.content.components.some(v=>v.id===c.nodeId)),root);
    else if(ctx){try{html=factories.get(ctx.nodeId).render(v);}catch(e){issues.push({id:v.id,error:e.message});continue;}}
    else{issues.push({id:v.id,name:p.displayName,reason:'No high fidelity context available'});continue;}
@@ -131,6 +124,8 @@ export function buildPreviews({root,out,I,write,json}){
    const actualID=attrs(r)['data-node-id']||attrs(r).id?.replace(/^node-/,'').replace('_',':');
    if(actualID&&actualID!==v.id){issues.push({id:v.id,rendered:actualID,reason:'Source branch does not match variant'});continue;}
    semantics(dom,p,{...v,family:variant.family});
+   const extracted=extractVariantAnatomyAndCode({dom,p,v,variant,spec,catalog});
+   Object.assign(variant,extracted);
    const body=serialize(dom),url=`/previews/${spec.slug}/${v.id.replace(':','-')}.html`;
    const dark=variant.variantProperties.Type==='Dark',canvas=p.displayName==='Bottomsheet'?(dark?'#34404b':'#f3f4f6'):'#fff';
    const props=variant.variantProperties;
@@ -149,6 +144,7 @@ export function buildPreviews({root,out,I,write,json}){
    const files=[...new Set([...body.matchAll(/src="(\/assets\/[^" ]+)"/g)].map(m=>m[1]))];for(const f of files)if(!fs.existsSync(path.join(root,'public',f)))throw Error('Missing visible asset '+f);
    cases.push({id:v.id,name:v.name,family:variant.family,properties:v.variantProperties,url,files,width:v.width,height:v.height,canvas});
   }
+  spec.variantMatrix=spec.variants.map(v=>v.summaryMetrics).filter(Boolean);
   if(!cases.some(c=>c.id===spec.defaultVariantId)){fs.writeFileSync(path.join(root,'../work/live-preview-issues.json'),JSON.stringify(issues,null,2));throw Error('Missing default preview '+p.displayName);}
   catalogue[spec.slug]={name:p.displayName,defaultVariantId:spec.defaultVariantId,cases};
   json(`data/previews/${spec.slug}.json`,catalogue[spec.slug]);
