@@ -22,7 +22,7 @@ export function description(p) {
  const texts=p.content.texts.filter(t=>!t.hiddenOnly && t.value.length>60 && !/^https?:/.test(t.value));
  return texts[0]?.value || `${p.displayName} trong [Mobile App] Design System.`;
 }
-export function pageHeader(title,desc,p){return `<div class="page-heading"><div><h1>${escape(title)}</h1><p class="lead">${escape(desc)}</p></div><button class="icon-button" data-bookmark aria-label="Bookmark ${escape(title)}" aria-pressed="false">${icon('bookmark',18)}</button></div>${p?.maturity==='draft'?note('Nội dung trên trang Draft. Khi sử dụng, cần xác nhận với người quản lý design system.','Draft'):''}`;}
+export function pageHeader(title,desc){return `<div class="page-heading"><div><h1>${escape(title)}</h1>${desc?`<p class="lead">${escape(desc)}</p>`:''}</div><button class="icon-button" data-bookmark aria-label="Bookmark ${escape(title)}" aria-pressed="false">${icon('bookmark',18)}</button></div>`;}
 export function textArchive(p){
  return `<div class="archive-controls"><input type="search" data-text-filter placeholder="Tìm nội dung trong trang…" aria-label="Tìm nội dung nguồn"><a href="/data/pages/${p.source.pageId.replace(':','-')}.json" download class="subtle-link">Download JSON ${icon('download',14)}</a></div><div class="source-texts">${p.content.texts.map(t=>`<div class="source-text" data-text-row><p>${escape(t.value).replaceAll('\n','<br>')}</p><div class="text-meta">${t.hiddenOnly?'<span class="tag">Hidden in Figma</span>':''}${sourceLink(t.nodes[0],`${t.nodes.length} text node${t.nodes.length>1?'s':''}`)}<details><summary>Source IDs</summary><code>${escape(t.nodes.join('\n'))}</code><p>Section IDs: ${escape(t.sections.join(', '))}</p></details></div></div>`).join('')}</div>`;
 }

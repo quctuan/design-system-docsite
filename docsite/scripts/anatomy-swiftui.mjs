@@ -106,7 +106,6 @@ export function buildTokenCatalog(I) {
   const byCssVar = new Map();
   const byVarId = new Map();
 
-  // 1. Register all 420 local tokens from I.tokens
   const tokenGroups = new Map();
   for (const t of I.tokens) {
     if (!tokenGroups.has(t.figmaVariableId)) tokenGroups.set(t.figmaVariableId, []);
@@ -144,7 +143,6 @@ export function buildTokenCatalog(I) {
     }
   }
 
-  // 2. Register all external & figmaVariables records
   for (const r of records) {
     if (byVarId.has(r.id) && byCssVar.has(cssName(r.name))) continue;
     const meta = collections.get(r.variableCollectionId);
@@ -170,7 +168,6 @@ export function buildTokenCatalog(I) {
     if (!byCssVar.has(cName) && entry.vnptCss != null) byCssVar.set(cName, entry);
   }
 
-  // 3. Register known Figma alias shorthands used in live-contexts
   const aliasFallbacks = [
     ['--figma-spacing-xxs', 'spacing-2x', '2px'],
     ['--figma-spacing-xs', 'spacing-4x', '4px'],
@@ -296,7 +293,6 @@ export function extractVariantAnatomyAndCode({ dom, p, v, variant, spec, catalog
     const list = [];
     const seen = new Set();
 
-    // 1. If root, include exact root bindings from variant.bindings first (deduplicating identical corner/padding/fill bindings)
     if (isRoot && variant?.bindings?.length) {
       for (const b of variant.bindings) {
         const entry = catalog.byVarId.get(b.token.id);
@@ -324,7 +320,6 @@ export function extractVariantAnatomyAndCode({ dom, p, v, variant, spec, catalog
       }
     }
 
-    // 2. Scan inline style for var(--figma-...)
     const styleStr = a.style || '';
     for (const decl of styleStr.split(';')) {
       const idx = decl.indexOf(':');
@@ -338,7 +333,6 @@ export function extractVariantAnatomyAndCode({ dom, p, v, variant, spec, catalog
         const entry = catalog.byCssVar.get(varName);
         const tokenName = entry?.name || varName.replace(/^--figma-/, '').replace(/-/g, '/');
         const normProp = normalizePropertyLabel(cssProp);
-        // Skip if this normalized property already has a binding on this node
         if ([...seen].some(k => k.startsWith(normProp + '|'))) continue;
         const dedupKey = `${normProp}|${tokenName}`;
         seen.add(dedupKey);
@@ -391,22 +385,21 @@ export function extractVariantAnatomyAndCode({ dom, p, v, variant, spec, catalog
     const role = isRoot
       ? 'Root Container'
       : kind === 'icon'
-      ? 'Icon / Symbol'
+      ? 'Icon'
       : kind === 'input'
-      ? 'Input Control'
+      ? 'Input'
       : kind === 'text'
-      ? 'Typography / Text'
+      ? 'Text'
       : kind === 'image'
-      ? 'Image / Media'
+      ? 'Image'
       : a['data-demo-action'] !== undefined || n.tagName === 'button'
-      ? 'Interactive Button'
-      : 'Sub-container';
+      ? 'Button'
+      : 'Container';
 
     const name = isRoot
-      ? `${p.displayName} (Root)`
+      ? `${p.displayName}`
       : dName || (kind === 'text' ? `Text "${(textContent || '').slice(0, 24)}"` : kind === 'input' ? (a.placeholder || a['aria-label'] || 'Input') : kind === 'image' ? 'Image' : 'Container');
 
-    // Compute dimensions
     let widthStr, heightStr, sizingH = 'FIXED', sizingV = 'FIXED';
     if (isRoot) {
       sizingH = f.layoutSizingHorizontal || 'FIXED';
@@ -422,19 +415,18 @@ export function extractVariantAnatomyAndCode({ dom, p, v, variant, spec, catalog
       heightStr = hVal && hVal !== 'auto' ? `${hVal} (${sizingV})` : sizingV;
     }
 
-    // Compute layout & spacing
     let layoutMode = 'NONE', gapStr = null, paddingStr = null, radiusStr = null;
     if (isRoot && f.layoutMode && f.layoutMode !== 'NONE') {
-      layoutMode = f.layoutMode === 'HORIZONTAL' ? 'HStack (Row)' : 'VStack (Column)';
-      if (f.itemSpacing) gapStr = `${f.itemSpacing}px`;
+      layoutMode = f.layoutMode === 'HORIZONTAL' ? 'HStack' : 'VStack';
+      if (f.itemSpacing) gapStr = `${f.itemSpacing}pt`;
       if (f.paddingTop || f.paddingRight || f.paddingBottom || f.paddingLeft) {
-        paddingStr = `${f.paddingTop || 0}px ${f.paddingRight || 0}px ${f.paddingBottom || 0}px ${f.paddingLeft || 0}px`;
+        paddingStr = `${f.paddingTop || 0} ${f.paddingRight || 0} ${f.paddingBottom || 0} ${f.paddingLeft || 0}pt`;
       }
     } else if (st.display === 'flex' || st.display === 'inline-flex') {
-      layoutMode = st['flex-direction'] === 'column' ? 'VStack (Column)' : 'HStack (Row)';
+      layoutMode = st['flex-direction'] === 'column' ? 'VStack' : 'HStack';
       if (st.gap && st.gap !== '0px') gapStr = cleanMetricValue(st.gap);
     } else if (kind === 'container') {
-      layoutMode = 'ZStack / Frame';
+      layoutMode = 'ZStack';
     } else {
       layoutMode = pascalCase(kind);
     }
@@ -442,14 +434,14 @@ export function extractVariantAnatomyAndCode({ dom, p, v, variant, spec, catalog
     if (!paddingStr) {
       const pt = cleanMetricValue(st['padding-top']), pr = cleanMetricValue(st['padding-right']), pb = cleanMetricValue(st['padding-bottom']), pl = cleanMetricValue(st['padding-left']);
       if (st.padding && st.padding !== '0' && st.padding !== '0px') paddingStr = cleanMetricValue(st.padding);
-      else if (pt || pr || pb || pl) paddingStr = `${pt || '0px'} ${pr || '0px'} ${pb || '0px'} ${pl || '0px'}`;
+      else if (pt || pr || pb || pl) paddingStr = `${pt || '0'} ${pr || '0'} ${pb || '0'} ${pl || '0'}`;
     }
 
     if (isRoot && f.cornerRadius != null && f.cornerRadius > 0) {
-      radiusStr = `${f.cornerRadius}px`;
+      radiusStr = `${f.cornerRadius}pt`;
     } else if (isRoot && (f.topLeftRadius || f.topRightRadius || f.bottomLeftRadius || f.bottomRightRadius)) {
       const same4 = f.topLeftRadius === f.topRightRadius && f.topLeftRadius === f.bottomLeftRadius && f.topLeftRadius === f.bottomRightRadius;
-      radiusStr = same4 ? `${f.topLeftRadius}px` : `${f.topLeftRadius || 0}/${f.topRightRadius || 0}/${f.bottomRightRadius || 0}/${f.bottomLeftRadius || 0}px`;
+      radiusStr = same4 ? `${f.topLeftRadius}pt` : `${f.topLeftRadius || 0}/${f.topRightRadius || 0}/${f.bottomRightRadius || 0}/${f.bottomLeftRadius || 0}pt`;
     } else if (st['border-radius'] && st['border-radius'] !== '0' && st['border-radius'] !== '0px') {
       radiusStr = cleanMetricValue(st['border-radius']);
     }
@@ -521,7 +513,7 @@ export function extractVariantAnatomyAndCode({ dom, p, v, variant, spec, catalog
   const seenTok = new Set();
   for (const l of layers) {
     for (const t of l.tokens) {
-      const k = `${l.name}|${t.property}|${t.tokenName}`;
+      const k = `${t.property}|${t.tokenName}`;
       if (!seenTok.has(k)) {
         seenTok.add(k);
         allTokens.push({ layer: l.name, ...t });
@@ -535,26 +527,26 @@ export function extractVariantAnatomyAndCode({ dom, p, v, variant, spec, catalog
     family: variant.family,
     variantProperties: v.variantProperties || {},
     figmaUrl: variant.figmaUrl,
-    dimensions: `${Number(v.width.toFixed(1))} × ${Number(v.height.toFixed(1))}px`,
+    dimensions: `${Number(v.width.toFixed(1))} × ${Number(v.height.toFixed(1))}pt`,
     sizing: `${f.layoutSizingHorizontal || 'FIXED'} × ${f.layoutSizingVertical || 'FIXED'}`,
-    radius: rootLayer.layout?.radius || layers.find(l => l.layout?.radius)?.layout?.radius || '0px',
+    radius: rootLayer.layout?.radius || layers.find(l => l.layout?.radius)?.layout?.radius || '0pt',
     padding: rootLayer.layout?.padding || layers.find(l => l.layout?.padding)?.layout?.padding || '—',
     gap: rootLayer.layout?.gap || layers.find(l => l.layout?.gap)?.layout?.gap || '—',
     typography: textLayers.length
-      ? textLayers.slice(0, 2).map(t => `${t.typography.fontSize}/${t.typography.lineHeight} (w${t.typography.fontWeight})`).join(' · ')
+      ? textLayers.slice(0, 2).map(t => `${t.typography.fontSize}/${t.typography.lineHeight}`).join(' · ')
       : '—',
     iconSizes: iconLayers.length
       ? [...new Set(iconLayers.map(i => `${i.dimensions.width.split(' ')[0]}×${i.dimensions.height.split(' ')[0]}`))].join(', ')
       : '—',
     layerCount: layers.length,
     tokenCount: allTokens.length,
-    primaryTokens: allTokens.slice(0, 4).map(t => ({ name: t.tokenName, vnpt: t.vnptValue, vibe: t.vibeClubValue, isColor: t.isColor, swatch: t.swatchVnpt }))
+    primaryTokens: allTokens.slice(0, 4).map(t => ({ name: t.tokenName, swiftToken: t.swiftToken, vnpt: t.vnptValue, vibe: t.vibeClubValue, isColor: t.isColor, swatch: t.swatchVnpt }))
   };
 
-  const swiftuiCode = generateSwiftUICode({ p, v, variant, spec, layers, summaryMetrics, allTokens });
+  const { swiftuiCode, usageCode, compositionCode, tokensCode } = generateSwiftUIBundle({ p, v, variant, spec, layers, summaryMetrics, allTokens });
   const cleanHtmlCode = generateCleanHtmlCode({ p, v, variant, root, usedCssVars, catalog });
 
-  return { anatomy: layers, allTokens, summaryMetrics, swiftuiCode, cleanHtmlCode };
+  return { anatomy: layers, allTokens, summaryMetrics, swiftuiCode, usageCode, compositionCode, tokensCode, cleanHtmlCode };
 }
 
 function swiftWeight(w) {
@@ -572,13 +564,9 @@ function extractColorFromLiteral(lit = '') {
 }
 
 function swiftColorExpr(token, literalVal) {
-  if (token) {
-    return `${token.swiftToken} /* ${token.tokenName} · VNPT: ${token.vnptValue} | VIBE: ${token.vibeClubValue} */`;
-  }
+  if (token) return token.swiftToken;
   const cleanColor = extractColorFromLiteral(literalVal);
-  if (cleanColor) {
-    return `Color(hex: "${cleanColor}")`;
-  }
+  if (cleanColor) return `Color(hex: "${cleanColor}")`;
   return 'Color.primary';
 }
 
@@ -613,7 +601,7 @@ function sfSymbolForLayerName(name = '') {
   return 'circle.grid.2x2.fill';
 }
 
-function generateSwiftUICode({ p, v, variant, spec, layers, summaryMetrics, allTokens }) {
+function generateSwiftUIBundle({ p, v, variant, spec, layers, summaryMetrics, allTokens }) {
   const structName = `DS${pascalCase(p.displayName)}`;
   const props = v.variantProperties || {};
   const propEntries = Object.entries(props);
@@ -662,7 +650,7 @@ function generateSwiftUICode({ p, v, variant, spec, layers, summaryMetrics, allT
   const isVerticalRoot = f.layoutMode === 'VERTICAL' || rootLayer.layout?.mode?.startsWith('VStack');
   const rootGapToken = rootLayer.tokens?.find(t => /gap|itemSpacing/i.test(t.property));
   const rootGapNum = f.itemSpacing ?? parsePxNumber(rootLayer.layout?.gap, 0);
-  const rootGapExpr = rootGapToken ? `${rootGapToken.swiftToken} /* ${rootGapNum}pt */` : `${rootGapNum}`;
+  const rootGapExpr = rootGapToken ? rootGapToken.swiftToken : `${rootGapNum}`;
 
   const containerOpener = isHorizontalRoot
     ? `HStack(alignment: .center, spacing: ${rootGapExpr}) {`
@@ -673,7 +661,6 @@ function generateSwiftUICode({ p, v, variant, spec, layers, summaryMetrics, allT
   bodyLines.push(`        ${containerOpener}`);
 
   if (childLayers.length === 0) {
-    bodyLines.push(`            // Root layer (${v.id}) · ${Number(v.width.toFixed(1))} × ${Number(v.height.toFixed(1))}pt`);
     bodyLines.push(`            Color.clear`);
   } else {
     for (const l of childLayers.slice(0, 12)) {
@@ -684,10 +671,9 @@ function generateSwiftUICode({ p, v, variant, spec, layers, summaryMetrics, allT
         const weightExpr = swiftWeight(t.fontWeight);
         const colorTok = l.tokens?.find(tk => /color|foreground/i.test(tk.property));
         const sizeTok = l.tokens?.find(tk => /font size/i.test(tk.property));
-        const sizeExpr = sizeTok ? `${sizeTok.swiftToken} /* ${sizeNum}pt */` : `${sizeNum}`;
+        const sizeExpr = sizeTok ? sizeTok.swiftToken : `${sizeNum}`;
         const fgExpr = swiftColorExpr(colorTok, t.color !== 'inherit' ? t.color : null);
         const textLiteral = (t.sampleText || l.name || 'Label').replaceAll('"', '\\"');
-        bodyLines.push(`            // Layer [${l.nodeId}]: ${l.name} (${t.fontSize}/${t.lineHeight} · weight ${t.fontWeight})`);
         bodyLines.push(`            Text("${textLiteral}")`);
         bodyLines.push(`                .font(.custom("SF Pro Display", size: ${sizeExpr}).weight(${weightExpr}))`);
         if (lineNum > sizeNum) bodyLines.push(`                .lineSpacing(${Math.max(0, Number((lineNum - sizeNum).toFixed(1)))})`);
@@ -697,7 +683,6 @@ function generateSwiftUICode({ p, v, variant, spec, layers, summaryMetrics, allT
         const sizeNum = parsePxNumber(t.fontSize, 16);
         const colorTok = l.tokens?.find(tk => /color|foreground/i.test(tk.property));
         const placeholder = (t.sampleText || 'Placeholder').replaceAll('"', '\\"');
-        bodyLines.push(`            // Layer [${l.nodeId}]: Interactive Input (${l.name})`);
         bodyLines.push(`            TextField("${placeholder}", text: .constant(""))`);
         bodyLines.push(`                .font(.custom("SF Pro Display", size: ${sizeNum}).weight(${swiftWeight(t.fontWeight)}))`);
         bodyLines.push(`                .foregroundStyle(${swiftColorExpr(colorTok, null)})`);
@@ -705,7 +690,6 @@ function generateSwiftUICode({ p, v, variant, spec, layers, summaryMetrics, allT
         const wNum = parsePxNumber(l.dimensions.width, 24);
         const hNum = parsePxNumber(l.dimensions.height, 24);
         const sfName = sfSymbolForLayerName(l.name);
-        bodyLines.push(`            // Layer [${l.nodeId}]: Icon "${l.name}" (${wNum} × ${hNum}pt)`);
         bodyLines.push(`            Image(systemName: "${sfName}")`);
         bodyLines.push(`                .resizable()`);
         bodyLines.push(`                .scaledToFit()`);
@@ -713,7 +697,6 @@ function generateSwiftUICode({ p, v, variant, spec, layers, summaryMetrics, allT
       } else if (l.kind === 'image') {
         const wNum = parsePxNumber(l.dimensions.width, Number(v.width.toFixed(1)));
         const hNum = parsePxNumber(l.dimensions.height, Number(v.height.toFixed(1)));
-        bodyLines.push(`            // Layer [${l.nodeId}]: Image Media (${wNum} × ${hNum}pt)`);
         bodyLines.push(`            Image("${camelCase(p.displayName)}_asset")`);
         bodyLines.push(`                .resizable()`);
         bodyLines.push(`                .scaledToFill()`);
@@ -722,8 +705,6 @@ function generateSwiftUICode({ p, v, variant, spec, layers, summaryMetrics, allT
       } else if (l.kind === 'container' && (l.tokens.length > 0 || Object.keys(l.styleLiterals).length > 0)) {
         const bgTok = l.tokens.find(tk => /background|fill/i.test(tk.property));
         const radNum = parsePxNumber(l.layout?.radius, 0);
-        const gapTok = l.tokens.find(tk => /gap/i.test(tk.property));
-        bodyLines.push(`            // Sub-container [${l.nodeId}]: ${l.name} (${l.layout?.mode || 'Frame'}${gapTok ? ` · gap ${gapTok.swiftToken}` : ''})`);
         if (bgTok || l.styleLiterals.background) {
           bodyLines.push(`            RoundedRectangle(cornerRadius: ${radNum}, style: .continuous)`);
           bodyLines.push(`                .fill(${swiftColorExpr(bgTok, l.styleLiterals.background)})`);
@@ -738,16 +719,16 @@ function generateSwiftUICode({ p, v, variant, spec, layers, summaryMetrics, allT
   const pr = f.paddingRight ?? parsePxNumber(rootLayer.layout?.padding?.split(' ')[1], pt);
   const pb = f.paddingBottom ?? parsePxNumber(rootLayer.layout?.padding?.split(' ')[2], pt);
   const pl = f.paddingLeft ?? parsePxNumber(rootLayer.layout?.padding?.split(' ')[3], pr);
-  const padTok = rootLayer.tokens?.find(tk => /padding/i.test(tk.property));
+  const padXTok = rootLayer.tokens?.find(tk => tk.property === 'Padding X' || tk.property === 'Padding');
+  const padYTok = rootLayer.tokens?.find(tk => tk.property === 'Padding Y' || tk.property === 'Padding');
   if (pt || pr || pb || pl) {
-    const comment = padTok ? ` // ${padTok.tokenName}` : '';
     if (pt === pb && pl === pr && pt === pl) {
-      bodyLines.push(`        .padding(${pt})${comment}`);
+      bodyLines.push(`        .padding(${padXTok ? padXTok.swiftToken : pt})`);
     } else if (pt === pb && pl === pr) {
-      bodyLines.push(`        .padding(.horizontal, ${pl})${comment}`);
-      if (pt) bodyLines.push(`        .padding(.vertical, ${pt})`);
+      if (pl) bodyLines.push(`        .padding(.horizontal, ${padXTok ? padXTok.swiftToken : pl})`);
+      if (pt) bodyLines.push(`        .padding(.vertical, ${padYTok ? padYTok.swiftToken : pt})`);
     } else {
-      bodyLines.push(`        .padding(EdgeInsets(top: ${pt}, leading: ${pl}, bottom: ${pb}, trailing: ${pr}))${comment}`);
+      bodyLines.push(`        .padding(EdgeInsets(top: ${pt}, leading: ${pl}, bottom: ${pb}, trailing: ${pr}))`);
     }
   }
 
@@ -758,9 +739,9 @@ function generateSwiftUICode({ p, v, variant, spec, layers, summaryMetrics, allT
   if (sH === 'FIXED' && sV === 'FIXED') {
     bodyLines.push(`        .frame(width: ${wNum}, height: ${hNum})`);
   } else if (sH === 'FIXED' && sV === 'HUG') {
-    bodyLines.push(`        .frame(width: ${wNum}) // Height: HUG (${hNum}pt sample)`);
+    bodyLines.push(`        .frame(width: ${wNum})`);
   } else if (sH === 'HUG' && sV === 'FIXED') {
-    bodyLines.push(`        .frame(height: ${hNum}) // Width: HUG (${wNum}pt sample)`);
+    bodyLines.push(`        .frame(height: ${hNum})`);
   } else if (sH === 'FILL') {
     bodyLines.push(`        .frame(maxWidth: .infinity, minHeight: ${hNum})`);
   }
@@ -768,7 +749,7 @@ function generateSwiftUICode({ p, v, variant, spec, layers, summaryMetrics, allT
   const rootBgTok = rootLayer.tokens?.find(tk => /background|fill/i.test(tk.property));
   const rootRadTok = rootLayer.tokens?.find(tk => /radius|corner/i.test(tk.property));
   const radNum = f.cornerRadius ?? parsePxNumber(rootLayer.layout?.radius, 0);
-  const radExpr = rootRadTok ? `${rootRadTok.swiftToken} /* ${radNum}pt */` : `${radNum}`;
+  const radExpr = rootRadTok ? rootRadTok.swiftToken : `${radNum}`;
 
   if (rootBgTok || rootLayer.styleLiterals?.background) {
     bodyLines.push(`        .background(${swiftColorExpr(rootBgTok, rootLayer.styleLiterals?.background)})`);
@@ -789,38 +770,103 @@ function generateSwiftUICode({ p, v, variant, spec, layers, summaryMetrics, allT
     bodyLines.push(`        )`);
   }
 
-  const tokenLines = allTokens.length
-    ? allTokens.map(t => `// • [${t.layer}] ${t.property}: ${t.swiftToken} (${t.tokenName}) → VNPT: ${t.vnptValue} | VIBE CLUB: ${t.vibeClubValue}`)
-    : [`// • No variable bindings on this variant; uses literal Figma styles (${Number(v.width.toFixed(1))}×${Number(v.height.toFixed(1))}pt).`];
-
-  return [
+  // 1. Clean Usage Snippet (like shadcn/ui Usage section)
+  const usageCode = [
     `import SwiftUI`,
     ``,
-    `// MARK: - ${p.displayName} · ${v.name}`,
-    `// Figma Node ID: ${v.id} · Family: ${variant.family}`,
-    `// Figma Source: ${variant.figmaUrl}`,
-    `// Sample Dimensions: ${Number(v.width.toFixed(1))} × ${Number(v.height.toFixed(1))}pt (${sH} × ${sV})`,
-    `//`,
-    `// Bound Design Tokens (1:1 Figma Mapping):`,
-    ...tokenLines,
-    ``,
-    `// MARK: - Usage Example`,
-    `struct ${structName}Preview: View {`,
+    `struct ${structName}Example: View {`,
     `    var body: some View {`,
-    `        ${structName}(${callArgs.join(', ')})`,
+    callArgs.length
+      ? `        ${structName}(\n            ${callArgs.join(',\n            ')}\n        )`
+      : `        ${structName}()`,
     `    }`,
-    `}`,
+    `}`
+  ].join('\n');
+
+  // 2. Clean Composition Tree (like shadcn/ui Composition section)
+  const compLines = [`${structName} (${rootLayer.layout?.mode || 'View'}${rootLayer.layout?.gap ? ` · spacing: ${rootLayer.layout.gap}` : ''})`];
+  childLayers.slice(0, 10).forEach((l, idx, arr) => {
+    const isLast = idx === arr.length - 1;
+    const branch = l.depth > 1 ? `│   ${isLast ? '└── ' : '├── '}` : `${isLast ? '└── ' : '├── '}`;
+    const detail = l.kind === 'text'
+      ? `Text · ${l.typography?.fontSize || '16px'}/${l.typography?.lineHeight || '24px'}`
+      : l.kind === 'icon'
+      ? `Image · ${l.dimensions.width.split(' ')[0]}×${l.dimensions.height.split(' ')[0]}`
+      : l.kind === 'input'
+      ? `TextField`
+      : `${l.layout?.mode || 'View'}${l.layout?.gap ? ` · spacing: ${l.layout.gap}` : ''}`;
+    compLines.push(`${branch}${pascalCase(l.name)} (${detail})`);
+  });
+  const compositionCode = compLines.join('\n');
+
+  // 3. Clean DSTokens.swift snippet for this component
+  const colorToks = allTokens.filter(t => t.swiftToken.startsWith('DSColor.'));
+  const spaceToks = allTokens.filter(t => t.swiftToken.startsWith('DSSpacing.'));
+  const radToks = allTokens.filter(t => t.swiftToken.startsWith('DSRadius.'));
+  const typoToks = allTokens.filter(t => t.swiftToken.startsWith('DSTypography.'));
+
+  const tokensCode = [
+    `import SwiftUI`,
     ``,
-    `// MARK: - 1:1 Component Implementation`,
+    `enum DSBrand: String, CaseIterable {`,
+    `    case vnpt = "VNPT"`,
+    `    case vibeClub = "VIBE CLUB"`,
+    `}`,
+    ...(colorToks.length ? [
+      ``,
+      `enum DSColor {`,
+      ...([...new Map(colorToks.map(t => [t.swiftToken, t])).values()].map(t =>
+        `    /// ${t.tokenName} — VNPT: ${t.vnptValue} | VIBE CLUB: ${t.vibeClubValue}\n    static let ${t.swiftToken.split('.').pop()} = Color(hex: "${extractColorFromLiteral(t.vnptValue) || '#3079FF'}")`
+      )),
+      `}`
+    ] : []),
+    ...(spaceToks.length ? [
+      ``,
+      `enum DSSpacing {`,
+      ...([...new Map(spaceToks.map(t => [t.swiftToken, t])).values()].map(t =>
+        `    static let ${t.swiftToken.split('.').pop()}: CGFloat = ${parsePxNumber(t.vnptValue, 8)}`
+      )),
+      `}`
+    ] : []),
+    ...(radToks.length ? [
+      ``,
+      `enum DSRadius {`,
+      ...([...new Map(radToks.map(t => [t.swiftToken, t])).values()].map(t =>
+        `    static let ${t.swiftToken.split('.').pop()}: CGFloat = ${parsePxNumber(t.vnptValue, 12)}`
+      )),
+      `}`
+    ] : []),
+    ...(typoToks.length ? [
+      ``,
+      `enum DSTypography {`,
+      `    enum Size {`,
+      ...([...new Map(typoToks.filter(t => t.swiftToken.includes('.Size.')).map(t => [t.swiftToken, t])).values()].map(t =>
+        `        static let ${t.swiftToken.split('.').pop()}: CGFloat = ${parsePxNumber(t.vnptValue, 16)}`
+      )),
+      `    }`,
+      `}`
+    ] : [])
+  ].join('\n');
+
+  // 4. Full SwiftUI Component Code
+  const swiftuiCode = [
+    `import SwiftUI`,
+    ``,
     `struct ${structName}: View {`,
     ...(enumBlocks.length ? [enumBlocks.join('\n\n'), ''] : []),
-    ...(structProps.length ? structProps : ['    // Single variant component']),
+    ...(structProps.length ? structProps : []),
     ``,
     `    var body: some View {`,
     ...bodyLines,
     `    }`,
+    `}`,
+    ``,
+    `#Preview {`,
+    `    ${structName}(${callArgs.join(', ')})`,
     `}`
   ].join('\n');
+
+  return { swiftuiCode, usageCode, compositionCode, tokensCode };
 }
 
 function formatHtmlTree(node, indent = 0) {
@@ -855,13 +901,13 @@ function generateCleanHtmlCode({ p, v, variant, root, usedCssVars, catalog }) {
   for (const cssKey of usedCssVars) {
     const entry = catalog.byCssVar.get(cssKey);
     if (entry) {
-      vnptVars.push(`  ${cssKey}: ${entry.vnptCss}; /* ${entry.name} */`);
-      vibeVars.push(`  ${cssKey}: ${entry.vibeClubCss}; /* ${entry.name} */`);
+      vnptVars.push(`  ${cssKey}: ${entry.vnptCss};`);
+      vibeVars.push(`  ${cssKey}: ${entry.vibeClubCss};`);
     }
   }
   const cssHeader = vnptVars.length
     ? `<style>\n[data-brand="VNPT"] {\n${vnptVars.join('\n')}\n}\n[data-brand="VIBE CLUB"] {\n${vibeVars.join('\n')}\n}\n</style>\n\n`
     : '';
   const htmlBody = root ? formatHtmlTree(root, 0).trim() : '';
-  return `<!-- ${p.displayName} · ${v.name} (Figma ${v.id}) -->\n${cssHeader}${htmlBody}`;
+  return `${cssHeader}${htmlBody}`;
 }

@@ -142,7 +142,7 @@ export function buildPreviews({root,out,I,write,json}){
    const source=`<!doctype html>\n<!-- VNPT ${p.displayName} · ${v.id} · ${v.name} -->\n<!-- Browser preview implementation; native app uses Swift / Kotlin / Java. -->\n<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(p.displayName)} · ${esc(v.name)}</title>\n<style>\n${reset}\n${tokens}\nbody{background:${canvas}}\n</style></head>\n<body data-brand="VNPT"><main class="stage"><div class="component">\n${body}\n</div>${p.displayName==='Bottomsheet'?'<button data-reopen hidden type="button">Mở lại Bottomsheet</button>':''}<span role="status" class="status" aria-live="polite"></span></main>\n<script>\n${script}\n</script></body></html>`;
    write(url.slice(1),source);
    const files=[...new Set([...body.matchAll(/src="(\/assets\/[^" ]+)"/g)].map(m=>m[1]))];for(const f of files)if(!fs.existsSync(path.join(root,'public',f)))throw Error('Missing visible asset '+f);
-   cases.push({id:v.id,name:v.name,family:variant.family,properties:v.variantProperties,url,files,width:v.width,height:v.height,canvas});
+   cases.push({id:v.id,name:v.name,family:variant.family,properties:v.variantProperties,url,files,width:v.width,height:v.height,canvas,usageCode:extracted.usageCode,swiftuiCode:extracted.swiftuiCode});
   }
   spec.variantMatrix=spec.variants.map(v=>v.summaryMetrics).filter(Boolean);
   if(!cases.some(c=>c.id===spec.defaultVariantId)){fs.writeFileSync(path.join(root,'../work/live-preview-issues.json'),JSON.stringify(issues,null,2));throw Error('Missing default preview '+p.displayName);}
