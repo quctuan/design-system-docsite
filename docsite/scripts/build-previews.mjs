@@ -63,7 +63,7 @@ function semantics(dom,p,v){
  const props=v.variantProperties||{},disabled=Object.values(props).some(x=>/disable/i.test(x))||(['Buttons','Circular Button'].includes(p.displayName)&&props.Active==='Off');
  const btn=n=>{n.tagName=n.nodeName='button';set(n,'type','button');set(n,'aria-label',txt(n).trim()||p.displayName);if(disabled)set(n,'disabled','');set(n,'style',(attrs(n).style||'')+';cursor:pointer;font:inherit');};
  if(p.displayName==='Buttons'||p.displayName==='Circular Button')btn(root);
- if(p.displayName==='Toggle'){btn(root);set(root,'role','switch');set(root,'aria-checked',String(props.Type==='On'));}
+ if(p.displayName==='Toggle'){btn(root);set(root,'role','switch');set(root,'aria-checked',String((props.Active??props.Type)==='On'));}
  if(p.displayName==='Checkbox & Radio Option'){
   btn(root);set(root,'role',/radio/i.test(v.family)?'radio':'checkbox');set(root,'aria-checked',props.Indeterminate==='On'?'mixed':String(Object.values(props).some(x=>/^Active/.test(x))));
  }
@@ -165,7 +165,7 @@ export function buildPreviews({root,out,I,write,json}){
    const body=serialize(dom),url=`/previews/${spec.slug}/${v.id.replace(':','-')}.html`;
    const dark=variant.variantProperties.Type==='Dark',canvas=p.displayName==='Bottomsheet'?(dark?'#34404b':'#f3f4f6'):(['Progress Bar','Steps'].includes(p.displayName)?'#eaecf0':'#fff');
    const props=variant.variantProperties;
-   const transition=p.displayName==='Toggle'?{Type:props.Type==='On'?'Off':'On'}:
+   const transition=p.displayName==='Toggle'?(props.Active?{Active:props.Active==='On'?'Off':'On'}:{Type:props.Type==='On'?'Off':'On'}):
     p.displayName==='Filter'?{Active:props.Active==='On'?'Off':'On'}:
     variant.family==='Check box'?{Tyoe:props.Tyoe==='Active'?'_Checkbox base':'Active',Indeterminate:'Off'}:
     variant.family==='Radio'?{Status:props.Status==='Active'?'Off':'Active'}:

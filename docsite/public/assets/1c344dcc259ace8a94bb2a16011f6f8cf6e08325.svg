@@ -1,0 +1,60 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="636.685" height="168.761" viewBox="0 0 636.685 168.761" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1000004865">
+<mask id="stroke0_20318_86655" fill="white">
+<path d="M384.726 70.7456C384.726 79.6602 355.005 86.8869 318.344 86.8869C281.682 86.8869 251.962 79.6602 251.962 70.7456C251.962 61.831 281.682 54.6043 318.344 54.6043C355.005 54.6043 384.726 61.831 384.726 70.7456Z"/>
+</mask>
+<ellipse id="Ellipse 4734687" cx="318.344" cy="70.7456" rx="66.382" ry="16.1413" stroke-width="0.5" stroke="white" mask="url(#stroke0_20318_86655)"/>
+<mask id="stroke1_20318_86655" fill="white">
+<path d="M365.287 70.7454C365.287 77.0496 344.27 82.1602 318.344 82.1602C292.417 82.1602 271.4 77.0496 271.4 70.7454C271.4 64.4412 292.417 59.3307 318.344 59.3307C344.27 59.3307 365.287 64.4412 365.287 70.7454Z"/>
+</mask>
+<ellipse id="Ellipse 4734688" cx="318.344" cy="70.7454" rx="46.9438" ry="11.4148" stroke-width="0.5" stroke="white" mask="url(#stroke1_20318_86655)"/>
+<mask id="stroke2_20318_86655" fill="white">
+<path d="M345.014 70.7456C345.014 74.3271 333.073 77.2306 318.344 77.2306C303.614 77.2306 291.674 74.3271 291.674 70.7456C291.674 67.164 303.614 64.2605 318.344 64.2605C333.073 64.2605 345.014 67.164 345.014 70.7456Z"/>
+</mask>
+<ellipse id="Ellipse 4734689" cx="318.344" cy="70.7456" rx="26.67" ry="6.48502" stroke-width="0.5" stroke="white" mask="url(#stroke2_20318_86655)"/>
+<mask id="stroke3_20318_86655" fill="white">
+<path d="M331.758 70.7453C331.758 72.5467 325.752 74.0071 318.344 74.0071C310.935 74.0071 304.929 72.5467 304.929 70.7453C304.929 68.9439 310.935 67.4836 318.344 67.4836C325.752 67.4836 331.758 68.9439 331.758 70.7453Z"/>
+</mask>
+<ellipse id="Ellipse 4734690" cx="318.344" cy="70.7453" rx="13.4141" ry="3.26174" stroke-width="0.5" stroke="white" mask="url(#stroke3_20318_86655)"/>
+<mask id="stroke4_20318_86655" fill="white">
+<path d="M405.703 70.7453C405.703 81.7396 369.217 90.6521 324.208 90.6521C279.2 90.6521 242.713 81.7396 242.713 70.7453C242.713 59.7511 279.2 50.8386 324.208 50.8386C369.217 50.8386 405.703 59.7511 405.703 70.7453Z"/>
+</mask>
+<ellipse id="Ellipse 4734686" cx="324.208" cy="70.7453" rx="81.4951" ry="19.9068" stroke-width="0.5" stroke="white" mask="url(#stroke4_20318_86655)"/>
+<mask id="stroke5_20318_86655" fill="white">
+<path d="M444.825 70.7454C444.825 84.5106 395.313 95.6695 334.238 95.6695C273.162 95.6695 223.651 84.5106 223.651 70.7454C223.651 56.9802 273.162 45.8213 334.238 45.8213C395.313 45.8213 444.825 56.9802 444.825 70.7454Z"/>
+</mask>
+<ellipse id="Ellipse 4734691" cx="334.238" cy="70.7454" rx="110.587" ry="24.9241" stroke-width="0.5" stroke="white" mask="url(#stroke5_20318_86655)"/>
+<mask id="stroke6_20318_86655" fill="white">
+<path d="M496.619 68.9604C496.619 86.7739 425.478 101.215 337.721 101.215C249.964 101.215 178.823 86.7739 178.823 68.9604C178.823 51.1469 249.964 36.7063 337.721 36.7063C425.478 36.7063 496.619 51.1469 496.619 68.9604Z"/>
+</mask>
+<ellipse id="Ellipse 4734692" cx="337.721" cy="68.9604" rx="158.898" ry="32.2541" stroke-width="0.5" stroke="white" mask="url(#stroke6_20318_86655)"/>
+<mask id="stroke7_20318_86655" fill="white">
+<path d="M496.62 70.7456C496.62 96.6611 416.803 117.67 318.343 117.67C219.884 117.67 140.067 96.6611 140.067 70.7456C140.067 44.8301 219.884 23.8215 318.343 23.8215C416.803 23.8215 496.62 44.8301 496.62 70.7456Z"/>
+</mask>
+<ellipse id="Ellipse 4734694" cx="318.343" cy="70.7456" rx="178.276" ry="46.9241" stroke-width="0.5" stroke="white" mask="url(#stroke7_20318_86655)"/>
+<g id="Ellipse 4734695" filter="url(#filter0_f_20318_86655)">
+<mask id="stroke8_20318_86655" fill="white">
+<path d="M584.083 85.883C584.083 123.683 465.107 154.326 318.342 154.326C171.578 154.326 52.6018 123.683 52.6018 85.883C52.6018 48.0831 171.578 17.4401 318.342 17.4401C465.107 17.4401 584.083 48.0831 584.083 85.883Z"/>
+</mask>
+<ellipse cx="318.342" cy="85.883" rx="265.741" ry="68.4429" stroke-width="0.5" stroke="white" mask="url(#stroke8_20318_86655)"/>
+</g>
+<g id="Ellipse 4734696" filter="url(#filter1_f_20318_86655)">
+<mask id="stroke9_20318_86655" fill="white">
+<path d="M635.885 84.3804C635.885 130.541 493.716 167.961 318.342 167.961C142.969 167.961 0.8 130.541 0.8 84.3804C0.8 38.2202 142.969 0.8 318.342 0.8C493.716 0.8 635.885 38.2202 635.885 84.3804Z"/>
+</mask>
+<ellipse cx="318.342" cy="84.3804" rx="317.542" ry="83.5804" stroke-width="0.5" stroke="white" mask="url(#stroke9_20318_86655)"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_20318_86655" x="52.3018" y="17.1401" width="532.081" height="137.486" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="0.15" result="effect1_foregroundBlur_20318_86655"/>
+</filter>
+<filter id="filter1_f_20318_86655" x="0" y="0" width="636.685" height="168.761" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="0.4" result="effect1_foregroundBlur_20318_86655"/>
+</filter>
+</defs>
+</svg>

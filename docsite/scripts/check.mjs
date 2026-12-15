@@ -59,7 +59,7 @@ for(const entry of componentIndex){
  assert(spec.preview.url.startsWith('/prototype-previews/'),'No screenshot selection backgrounds');
  for(const file of assetManifest.files)assert(exists(file.url),'Component asset reference');
 }
-assert.equal(normalizedVariants,571);
+assert.equal(normalizedVariants,590);
 const alertSpec=JSON.parse(fs.readFileSync(path.join(base,'data/components/alert.json'))),neutral=alertSpec.variants.find(v=>v.id==='4:3780');
 assert.equal(neutral.rootFields.find(r=>r.property==='layoutSizingVertical').value,'HUG');
 assert.equal(neutral.bindings.find(b=>b.property==='itemSpacing').token.modes[0].value,12);
@@ -70,7 +70,7 @@ assert.deepEqual(fs.readFileSync(path.join(base,'brand/vnpt-app-icon.png')),logo
 assert.deepEqual(fs.readFileSync(path.join(base,'favicon.png')),logo,'Use exact supplied favicon');
 const gallery=JSON.parse(fs.readFileSync(path.join(base,'data/asset-gallery.json')));
 const coverage=JSON.parse(fs.readFileSync(path.join(base,'data/preview-coverage.json')));
-assert.equal(coverage.components,40);assert.equal(coverage.cases,571);assert.deepEqual(coverage.issues,[]);assert.deepEqual(coverage.unknownUtilities,[]);
+assert.equal(coverage.components,40);assert.equal(coverage.cases,590);assert.deepEqual(coverage.issues,[]);assert.deepEqual(coverage.unknownUtilities,[]);
 for(const entry of componentIndex){
  const spec=JSON.parse(fs.readFileSync(path.join(base,entry.spec))),preview=JSON.parse(fs.readFileSync(path.join(base,`data/previews/${spec.slug}.json`)));
  assert.deepEqual(preview.cases.map(c=>c.id),spec.variants.map(v=>v.id));
@@ -85,6 +85,6 @@ for(const page of gallery.pages){
  assert.equal((html.match(/data-asset-row/g)||[]).length,page.items.length);
  for(const image of page.items){assert(exists('/'+image.path)&&exists('/'+image.thumbnail),'Gallery image and thumbnail');assert(image.pixelWidth>0&&image.pixelHeight>0&&image.masterScale>0);galleryImages++;}
 }
-assert.equal(galleryImages,1365,'All gallery assets exported');
+assert.equal(galleryImages,1382,'All gallery assets exported');
 const result={pagesChecked:pages,sourcePages:60,tokens:420,values:506,textNodeReferences:6297,components:2126,componentDocs:40,normalizedVariants,codePreviews:coverage.cases,exactRootBindings,assets:manifest.localAssets,galleryImages,brokenInternalLinks:errors.length};
 fs.writeFileSync(path.join(base,'qa.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));

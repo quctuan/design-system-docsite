@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="117" height="43" viewBox="0 0 117 43" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Union">
+<use xlink:href="#stroke0_20318_86638" fill="#A47831"/>
+<use xlink:href="#stroke0_20318_86638" fill="url(#paint0_linear_20318_86638)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_20318_86638" x1="44" y1="-19.9643" x2="115.083" y2="36.7738" gradientUnits="userSpaceOnUse">
+<stop stop-color="#764603"/>
+<stop offset="0.515739" stop-color="#E2B167"/>
+<stop offset="1" stop-color="#764603"/>
+</linearGradient>
+<path id="stroke0_20318_86638" d="M0 16C0 7.16344 7.16344 4.26821e-07 16 0H117V12C117 20.8366 109.837 28 101 28H16C7.51024 28 0.566252 34.6123 0.0341797 42.9678L0 43V16Z"/>
+</defs>
+</svg>

@@ -17619,6 +17619,162 @@
           "bytes": 2560,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39722-thumb.png"
+        },
+        {
+          "id": "20254:1999",
+          "name": "Icon/ Utilities / Type=internet contract",
+          "pageId": "6:4698",
+          "masterScale": 1,
+          "path": "gallery/icons/20254-1999@1x.png",
+          "pixelWidth": 48,
+          "pixelHeight": 48,
+          "bytes": 2992,
+          "format": "png",
+          "thumbnail": "gallery/icons/20254-1999-thumb.png"
+        },
+        {
+          "id": "17889:1990",
+          "name": "Icon/ Utilities / Type=Activate SIM",
+          "pageId": "6:4698",
+          "masterScale": 1,
+          "path": "gallery/icons/17889-1990@1x.png",
+          "pixelWidth": 48,
+          "pixelHeight": 48,
+          "bytes": 2757,
+          "format": "png",
+          "thumbnail": "gallery/icons/17889-1990-thumb.png"
+        },
+        {
+          "id": "18057:15794",
+          "name": "Icon/ Utilities / Type=Miss call",
+          "pageId": "6:4698",
+          "masterScale": 1,
+          "path": "gallery/icons/18057-15794@1x.png",
+          "pixelWidth": 48,
+          "pixelHeight": 48,
+          "bytes": 2661,
+          "format": "png",
+          "thumbnail": "gallery/icons/18057-15794-thumb.png"
+        },
+        {
+          "id": "18057:15819",
+          "name": "Icon/ Utilities / Type=Multi SIM",
+          "pageId": "6:4698",
+          "masterScale": 1,
+          "path": "gallery/icons/18057-15819@1x.png",
+          "pixelWidth": 48,
+          "pixelHeight": 48,
+          "bytes": 2702,
+          "format": "png",
+          "thumbnail": "gallery/icons/18057-15819-thumb.png"
+        },
+        {
+          "id": "18088:1993",
+          "name": "Icon/ Utilities / Type=Block spam call",
+          "pageId": "6:4698",
+          "masterScale": 1,
+          "path": "gallery/icons/18088-1993@1x.png",
+          "pixelWidth": 48,
+          "pixelHeight": 48,
+          "bytes": 2731,
+          "format": "png",
+          "thumbnail": "gallery/icons/18088-1993-thumb.png"
+        },
+        {
+          "id": "18041:2487",
+          "name": "Icon/ Utilities / Type=Contract",
+          "pageId": "6:4698",
+          "masterScale": 1,
+          "path": "gallery/icons/18041-2487@1x.png",
+          "pixelWidth": 48,
+          "pixelHeight": 48,
+          "bytes": 2903,
+          "format": "png",
+          "thumbnail": "gallery/icons/18041-2487-thumb.png"
+        },
+        {
+          "id": "18057:15798",
+          "name": "Icon/ Utilities / Type=Call message",
+          "pageId": "6:4698",
+          "masterScale": 1,
+          "path": "gallery/icons/18057-15798@1x.png",
+          "pixelWidth": 48,
+          "pixelHeight": 48,
+          "bytes": 2360,
+          "format": "png",
+          "thumbnail": "gallery/icons/18057-15798-thumb.png"
+        },
+        {
+          "id": "18041:4480",
+          "name": "Icon/ Utilities / Type=Enviroment",
+          "pageId": "6:4698",
+          "masterScale": 1,
+          "path": "gallery/icons/18041-4480@1x.png",
+          "pixelWidth": 48,
+          "pixelHeight": 48,
+          "bytes": 3201,
+          "format": "png",
+          "thumbnail": "gallery/icons/18041-4480-thumb.png"
+        },
+        {
+          "id": "18057:15802",
+          "name": "Icon/ Utilities / Type=Forward call",
+          "pageId": "6:4698",
+          "masterScale": 1,
+          "path": "gallery/icons/18057-15802@1x.png",
+          "pixelWidth": 48,
+          "pixelHeight": 48,
+          "bytes": 2436,
+          "format": "png",
+          "thumbnail": "gallery/icons/18057-15802-thumb.png"
+        },
+        {
+          "id": "18041:4487",
+          "name": "Icon/ Utilities / Type=Education",
+          "pageId": "6:4698",
+          "masterScale": 1,
+          "path": "gallery/icons/18041-4487@1x.png",
+          "pixelWidth": 48,
+          "pixelHeight": 48,
+          "bytes": 2837,
+          "format": "png",
+          "thumbnail": "gallery/icons/18041-4487-thumb.png"
+        },
+        {
+          "id": "18057:15806",
+          "name": "Icon/ Utilities / Type=Signature",
+          "pageId": "6:4698",
+          "masterScale": 1,
+          "path": "gallery/icons/18057-15806@1x.png",
+          "pixelWidth": 48,
+          "pixelHeight": 48,
+          "bytes": 1645,
+          "format": "png",
+          "thumbnail": "gallery/icons/18057-15806-thumb.png"
+        },
+        {
+          "id": "18057:15810",
+          "name": "Icon/ Utilities / Type=Call management",
+          "pageId": "6:4698",
+          "masterScale": 1,
+          "path": "gallery/icons/18057-15810@1x.png",
+          "pixelWidth": 48,
+          "pixelHeight": 48,
+          "bytes": 2200,
+          "format": "png",
+          "thumbnail": "gallery/icons/18057-15810-thumb.png"
+        },
+        {
+          "id": "18057:15823",
+          "name": "Icon/ Utilities / Type=Busy message",
+          "pageId": "6:4698",
+          "masterScale": 1,
+          "path": "gallery/icons/18057-15823@1x.png",
+          "pixelWidth": 48,
+          "pixelHeight": 48,
+          "bytes": 2520,
+          "format": "png",
+          "thumbnail": "gallery/icons/18057-15823-thumb.png"
         }
       ]
     },
@@ -18600,7 +18756,7 @@
         },
         {
           "id": "13332:69",
-          "name": "Illustration/ Depth / Type=Benefit Toptup",
+          "name": "Illustration/ Depth / Type=Benefit Topup",
           "pageId": "6:4697",
           "masterScale": 2,
           "path": "gallery/illustrations/13332-69@2x.png",
@@ -18753,6 +18909,54 @@
           "bytes": 543294,
           "format": "png",
           "thumbnail": "gallery/illustrations/16718-39-thumb.png"
+        },
+        {
+          "id": "18006:1121",
+          "name": "Illustration/ Meaning / Type=No Internet",
+          "pageId": "6:4697",
+          "masterScale": 1,
+          "path": "gallery/illustrations/18006-1121@1x.png",
+          "pixelWidth": 200,
+          "pixelHeight": 200,
+          "bytes": 18178,
+          "format": "png",
+          "thumbnail": "gallery/illustrations/18006-1121-thumb.png"
+        },
+        {
+          "id": "18786:518",
+          "name": "Illustration/ Meaning / Type=Quà vật phẩm",
+          "pageId": "6:4697",
+          "masterScale": 1,
+          "path": "gallery/illustrations/18786-518@1x.png",
+          "pixelWidth": 200,
+          "pixelHeight": 200,
+          "bytes": 30236,
+          "format": "png",
+          "thumbnail": "gallery/illustrations/18786-518-thumb.png"
+        },
+        {
+          "id": "19450:48",
+          "name": "Illustration/ Meaning / Type=Voucher Làm đẹp",
+          "pageId": "6:4697",
+          "masterScale": 1,
+          "path": "gallery/illustrations/19450-48@1x.png",
+          "pixelWidth": 200,
+          "pixelHeight": 200,
+          "bytes": 20509,
+          "format": "png",
+          "thumbnail": "gallery/illustrations/19450-48-thumb.png"
+        },
+        {
+          "id": "20106:17442",
+          "name": "Illustration/ Meaning / Type=Recipt",
+          "pageId": "6:4697",
+          "masterScale": 1,
+          "path": "gallery/illustrations/20106-17442@1x.png",
+          "pixelWidth": 200,
+          "pixelHeight": 200,
+          "bytes": 21210,
+          "format": "png",
+          "thumbnail": "gallery/illustrations/20106-17442-thumb.png"
         }
       ]
     }
