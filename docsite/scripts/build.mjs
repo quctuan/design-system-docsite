@@ -60,6 +60,8 @@ const foundationsNav=[
 ].filter(Boolean);
 const nav=[...pageNav.filter(p=>p.group==='getting-started'),...extra.filter(p=>p.group==='getting-started'||p.group==='integrations'),...foundationsNav,...pageNav.filter(p=>p.group!=='getting-started'&&p.group!=='foundations-and-tokens')].map(n=>({...n,title:n.title==='COMPONENTS'||n.title==='APPLICATION COMPONENTS'?'Overview':n.title}));
 
+const applicationOverview=nav.find(n=>n.pageId==='12834:4574');
+if(applicationOverview){nav.splice(nav.indexOf(applicationOverview),1);nav.splice(nav.findIndex(n=>n.group==='application'),0,applicationOverview);}
 const componentPages=inventory.pages.filter(p=>['component','application-component'].includes(p.pageKind));
 const componentSpecs=Object.fromEntries(componentPages.map(p=>[p.source.pageId,buildComponentSpec(p,inventory)]));
 Object.defineProperty(inventory,'componentSpecs',{value:componentSpecs});
