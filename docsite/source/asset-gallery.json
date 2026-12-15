@@ -8078,81 +8078,6 @@
           "group": "Icon/Payment method"
         },
         {
-          "id": "10097:27530",
-          "name": "Icon/Payment method/Mobile Money 2",
-          "width": 40,
-          "height": 40,
-          "pageId": "6:4698",
-          "masterScale": 4,
-          "path": "gallery/icons/10097-27530@4x.png",
-          "pixelWidth": 160,
-          "pixelHeight": 160,
-          "bytes": 3982,
-          "format": "png",
-          "thumbnail": "gallery/icons/10097-27530-thumb.png",
-          "group": "Icon/Payment method"
-        },
-        {
-          "id": "10097:27532",
-          "name": "Icon/Payment method/VNPT Pay 2",
-          "width": 40,
-          "height": 40,
-          "pageId": "6:4698",
-          "masterScale": 4,
-          "path": "gallery/icons/10097-27532@4x.png",
-          "pixelWidth": 160,
-          "pixelHeight": 160,
-          "bytes": 3330,
-          "format": "png",
-          "thumbnail": "gallery/icons/10097-27532-thumb.png",
-          "group": "Icon/Payment method"
-        },
-        {
-          "id": "10663:2547",
-          "name": "Icon/ International card / Property 1=JCB",
-          "width": 48,
-          "height": 48,
-          "pageId": "6:4698",
-          "masterScale": 4,
-          "path": "gallery/icons/10663-2547@4x.png",
-          "pixelWidth": 192,
-          "pixelHeight": 192,
-          "bytes": 6909,
-          "format": "png",
-          "thumbnail": "gallery/icons/10663-2547-thumb.png",
-          "group": "Icon/ International card"
-        },
-        {
-          "id": "10663:2546",
-          "name": "Icon/ International card / Property 1=Visa",
-          "width": 48,
-          "height": 48,
-          "pageId": "6:4698",
-          "masterScale": 4,
-          "path": "gallery/icons/10663-2546@4x.png",
-          "pixelWidth": 192,
-          "pixelHeight": 192,
-          "bytes": 7038,
-          "format": "png",
-          "thumbnail": "gallery/icons/10663-2546-thumb.png",
-          "group": "Icon/ International card"
-        },
-        {
-          "id": "10663:2545",
-          "name": "Icon/ International card / Property 1=Mastercard",
-          "width": 48,
-          "height": 48,
-          "pageId": "6:4698",
-          "masterScale": 4,
-          "path": "gallery/icons/10663-2545@4x.png",
-          "pixelWidth": 192,
-          "pixelHeight": 192,
-          "bytes": 7255,
-          "format": "png",
-          "thumbnail": "gallery/icons/10663-2545-thumb.png",
-          "group": "Icon/ International card"
-        },
-        {
           "id": "14116:18422",
           "name": "AQI",
           "width": 20,
@@ -8165,7 +8090,7 @@
           "bytes": 2204,
           "format": "png",
           "thumbnail": "gallery/icons/14116-18422-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37141",
@@ -8180,7 +8105,7 @@
           "bytes": 700,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37141-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37144",
@@ -8195,7 +8120,7 @@
           "bytes": 700,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37144-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37148",
@@ -8210,7 +8135,7 @@
           "bytes": 716,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37148-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37151",
@@ -8225,7 +8150,7 @@
           "bytes": 716,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37151-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37155",
@@ -8240,7 +8165,7 @@
           "bytes": 755,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37155-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37158",
@@ -8255,7 +8180,7 @@
           "bytes": 755,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37158-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37162",
@@ -8270,7 +8195,7 @@
           "bytes": 814,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37162-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37165",
@@ -8285,7 +8210,7 @@
           "bytes": 814,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37165-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37169",
@@ -8300,7 +8225,7 @@
           "bytes": 864,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37169-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37172",
@@ -8315,7 +8240,7 @@
           "bytes": 864,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37172-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37176",
@@ -8330,7 +8255,7 @@
           "bytes": 857,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37176-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37179",
@@ -8345,7 +8270,7 @@
           "bytes": 857,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37179-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37183",
@@ -8360,7 +8285,7 @@
           "bytes": 835,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37183-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37186",
@@ -8375,7 +8300,7 @@
           "bytes": 835,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37186-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37190",
@@ -8390,7 +8315,7 @@
           "bytes": 880,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37190-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37193",
@@ -8405,7 +8330,7 @@
           "bytes": 880,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37193-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37197",
@@ -8420,7 +8345,7 @@
           "bytes": 870,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37197-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37200",
@@ -8435,7 +8360,7 @@
           "bytes": 870,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37200-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37204",
@@ -8450,7 +8375,7 @@
           "bytes": 858,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37204-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37207",
@@ -8465,7 +8390,7 @@
           "bytes": 858,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37207-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37211",
@@ -8480,7 +8405,7 @@
           "bytes": 842,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37211-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37214",
@@ -8495,7 +8420,7 @@
           "bytes": 842,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37214-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37218",
@@ -8510,7 +8435,7 @@
           "bytes": 887,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37218-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37221",
@@ -8525,7 +8450,7 @@
           "bytes": 887,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37221-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37225",
@@ -8540,7 +8465,7 @@
           "bytes": 928,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37225-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37228",
@@ -8555,7 +8480,7 @@
           "bytes": 928,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37228-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37232",
@@ -8570,7 +8495,7 @@
           "bytes": 921,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37232-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37235",
@@ -8585,7 +8510,7 @@
           "bytes": 921,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37235-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37239",
@@ -8600,7 +8525,7 @@
           "bytes": 881,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37239-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37242",
@@ -8615,7 +8540,7 @@
           "bytes": 881,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37242-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37246",
@@ -8630,7 +8555,7 @@
           "bytes": 907,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37246-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37249",
@@ -8645,7 +8570,7 @@
           "bytes": 907,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37249-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37253",
@@ -8660,7 +8585,7 @@
           "bytes": 929,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37253-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37256",
@@ -8675,7 +8600,7 @@
           "bytes": 929,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37256-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37260",
@@ -8690,7 +8615,7 @@
           "bytes": 912,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37260-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37263",
@@ -8705,7 +8630,7 @@
           "bytes": 912,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37263-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37267",
@@ -8720,7 +8645,7 @@
           "bytes": 934,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37267-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37270",
@@ -8735,7 +8660,7 @@
           "bytes": 934,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37270-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37274",
@@ -8750,7 +8675,7 @@
           "bytes": 996,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37274-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37277",
@@ -8765,7 +8690,7 @@
           "bytes": 996,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37277-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37282",
@@ -8780,7 +8705,7 @@
           "bytes": 846,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37282-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37285",
@@ -8795,7 +8720,7 @@
           "bytes": 846,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37285-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37289",
@@ -8810,7 +8735,7 @@
           "bytes": 844,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37289-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37292",
@@ -8825,7 +8750,7 @@
           "bytes": 844,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37292-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37296",
@@ -8840,7 +8765,7 @@
           "bytes": 858,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37296-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37299",
@@ -8855,7 +8780,7 @@
           "bytes": 858,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37299-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37303",
@@ -8870,7 +8795,7 @@
           "bytes": 842,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37303-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37306",
@@ -8885,7 +8810,7 @@
           "bytes": 842,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37306-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37310",
@@ -8900,7 +8825,7 @@
           "bytes": 1061,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37310-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37313",
@@ -8915,7 +8840,7 @@
           "bytes": 1061,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37313-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37317",
@@ -8930,7 +8855,7 @@
           "bytes": 1057,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37317-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37320",
@@ -8945,7 +8870,7 @@
           "bytes": 1057,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37320-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37324",
@@ -8960,7 +8885,7 @@
           "bytes": 917,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37324-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37327",
@@ -8975,7 +8900,7 @@
           "bytes": 917,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37327-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37331",
@@ -8990,7 +8915,7 @@
           "bytes": 905,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37331-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37334",
@@ -9005,7 +8930,7 @@
           "bytes": 905,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37334-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37338",
@@ -9020,7 +8945,7 @@
           "bytes": 2312,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37338-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37341",
@@ -9035,7 +8960,7 @@
           "bytes": 2312,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37341-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37345",
@@ -9050,7 +8975,7 @@
           "bytes": 2310,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37345-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37348",
@@ -9065,7 +8990,7 @@
           "bytes": 2310,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37348-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37352",
@@ -9080,7 +9005,7 @@
           "bytes": 2366,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37352-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37355",
@@ -9095,7 +9020,7 @@
           "bytes": 2366,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37355-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37359",
@@ -9110,7 +9035,7 @@
           "bytes": 2360,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37359-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37362",
@@ -9125,7 +9050,7 @@
           "bytes": 2360,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37362-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37366",
@@ -9140,7 +9065,7 @@
           "bytes": 2974,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37366-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37369",
@@ -9155,7 +9080,7 @@
           "bytes": 2974,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37369-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37373",
@@ -9170,7 +9095,7 @@
           "bytes": 3000,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37373-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37376",
@@ -9185,7 +9110,7 @@
           "bytes": 3000,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37376-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37380",
@@ -9200,7 +9125,7 @@
           "bytes": 2479,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37380-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37383",
@@ -9215,7 +9140,7 @@
           "bytes": 2479,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37383-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37387",
@@ -9230,7 +9155,7 @@
           "bytes": 2979,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37387-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37390",
@@ -9245,7 +9170,7 @@
           "bytes": 2979,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37390-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37394",
@@ -9260,7 +9185,7 @@
           "bytes": 862,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37394-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37397",
@@ -9275,7 +9200,7 @@
           "bytes": 862,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37397-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37401",
@@ -9290,7 +9215,7 @@
           "bytes": 831,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37401-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37404",
@@ -9305,7 +9230,7 @@
           "bytes": 831,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37404-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37408",
@@ -9320,7 +9245,7 @@
           "bytes": 1739,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37408-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37411",
@@ -9335,7 +9260,7 @@
           "bytes": 1355,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37411-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37415",
@@ -9350,7 +9275,7 @@
           "bytes": 1703,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37415-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37418",
@@ -9365,7 +9290,7 @@
           "bytes": 1312,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37418-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37423",
@@ -9380,7 +9305,7 @@
           "bytes": 1114,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37423-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37426",
@@ -9395,7 +9320,7 @@
           "bytes": 893,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37426-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37430",
@@ -9410,7 +9335,7 @@
           "bytes": 1097,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37430-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37433",
@@ -9425,7 +9350,7 @@
           "bytes": 895,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37433-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37437",
@@ -9440,7 +9365,7 @@
           "bytes": 1842,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37437-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37440",
@@ -9455,7 +9380,7 @@
           "bytes": 1394,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37440-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37444",
@@ -9470,7 +9395,7 @@
           "bytes": 1837,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37444-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37447",
@@ -9485,7 +9410,7 @@
           "bytes": 1403,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37447-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37451",
@@ -9500,7 +9425,7 @@
           "bytes": 1428,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37451-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37454",
@@ -9515,7 +9440,7 @@
           "bytes": 1382,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37454-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37458",
@@ -9530,7 +9455,7 @@
           "bytes": 669,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37458-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37461",
@@ -9545,7 +9470,7 @@
           "bytes": 636,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37461-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37465",
@@ -9560,7 +9485,7 @@
           "bytes": 678,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37465-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37468",
@@ -9575,7 +9500,7 @@
           "bytes": 646,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37468-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37472",
@@ -9590,7 +9515,7 @@
           "bytes": 678,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37472-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37475",
@@ -9605,7 +9530,7 @@
           "bytes": 642,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37475-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37479",
@@ -9620,7 +9545,7 @@
           "bytes": 616,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37479-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37482",
@@ -9635,7 +9560,7 @@
           "bytes": 582,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37482-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37486",
@@ -9650,7 +9575,7 @@
           "bytes": 647,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37486-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37489",
@@ -9665,7 +9590,7 @@
           "bytes": 607,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37489-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37493",
@@ -9680,7 +9605,7 @@
           "bytes": 636,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37493-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37496",
@@ -9695,7 +9620,7 @@
           "bytes": 603,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37496-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37500",
@@ -9710,7 +9635,7 @@
           "bytes": 763,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37500-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37503",
@@ -9725,7 +9650,7 @@
           "bytes": 763,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37503-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37507",
@@ -9740,7 +9665,7 @@
           "bytes": 784,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37507-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37510",
@@ -9755,7 +9680,7 @@
           "bytes": 784,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37510-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37514",
@@ -9770,7 +9695,7 @@
           "bytes": 764,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37514-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37517",
@@ -9785,7 +9710,7 @@
           "bytes": 764,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37517-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37521",
@@ -9800,7 +9725,7 @@
           "bytes": 743,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37521-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37524",
@@ -9815,7 +9740,7 @@
           "bytes": 743,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37524-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37528",
@@ -9830,7 +9755,7 @@
           "bytes": 766,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37528-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37531",
@@ -9845,7 +9770,7 @@
           "bytes": 766,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37531-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37535",
@@ -9860,7 +9785,7 @@
           "bytes": 752,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37535-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37538",
@@ -9875,7 +9800,7 @@
           "bytes": 752,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37538-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37542",
@@ -9890,7 +9815,7 @@
           "bytes": 716,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37542-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37545",
@@ -9905,7 +9830,7 @@
           "bytes": 716,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37545-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37549",
@@ -9920,7 +9845,7 @@
           "bytes": 773,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37549-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37552",
@@ -9935,7 +9860,7 @@
           "bytes": 773,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37552-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37556",
@@ -9950,7 +9875,7 @@
           "bytes": 755,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37556-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37559",
@@ -9965,7 +9890,7 @@
           "bytes": 755,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37559-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37564",
@@ -9980,7 +9905,7 @@
           "bytes": 783,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37564-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37567",
@@ -9995,7 +9920,7 @@
           "bytes": 783,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37567-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37571",
@@ -10010,7 +9935,7 @@
           "bytes": 795,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37571-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37574",
@@ -10025,7 +9950,7 @@
           "bytes": 795,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37574-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37578",
@@ -10040,7 +9965,7 @@
           "bytes": 1014,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37578-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37581",
@@ -10055,7 +9980,7 @@
           "bytes": 1014,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37581-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37585",
@@ -10070,7 +9995,7 @@
           "bytes": 3569,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37585-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37590",
@@ -10085,7 +10010,7 @@
           "bytes": 2800,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37590-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37600",
@@ -10100,7 +10025,7 @@
           "bytes": 2141,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37600-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37605",
@@ -10115,7 +10040,7 @@
           "bytes": 1759,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37605-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37613",
@@ -10130,7 +10055,7 @@
           "bytes": 1088,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37613-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37615",
@@ -10145,7 +10070,7 @@
           "bytes": 980,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37615-thumb.png",
-          "group": "Icon system — A"
+          "group": "Icon system"
         },
         {
           "id": "9323:37620",
@@ -10160,7 +10085,7 @@
           "bytes": 414,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37620-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37623",
@@ -10175,7 +10100,7 @@
           "bytes": 414,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37623-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37627",
@@ -10190,7 +10115,7 @@
           "bytes": 2495,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37627-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37630",
@@ -10205,7 +10130,7 @@
           "bytes": 2495,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37630-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37634",
@@ -10220,7 +10145,7 @@
           "bytes": 1884,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37634-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37637",
@@ -10235,7 +10160,7 @@
           "bytes": 1224,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37637-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37641",
@@ -10250,7 +10175,7 @@
           "bytes": 1959,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37641-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37644",
@@ -10265,7 +10190,7 @@
           "bytes": 1528,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37644-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37648",
@@ -10280,7 +10205,7 @@
           "bytes": 1845,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37648-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37651",
@@ -10295,7 +10220,7 @@
           "bytes": 1419,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37651-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37655",
@@ -10310,7 +10235,7 @@
           "bytes": 926,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37655-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37658",
@@ -10325,7 +10250,7 @@
           "bytes": 908,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37658-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37662",
@@ -10340,7 +10265,7 @@
           "bytes": 1089,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37662-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37665",
@@ -10355,7 +10280,7 @@
           "bytes": 813,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37665-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37669",
@@ -10370,7 +10295,7 @@
           "bytes": 1153,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37669-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37672",
@@ -10385,7 +10310,7 @@
           "bytes": 839,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37672-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37676",
@@ -10400,7 +10325,7 @@
           "bytes": 1322,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37676-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37679",
@@ -10415,7 +10340,7 @@
           "bytes": 1130,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37679-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37683",
@@ -10430,7 +10355,7 @@
           "bytes": 1257,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37683-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37686",
@@ -10445,7 +10370,7 @@
           "bytes": 1022,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37686-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37690",
@@ -10460,7 +10385,7 @@
           "bytes": 1410,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37690-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37693",
@@ -10475,7 +10400,7 @@
           "bytes": 1156,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37693-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37697",
@@ -10490,7 +10415,7 @@
           "bytes": 767,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37697-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37700",
@@ -10505,7 +10430,7 @@
           "bytes": 808,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37700-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37704",
@@ -10520,7 +10445,7 @@
           "bytes": 1036,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37704-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37707",
@@ -10535,7 +10460,7 @@
           "bytes": 1057,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37707-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37711",
@@ -10550,7 +10475,7 @@
           "bytes": 1561,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37711-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37714",
@@ -10565,7 +10490,7 @@
           "bytes": 1313,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37714-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37718",
@@ -10580,7 +10505,7 @@
           "bytes": 818,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37718-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37721",
@@ -10595,7 +10520,7 @@
           "bytes": 931,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37721-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37725",
@@ -10610,7 +10535,7 @@
           "bytes": 873,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37725-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37728",
@@ -10625,7 +10550,7 @@
           "bytes": 925,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37728-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37732",
@@ -10640,7 +10565,7 @@
           "bytes": 2531,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37732-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37735",
@@ -10655,7 +10580,7 @@
           "bytes": 1794,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37735-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37739",
@@ -10670,7 +10595,7 @@
           "bytes": 2743,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37739-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37742",
@@ -10685,7 +10610,7 @@
           "bytes": 1992,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37742-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37746",
@@ -10700,7 +10625,7 @@
           "bytes": 3359,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37746-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37749",
@@ -10715,7 +10640,7 @@
           "bytes": 3303,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37749-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37753",
@@ -10730,7 +10655,7 @@
           "bytes": 525,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37753-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37756",
@@ -10745,7 +10670,7 @@
           "bytes": 525,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37756-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37761",
@@ -10760,7 +10685,7 @@
           "bytes": 679,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37761-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37764",
@@ -10775,7 +10700,7 @@
           "bytes": 679,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37764-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37768",
@@ -10790,7 +10715,7 @@
           "bytes": 652,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37768-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37771",
@@ -10805,7 +10730,7 @@
           "bytes": 652,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37771-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37775",
@@ -10820,7 +10745,7 @@
           "bytes": 674,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37775-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37778",
@@ -10835,7 +10760,7 @@
           "bytes": 674,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37778-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37782",
@@ -10850,7 +10775,7 @@
           "bytes": 658,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37782-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37785",
@@ -10865,7 +10790,7 @@
           "bytes": 658,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37785-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37789",
@@ -10880,7 +10805,7 @@
           "bytes": 558,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37789-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37792",
@@ -10895,7 +10820,7 @@
           "bytes": 558,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37792-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37796",
@@ -10910,7 +10835,7 @@
           "bytes": 538,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37796-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37799",
@@ -10925,7 +10850,7 @@
           "bytes": 538,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37799-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37803",
@@ -10940,7 +10865,7 @@
           "bytes": 646,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37803-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37806",
@@ -10955,7 +10880,7 @@
           "bytes": 646,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37806-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37810",
@@ -10970,7 +10895,7 @@
           "bytes": 541,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37810-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37813",
@@ -10985,7 +10910,7 @@
           "bytes": 541,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37813-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37817",
@@ -11000,7 +10925,7 @@
           "bytes": 539,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37817-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37820",
@@ -11015,7 +10940,7 @@
           "bytes": 539,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37820-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37824",
@@ -11030,7 +10955,7 @@
           "bytes": 2076,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37824-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37829",
@@ -11045,7 +10970,7 @@
           "bytes": 1558,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37829-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37834",
@@ -11060,7 +10985,7 @@
           "bytes": 2057,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37834-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37836",
@@ -11075,7 +11000,7 @@
           "bytes": 1653,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37836-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37839",
@@ -11090,7 +11015,7 @@
           "bytes": 1037,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37839-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37841",
@@ -11105,7 +11030,7 @@
           "bytes": 845,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37841-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:40132",
@@ -11120,7 +11045,7 @@
           "bytes": 1800,
           "format": "png",
           "thumbnail": "gallery/icons/9323-40132-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "11648:3006",
@@ -11135,7 +11060,7 @@
           "bytes": 1800,
           "format": "png",
           "thumbnail": "gallery/icons/11648-3006-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "12043:1571",
@@ -11150,7 +11075,7 @@
           "bytes": 2902,
           "format": "png",
           "thumbnail": "gallery/icons/12043-1571-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "12043:1588",
@@ -11165,7 +11090,7 @@
           "bytes": 2906,
           "format": "png",
           "thumbnail": "gallery/icons/12043-1588-thumb.png",
-          "group": "Icon system — B"
+          "group": "Icon system"
         },
         {
           "id": "9323:37846",
@@ -11180,7 +11105,7 @@
           "bytes": 706,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37846-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37849",
@@ -11195,7 +11120,7 @@
           "bytes": 630,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37849-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37853",
@@ -11210,7 +11135,7 @@
           "bytes": 706,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37853-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37856",
@@ -11225,7 +11150,7 @@
           "bytes": 633,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37856-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37860",
@@ -11240,7 +11165,7 @@
           "bytes": 648,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37860-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37863",
@@ -11255,7 +11180,7 @@
           "bytes": 567,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37863-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37867",
@@ -11270,7 +11195,7 @@
           "bytes": 671,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37867-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37870",
@@ -11285,7 +11210,7 @@
           "bytes": 594,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37870-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37874",
@@ -11300,7 +11225,7 @@
           "bytes": 2681,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37874-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37877",
@@ -11315,7 +11240,7 @@
           "bytes": 1882,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37877-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37881",
@@ -11330,7 +11255,7 @@
           "bytes": 2674,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37881-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37884",
@@ -11345,7 +11270,7 @@
           "bytes": 1919,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37884-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37888",
@@ -11360,7 +11285,7 @@
           "bytes": 2673,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37888-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37891",
@@ -11375,7 +11300,7 @@
           "bytes": 1880,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37891-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37895",
@@ -11390,7 +11315,7 @@
           "bytes": 2666,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37895-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37898",
@@ -11405,7 +11330,7 @@
           "bytes": 1890,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37898-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37902",
@@ -11420,7 +11345,7 @@
           "bytes": 973,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37902-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37905",
@@ -11435,7 +11360,7 @@
           "bytes": 963,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37905-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37909",
@@ -11450,7 +11375,7 @@
           "bytes": 976,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37909-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37912",
@@ -11465,7 +11390,7 @@
           "bytes": 962,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37912-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37916",
@@ -11480,7 +11405,7 @@
           "bytes": 974,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37916-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37919",
@@ -11495,7 +11420,7 @@
           "bytes": 958,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37919-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37923",
@@ -11510,7 +11435,7 @@
           "bytes": 982,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37923-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37926",
@@ -11525,7 +11450,7 @@
           "bytes": 968,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37926-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37930",
@@ -11540,7 +11465,7 @@
           "bytes": 801,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37930-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37933",
@@ -11555,7 +11480,7 @@
           "bytes": 801,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37933-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37937",
@@ -11570,7 +11495,7 @@
           "bytes": 785,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37937-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37940",
@@ -11585,7 +11510,7 @@
           "bytes": 785,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37940-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37944",
@@ -11600,7 +11525,7 @@
           "bytes": 887,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37944-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37947",
@@ -11615,7 +11540,7 @@
           "bytes": 780,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37947-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37951",
@@ -11630,7 +11555,7 @@
           "bytes": 895,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37951-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37954",
@@ -11645,7 +11570,7 @@
           "bytes": 773,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37954-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37958",
@@ -11660,7 +11585,7 @@
           "bytes": 736,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37958-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37961",
@@ -11675,7 +11600,7 @@
           "bytes": 736,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37961-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37965",
@@ -11690,7 +11615,7 @@
           "bytes": 789,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37965-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37968",
@@ -11705,7 +11630,7 @@
           "bytes": 789,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37968-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37972",
@@ -11720,7 +11645,7 @@
           "bytes": 2700,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37972-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37975",
@@ -11735,7 +11660,7 @@
           "bytes": 1965,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37975-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37979",
@@ -11750,7 +11675,7 @@
           "bytes": 1016,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37979-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37982",
@@ -11765,7 +11690,7 @@
           "bytes": 1005,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37982-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "13569:849",
@@ -11780,7 +11705,7 @@
           "bytes": 1660,
           "format": "png",
           "thumbnail": "gallery/icons/13569-849-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37987",
@@ -11795,7 +11720,7 @@
           "bytes": 624,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37987-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37990",
@@ -11810,7 +11735,7 @@
           "bytes": 603,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37990-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37994",
@@ -11825,7 +11750,7 @@
           "bytes": 1130,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37994-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:37997",
@@ -11840,7 +11765,7 @@
           "bytes": 884,
           "format": "png",
           "thumbnail": "gallery/icons/9323-37997-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38001",
@@ -11855,7 +11780,7 @@
           "bytes": 1395,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38001-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38004",
@@ -11870,7 +11795,7 @@
           "bytes": 1239,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38004-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38008",
@@ -11885,7 +11810,7 @@
           "bytes": 1654,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38008-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38011",
@@ -11900,7 +11825,7 @@
           "bytes": 1421,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38011-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38015",
@@ -11915,7 +11840,7 @@
           "bytes": 1370,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38015-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38018",
@@ -11930,7 +11855,7 @@
           "bytes": 1179,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38018-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38022",
@@ -11945,7 +11870,7 @@
           "bytes": 1378,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38022-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38025",
@@ -11960,7 +11885,7 @@
           "bytes": 1195,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38025-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38029",
@@ -11975,7 +11900,7 @@
           "bytes": 1838,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38029-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38032",
@@ -11990,7 +11915,7 @@
           "bytes": 1404,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38032-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38036",
@@ -12005,7 +11930,7 @@
           "bytes": 1647,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38036-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38039",
@@ -12020,7 +11945,7 @@
           "bytes": 1438,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38039-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38043",
@@ -12035,7 +11960,7 @@
           "bytes": 2424,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38043-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38046",
@@ -12050,7 +11975,7 @@
           "bytes": 1687,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38046-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38050",
@@ -12065,7 +11990,7 @@
           "bytes": 887,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38050-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38053",
@@ -12080,7 +12005,7 @@
           "bytes": 788,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38053-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "15839:2541",
@@ -12095,7 +12020,7 @@
           "bytes": 1044,
           "format": "png",
           "thumbnail": "gallery/icons/15839-2541-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "15839:2544",
@@ -12110,7 +12035,7 @@
           "bytes": 1013,
           "format": "png",
           "thumbnail": "gallery/icons/15839-2544-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:38057",
@@ -12125,7 +12050,7 @@
           "bytes": 1422,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38057-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38060",
@@ -12140,7 +12065,7 @@
           "bytes": 1357,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38060-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38064",
@@ -12155,7 +12080,7 @@
           "bytes": 1908,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38064-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38067",
@@ -12170,7 +12095,7 @@
           "bytes": 1223,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38067-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38071",
@@ -12185,7 +12110,7 @@
           "bytes": 2360,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38071-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38074",
@@ -12200,7 +12125,7 @@
           "bytes": 1961,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38074-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38078",
@@ -12215,7 +12140,7 @@
           "bytes": 1939,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38078-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38081",
@@ -12230,7 +12155,7 @@
           "bytes": 1444,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38081-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38085",
@@ -12245,7 +12170,7 @@
           "bytes": 1698,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38085-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38088",
@@ -12260,7 +12185,7 @@
           "bytes": 1375,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38088-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38092",
@@ -12275,7 +12200,7 @@
           "bytes": 2197,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38092-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38095",
@@ -12290,7 +12215,7 @@
           "bytes": 2070,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38095-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38099",
@@ -12305,7 +12230,7 @@
           "bytes": 666,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38099-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38102",
@@ -12320,7 +12245,7 @@
           "bytes": 666,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38102-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38106",
@@ -12335,7 +12260,7 @@
           "bytes": 1193,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38106-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38109",
@@ -12350,7 +12275,7 @@
           "bytes": 1193,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38109-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38113",
@@ -12365,7 +12290,7 @@
           "bytes": 1085,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38113-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38116",
@@ -12380,7 +12305,7 @@
           "bytes": 1085,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38116-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38120",
@@ -12395,7 +12320,7 @@
           "bytes": 2277,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38120-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38123",
@@ -12410,7 +12335,7 @@
           "bytes": 1662,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38123-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38128",
@@ -12425,7 +12350,7 @@
           "bytes": 2070,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38128-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38131",
@@ -12440,7 +12365,7 @@
           "bytes": 1429,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38131-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38135",
@@ -12455,7 +12380,7 @@
           "bytes": 2568,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38135-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38138",
@@ -12470,7 +12395,7 @@
           "bytes": 1827,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38138-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38142",
@@ -12485,7 +12410,7 @@
           "bytes": 1157,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38142-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38145",
@@ -12500,7 +12425,7 @@
           "bytes": 897,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38145-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38149",
@@ -12515,7 +12440,7 @@
           "bytes": 1862,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38149-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38152",
@@ -12530,7 +12455,7 @@
           "bytes": 1681,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38152-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38156",
@@ -12545,7 +12470,7 @@
           "bytes": 2932,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38156-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38159",
@@ -12560,7 +12485,7 @@
           "bytes": 2098,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38159-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38163",
@@ -12575,7 +12500,7 @@
           "bytes": 1807,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38163-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38166",
@@ -12590,7 +12515,7 @@
           "bytes": 1443,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38166-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38170",
@@ -12605,7 +12530,7 @@
           "bytes": 1559,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38170-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38175",
@@ -12620,7 +12545,7 @@
           "bytes": 1028,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38175-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38179",
@@ -12635,7 +12560,7 @@
           "bytes": 2532,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38179-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38182",
@@ -12650,7 +12575,7 @@
           "bytes": 1571,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38182-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38189",
@@ -12665,7 +12590,7 @@
           "bytes": 2198,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38189-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38196",
@@ -12680,7 +12605,7 @@
           "bytes": 1693,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38196-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38207",
@@ -12695,7 +12620,7 @@
           "bytes": 3044,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38207-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38209",
@@ -12710,7 +12635,7 @@
           "bytes": 1885,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38209-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38216",
@@ -12725,7 +12650,7 @@
           "bytes": 2507,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38216-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38218",
@@ -12740,7 +12665,7 @@
           "bytes": 1569,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38218-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "16320:2115",
@@ -12755,7 +12680,7 @@
           "bytes": 2866,
           "format": "png",
           "thumbnail": "gallery/icons/16320-2115-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "16320:2118",
@@ -12770,7 +12695,7 @@
           "bytes": 1569,
           "format": "png",
           "thumbnail": "gallery/icons/16320-2118-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "13907:2035",
@@ -12785,7 +12710,7 @@
           "bytes": 3603,
           "format": "png",
           "thumbnail": "gallery/icons/13907-2035-thumb.png",
-          "group": "Icon system — E"
+          "group": "Icon system"
         },
         {
           "id": "13907:2037",
@@ -12800,7 +12725,7 @@
           "bytes": 2625,
           "format": "png",
           "thumbnail": "gallery/icons/13907-2037-thumb.png",
-          "group": "Icon system — E"
+          "group": "Icon system"
         },
         {
           "id": "9323:38222",
@@ -12815,7 +12740,7 @@
           "bytes": 1569,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38222-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38226",
@@ -12830,7 +12755,7 @@
           "bytes": 1017,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38226-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:40151",
@@ -12845,7 +12770,7 @@
           "bytes": 2564,
           "format": "png",
           "thumbnail": "gallery/icons/9323-40151-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "11648:3025",
@@ -12860,7 +12785,7 @@
           "bytes": 2008,
           "format": "png",
           "thumbnail": "gallery/icons/11648-3025-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38236",
@@ -12875,7 +12800,7 @@
           "bytes": 763,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38236-thumb.png",
-          "group": "Icon system — D"
+          "group": "Icon system"
         },
         {
           "id": "9323:38239",
@@ -12890,7 +12815,7 @@
           "bytes": 911,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38239-thumb.png",
-          "group": "Icon system — D"
+          "group": "Icon system"
         },
         {
           "id": "9323:38243",
@@ -12905,7 +12830,7 @@
           "bytes": 1805,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38243-thumb.png",
-          "group": "Icon system — D"
+          "group": "Icon system"
         },
         {
           "id": "9323:38246",
@@ -12920,7 +12845,7 @@
           "bytes": 1426,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38246-thumb.png",
-          "group": "Icon system — D"
+          "group": "Icon system"
         },
         {
           "id": "9323:38250",
@@ -12935,7 +12860,7 @@
           "bytes": 3007,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38250-thumb.png",
-          "group": "Icon system — D"
+          "group": "Icon system"
         },
         {
           "id": "9323:38253",
@@ -12950,7 +12875,7 @@
           "bytes": 2163,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38253-thumb.png",
-          "group": "Icon system — D"
+          "group": "Icon system"
         },
         {
           "id": "9323:38257",
@@ -12965,7 +12890,7 @@
           "bytes": 1906,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38257-thumb.png",
-          "group": "Icon system — D"
+          "group": "Icon system"
         },
         {
           "id": "9323:38260",
@@ -12980,7 +12905,7 @@
           "bytes": 1863,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38260-thumb.png",
-          "group": "Icon system — D"
+          "group": "Icon system"
         },
         {
           "id": "9323:38264",
@@ -12995,7 +12920,7 @@
           "bytes": 2541,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38264-thumb.png",
-          "group": "Icon system — D"
+          "group": "Icon system"
         },
         {
           "id": "9323:38266",
@@ -13010,7 +12935,7 @@
           "bytes": 2582,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38266-thumb.png",
-          "group": "Icon system — D"
+          "group": "Icon system"
         },
         {
           "id": "9323:38271",
@@ -13025,7 +12950,7 @@
           "bytes": 470,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38271-thumb.png",
-          "group": "Icon system — E"
+          "group": "Icon system"
         },
         {
           "id": "9323:38274",
@@ -13040,7 +12965,7 @@
           "bytes": 470,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38274-thumb.png",
-          "group": "Icon system — E"
+          "group": "Icon system"
         },
         {
           "id": "9323:38278",
@@ -13055,7 +12980,7 @@
           "bytes": 504,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38278-thumb.png",
-          "group": "Icon system — E"
+          "group": "Icon system"
         },
         {
           "id": "9323:38281",
@@ -13070,7 +12995,7 @@
           "bytes": 504,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38281-thumb.png",
-          "group": "Icon system — E"
+          "group": "Icon system"
         },
         {
           "id": "9323:38285",
@@ -13085,7 +13010,7 @@
           "bytes": 2670,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38285-thumb.png",
-          "group": "Icon system — E"
+          "group": "Icon system"
         },
         {
           "id": "9323:38288",
@@ -13100,7 +13025,7 @@
           "bytes": 1866,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38288-thumb.png",
-          "group": "Icon system — E"
+          "group": "Icon system"
         },
         {
           "id": "9323:38292",
@@ -13115,7 +13040,7 @@
           "bytes": 983,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38292-thumb.png",
-          "group": "Icon system — E"
+          "group": "Icon system"
         },
         {
           "id": "9323:38295",
@@ -13130,7 +13055,7 @@
           "bytes": 1023,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38295-thumb.png",
-          "group": "Icon system — E"
+          "group": "Icon system"
         },
         {
           "id": "9323:38299",
@@ -13145,7 +13070,7 @@
           "bytes": 1770,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38299-thumb.png",
-          "group": "Icon system — E"
+          "group": "Icon system"
         },
         {
           "id": "9323:38302",
@@ -13160,7 +13085,7 @@
           "bytes": 1574,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38302-thumb.png",
-          "group": "Icon system — E"
+          "group": "Icon system"
         },
         {
           "id": "9323:38306",
@@ -13175,7 +13100,7 @@
           "bytes": 2322,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38306-thumb.png",
-          "group": "Icon system — E"
+          "group": "Icon system"
         },
         {
           "id": "9323:38309",
@@ -13190,7 +13115,7 @@
           "bytes": 1654,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38309-thumb.png",
-          "group": "Icon system — E"
+          "group": "Icon system"
         },
         {
           "id": "9323:38313",
@@ -13205,7 +13130,7 @@
           "bytes": 2214,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38313-thumb.png",
-          "group": "Icon system — E"
+          "group": "Icon system"
         },
         {
           "id": "9323:38316",
@@ -13220,7 +13145,7 @@
           "bytes": 1696,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38316-thumb.png",
-          "group": "Icon system — E"
+          "group": "Icon system"
         },
         {
           "id": "9323:38320",
@@ -13235,7 +13160,7 @@
           "bytes": 1068,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38320-thumb.png",
-          "group": "Icon system — E"
+          "group": "Icon system"
         },
         {
           "id": "9323:38323",
@@ -13250,7 +13175,7 @@
           "bytes": 1137,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38323-thumb.png",
-          "group": "Icon system — E"
+          "group": "Icon system"
         },
         {
           "id": "9323:38327",
@@ -13265,7 +13190,7 @@
           "bytes": 641,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38327-thumb.png",
-          "group": "Icon system — E"
+          "group": "Icon system"
         },
         {
           "id": "9323:38330",
@@ -13280,7 +13205,7 @@
           "bytes": 641,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38330-thumb.png",
-          "group": "Icon system — E"
+          "group": "Icon system"
         },
         {
           "id": "9323:38336",
@@ -13295,7 +13220,7 @@
           "bytes": 886,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38336-thumb.png",
-          "group": "Icon system — F"
+          "group": "Icon system"
         },
         {
           "id": "9323:38339",
@@ -13310,7 +13235,7 @@
           "bytes": 894,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38339-thumb.png",
-          "group": "Icon system — F"
+          "group": "Icon system"
         },
         {
           "id": "9323:38343",
@@ -13325,7 +13250,7 @@
           "bytes": 996,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38343-thumb.png",
-          "group": "Icon system — F"
+          "group": "Icon system"
         },
         {
           "id": "9323:38346",
@@ -13340,7 +13265,7 @@
           "bytes": 1833,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38346-thumb.png",
-          "group": "Icon system — F"
+          "group": "Icon system"
         },
         {
           "id": "9323:38350",
@@ -13355,7 +13280,7 @@
           "bytes": 986,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38350-thumb.png",
-          "group": "Icon system — F"
+          "group": "Icon system"
         },
         {
           "id": "9323:38353",
@@ -13370,7 +13295,7 @@
           "bytes": 1033,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38353-thumb.png",
-          "group": "Icon system — F"
+          "group": "Icon system"
         },
         {
           "id": "10509:26330",
@@ -13385,7 +13310,7 @@
           "bytes": 415,
           "format": "png",
           "thumbnail": "gallery/icons/10509-26330-thumb.png",
-          "group": "Icon system — F"
+          "group": "Icon system"
         },
         {
           "id": "10509:26333",
@@ -13400,7 +13325,7 @@
           "bytes": 415,
           "format": "png",
           "thumbnail": "gallery/icons/10509-26333-thumb.png",
-          "group": "Icon system — F"
+          "group": "Icon system"
         },
         {
           "id": "9323:38357",
@@ -13415,7 +13340,7 @@
           "bytes": 833,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38357-thumb.png",
-          "group": "Icon system — F"
+          "group": "Icon system"
         },
         {
           "id": "9323:38360",
@@ -13430,7 +13355,7 @@
           "bytes": 762,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38360-thumb.png",
-          "group": "Icon system — F"
+          "group": "Icon system"
         },
         {
           "id": "9323:38364",
@@ -13445,7 +13370,7 @@
           "bytes": 632,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38364-thumb.png",
-          "group": "Icon system — F"
+          "group": "Icon system"
         },
         {
           "id": "9323:38367",
@@ -13460,7 +13385,7 @@
           "bytes": 714,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38367-thumb.png",
-          "group": "Icon system — F"
+          "group": "Icon system"
         },
         {
           "id": "9323:38371",
@@ -13475,7 +13400,7 @@
           "bytes": 1898,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38371-thumb.png",
-          "group": "Icon system — F"
+          "group": "Icon system"
         },
         {
           "id": "9323:38374",
@@ -13490,7 +13415,7 @@
           "bytes": 1545,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38374-thumb.png",
-          "group": "Icon system — F"
+          "group": "Icon system"
         },
         {
           "id": "9323:38378",
@@ -13505,7 +13430,7 @@
           "bytes": 543,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38378-thumb.png",
-          "group": "Icon system — F"
+          "group": "Icon system"
         },
         {
           "id": "9323:38381",
@@ -13520,7 +13445,7 @@
           "bytes": 525,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38381-thumb.png",
-          "group": "Icon system — F"
+          "group": "Icon system"
         },
         {
           "id": "9323:38385",
@@ -13535,7 +13460,7 @@
           "bytes": 969,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38385-thumb.png",
-          "group": "Icon system — F"
+          "group": "Icon system"
         },
         {
           "id": "9323:38388",
@@ -13550,7 +13475,7 @@
           "bytes": 802,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38388-thumb.png",
-          "group": "Icon system — F"
+          "group": "Icon system"
         },
         {
           "id": "9323:38392",
@@ -13565,7 +13490,7 @@
           "bytes": 1788,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38392-thumb.png",
-          "group": "Icon system — F"
+          "group": "Icon system"
         },
         {
           "id": "9323:38394",
@@ -13580,7 +13505,7 @@
           "bytes": 1332,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38394-thumb.png",
-          "group": "Icon system — F"
+          "group": "Icon system"
         },
         {
           "id": "9323:38403",
@@ -13595,7 +13520,7 @@
           "bytes": 1417,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38403-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:38405",
@@ -13610,7 +13535,7 @@
           "bytes": 1227,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38405-thumb.png",
-          "group": "Icon system — C"
+          "group": "Icon system"
         },
         {
           "id": "9323:40193",
@@ -13625,7 +13550,7 @@
           "bytes": 2564,
           "format": "png",
           "thumbnail": "gallery/icons/9323-40193-thumb.png",
-          "group": "Icon system — F"
+          "group": "Icon system"
         },
         {
           "id": "9323:40203",
@@ -13640,7 +13565,7 @@
           "bytes": 2564,
           "format": "png",
           "thumbnail": "gallery/icons/9323-40203-thumb.png",
-          "group": "Icon system — F"
+          "group": "Icon system"
         },
         {
           "id": "11648:2931",
@@ -13655,7 +13580,7 @@
           "bytes": 4124,
           "format": "png",
           "thumbnail": "gallery/icons/11648-2931-thumb.png",
-          "group": "Icon system — F"
+          "group": "Icon system"
         },
         {
           "id": "11648:2942",
@@ -13670,7 +13595,7 @@
           "bytes": 4124,
           "format": "png",
           "thumbnail": "gallery/icons/11648-2942-thumb.png",
-          "group": "Icon system — F"
+          "group": "Icon system"
         },
         {
           "id": "9323:38412",
@@ -13685,7 +13610,7 @@
           "bytes": 3055,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38412-thumb.png",
-          "group": "Icon system — G"
+          "group": "Icon system"
         },
         {
           "id": "9323:38415",
@@ -13700,7 +13625,7 @@
           "bytes": 1971,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38415-thumb.png",
-          "group": "Icon system — G"
+          "group": "Icon system"
         },
         {
           "id": "9323:38419",
@@ -13715,7 +13640,7 @@
           "bytes": 566,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38419-thumb.png",
-          "group": "Icon system — G"
+          "group": "Icon system"
         },
         {
           "id": "9323:38422",
@@ -13730,7 +13655,7 @@
           "bytes": 528,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38422-thumb.png",
-          "group": "Icon system — G"
+          "group": "Icon system"
         },
         {
           "id": "9323:38426",
@@ -13745,7 +13670,7 @@
           "bytes": 969,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38426-thumb.png",
-          "group": "Icon system — G"
+          "group": "Icon system"
         },
         {
           "id": "9323:38429",
@@ -13760,7 +13685,7 @@
           "bytes": 875,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38429-thumb.png",
-          "group": "Icon system — G"
+          "group": "Icon system"
         },
         {
           "id": "9323:38433",
@@ -13775,7 +13700,7 @@
           "bytes": 965,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38433-thumb.png",
-          "group": "Icon system — G"
+          "group": "Icon system"
         },
         {
           "id": "9323:38436",
@@ -13790,7 +13715,7 @@
           "bytes": 877,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38436-thumb.png",
-          "group": "Icon system — G"
+          "group": "Icon system"
         },
         {
           "id": "11824:1698",
@@ -13805,7 +13730,7 @@
           "bytes": 694,
           "format": "png",
           "thumbnail": "gallery/icons/11824-1698-thumb.png",
-          "group": "Icon system — G"
+          "group": "Icon system"
         },
         {
           "id": "11824:1704",
@@ -13820,7 +13745,7 @@
           "bytes": 660,
           "format": "png",
           "thumbnail": "gallery/icons/11824-1704-thumb.png",
-          "group": "Icon system — G"
+          "group": "Icon system"
         },
         {
           "id": "9323:38440",
@@ -13835,7 +13760,7 @@
           "bytes": 946,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38440-thumb.png",
-          "group": "Icon system — G"
+          "group": "Icon system"
         },
         {
           "id": "9323:38443",
@@ -13850,7 +13775,7 @@
           "bytes": 897,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38443-thumb.png",
-          "group": "Icon system — G"
+          "group": "Icon system"
         },
         {
           "id": "9323:38447",
@@ -13865,7 +13790,7 @@
           "bytes": 2854,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38447-thumb.png",
-          "group": "Icon system — G"
+          "group": "Icon system"
         },
         {
           "id": "9323:38450",
@@ -13880,7 +13805,7 @@
           "bytes": 2561,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38450-thumb.png",
-          "group": "Icon system — G"
+          "group": "Icon system"
         },
         {
           "id": "9323:38454",
@@ -13895,7 +13820,7 @@
           "bytes": 3019,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38454-thumb.png",
-          "group": "Icon system — G"
+          "group": "Icon system"
         },
         {
           "id": "9323:38457",
@@ -13910,7 +13835,7 @@
           "bytes": 2664,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38457-thumb.png",
-          "group": "Icon system — G"
+          "group": "Icon system"
         },
         {
           "id": "9323:38461",
@@ -13925,7 +13850,7 @@
           "bytes": 2542,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38461-thumb.png",
-          "group": "Icon system — G"
+          "group": "Icon system"
         },
         {
           "id": "9323:38464",
@@ -13940,7 +13865,7 @@
           "bytes": 2542,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38464-thumb.png",
-          "group": "Icon system — G"
+          "group": "Icon system"
         },
         {
           "id": "9323:38468",
@@ -13955,7 +13880,7 @@
           "bytes": 2382,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38468-thumb.png",
-          "group": "Icon system — G"
+          "group": "Icon system"
         },
         {
           "id": "9323:38471",
@@ -13970,7 +13895,7 @@
           "bytes": 1771,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38471-thumb.png",
-          "group": "Icon system — G"
+          "group": "Icon system"
         },
         {
           "id": "9323:38475",
@@ -13983,7 +13908,7 @@
           "bytes": 2737,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38475-thumb.png",
-          "group": "Icon system — G"
+          "group": "Icon system"
         },
         {
           "id": "9323:38478",
@@ -13996,7 +13921,7 @@
           "bytes": 2737,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38478-thumb.png",
-          "group": "Icon system — G"
+          "group": "Icon system"
         },
         {
           "id": "9323:38484",
@@ -14009,7 +13934,7 @@
           "bytes": 2384,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38484-thumb.png",
-          "group": "Icon system — H"
+          "group": "Icon system"
         },
         {
           "id": "9323:38487",
@@ -14022,7 +13947,7 @@
           "bytes": 2179,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38487-thumb.png",
-          "group": "Icon system — H"
+          "group": "Icon system"
         },
         {
           "id": "9323:38491",
@@ -14035,7 +13960,7 @@
           "bytes": 1641,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38491-thumb.png",
-          "group": "Icon system — H"
+          "group": "Icon system"
         },
         {
           "id": "9323:38494",
@@ -14050,7 +13975,7 @@
           "bytes": 1242,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38494-thumb.png",
-          "group": "Icon system — H"
+          "group": "Icon system"
         },
         {
           "id": "9323:38498",
@@ -14065,7 +13990,7 @@
           "bytes": 2181,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38498-thumb.png",
-          "group": "Icon system — H"
+          "group": "Icon system"
         },
         {
           "id": "9323:38501",
@@ -14080,7 +14005,7 @@
           "bytes": 1315,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38501-thumb.png",
-          "group": "Icon system — H"
+          "group": "Icon system"
         },
         {
           "id": "9323:38504",
@@ -14095,7 +14020,7 @@
           "bytes": 877,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38504-thumb.png",
-          "group": "Icon system — H"
+          "group": "Icon system"
         },
         {
           "id": "9323:38507",
@@ -14110,7 +14035,7 @@
           "bytes": 932,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38507-thumb.png",
-          "group": "Icon system — H"
+          "group": "Icon system"
         },
         {
           "id": "9323:38511",
@@ -14125,7 +14050,7 @@
           "bytes": 2567,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38511-thumb.png",
-          "group": "Icon system — H"
+          "group": "Icon system"
         },
         {
           "id": "9323:38514",
@@ -14140,7 +14065,7 @@
           "bytes": 1741,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38514-thumb.png",
-          "group": "Icon system — H"
+          "group": "Icon system"
         },
         {
           "id": "9323:38518",
@@ -14155,7 +14080,7 @@
           "bytes": 2366,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38518-thumb.png",
-          "group": "Icon system — H"
+          "group": "Icon system"
         },
         {
           "id": "9323:38521",
@@ -14170,7 +14095,7 @@
           "bytes": 1631,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38521-thumb.png",
-          "group": "Icon system — H"
+          "group": "Icon system"
         },
         {
           "id": "9323:38525",
@@ -14185,7 +14110,7 @@
           "bytes": 1243,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38525-thumb.png",
-          "group": "Icon system — H"
+          "group": "Icon system"
         },
         {
           "id": "9323:38528",
@@ -14200,7 +14125,7 @@
           "bytes": 1213,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38528-thumb.png",
-          "group": "Icon system — H"
+          "group": "Icon system"
         },
         {
           "id": "9323:38532",
@@ -14215,7 +14140,7 @@
           "bytes": 1333,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38532-thumb.png",
-          "group": "Icon system — H"
+          "group": "Icon system"
         },
         {
           "id": "9323:38537",
@@ -14230,7 +14155,7 @@
           "bytes": 1072,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38537-thumb.png",
-          "group": "Icon system — H"
+          "group": "Icon system"
         },
         {
           "id": "9323:38544",
@@ -14245,7 +14170,7 @@
           "bytes": 653,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38544-thumb.png",
-          "group": "Icon system — I"
+          "group": "Icon system"
         },
         {
           "id": "9323:38547",
@@ -14260,7 +14185,7 @@
           "bytes": 653,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38547-thumb.png",
-          "group": "Icon system — I"
+          "group": "Icon system"
         },
         {
           "id": "9323:38551",
@@ -14275,7 +14200,7 @@
           "bytes": 2643,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38551-thumb.png",
-          "group": "Icon system — I"
+          "group": "Icon system"
         },
         {
           "id": "9323:38554",
@@ -14290,7 +14215,7 @@
           "bytes": 1917,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38554-thumb.png",
-          "group": "Icon system — I"
+          "group": "Icon system"
         },
         {
           "id": "9323:38558",
@@ -14305,7 +14230,7 @@
           "bytes": 983,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38558-thumb.png",
-          "group": "Icon system — I"
+          "group": "Icon system"
         },
         {
           "id": "9323:38561",
@@ -14320,7 +14245,7 @@
           "bytes": 1028,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38561-thumb.png",
-          "group": "Icon system — I"
+          "group": "Icon system"
         },
         {
           "id": "9323:38565",
@@ -14335,7 +14260,7 @@
           "bytes": 1379,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38565-thumb.png",
-          "group": "Icon system — I"
+          "group": "Icon system"
         },
         {
           "id": "9323:38568",
@@ -14350,7 +14275,7 @@
           "bytes": 1242,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38568-thumb.png",
-          "group": "Icon system — I"
+          "group": "Icon system"
         },
         {
           "id": "9323:38584",
@@ -14365,7 +14290,7 @@
           "bytes": 2083,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38584-thumb.png",
-          "group": "Icon system — L"
+          "group": "Icon system"
         },
         {
           "id": "9323:38587",
@@ -14380,7 +14305,7 @@
           "bytes": 2083,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38587-thumb.png",
-          "group": "Icon system — L"
+          "group": "Icon system"
         },
         {
           "id": "9323:38591",
@@ -14395,7 +14320,7 @@
           "bytes": 2114,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38591-thumb.png",
-          "group": "Icon system — L"
+          "group": "Icon system"
         },
         {
           "id": "9323:38594",
@@ -14410,7 +14335,7 @@
           "bytes": 2114,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38594-thumb.png",
-          "group": "Icon system — L"
+          "group": "Icon system"
         },
         {
           "id": "9323:38598",
@@ -14425,7 +14350,7 @@
           "bytes": 2732,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38598-thumb.png",
-          "group": "Icon system — L"
+          "group": "Icon system"
         },
         {
           "id": "9323:38601",
@@ -14440,7 +14365,7 @@
           "bytes": 1792,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38601-thumb.png",
-          "group": "Icon system — L"
+          "group": "Icon system"
         },
         {
           "id": "9323:38605",
@@ -14455,7 +14380,7 @@
           "bytes": 1341,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38605-thumb.png",
-          "group": "Icon system — L"
+          "group": "Icon system"
         },
         {
           "id": "9323:38608",
@@ -14470,7 +14395,7 @@
           "bytes": 1341,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38608-thumb.png",
-          "group": "Icon system — L"
+          "group": "Icon system"
         },
         {
           "id": "9323:38612",
@@ -14485,7 +14410,7 @@
           "bytes": 1334,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38612-thumb.png",
-          "group": "Icon system — L"
+          "group": "Icon system"
         },
         {
           "id": "9323:38615",
@@ -14500,7 +14425,7 @@
           "bytes": 1334,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38615-thumb.png",
-          "group": "Icon system — L"
+          "group": "Icon system"
         },
         {
           "id": "9323:38619",
@@ -14515,7 +14440,7 @@
           "bytes": 1037,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38619-thumb.png",
-          "group": "Icon system — L"
+          "group": "Icon system"
         },
         {
           "id": "9323:38622",
@@ -14530,7 +14455,7 @@
           "bytes": 1037,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38622-thumb.png",
-          "group": "Icon system — L"
+          "group": "Icon system"
         },
         {
           "id": "9323:38626",
@@ -14545,7 +14470,7 @@
           "bytes": 903,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38626-thumb.png",
-          "group": "Icon system — L"
+          "group": "Icon system"
         },
         {
           "id": "9323:38629",
@@ -14560,7 +14485,7 @@
           "bytes": 907,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38629-thumb.png",
-          "group": "Icon system — L"
+          "group": "Icon system"
         },
         {
           "id": "9323:38633",
@@ -14575,7 +14500,7 @@
           "bytes": 2284,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38633-thumb.png",
-          "group": "Icon system — L"
+          "group": "Icon system"
         },
         {
           "id": "9323:38636",
@@ -14590,7 +14515,7 @@
           "bytes": 1837,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38636-thumb.png",
-          "group": "Icon system — L"
+          "group": "Icon system"
         },
         {
           "id": "9323:38640",
@@ -14605,7 +14530,7 @@
           "bytes": 1349,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38640-thumb.png",
-          "group": "Icon system — L"
+          "group": "Icon system"
         },
         {
           "id": "9323:38643",
@@ -14620,7 +14545,7 @@
           "bytes": 1082,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38643-thumb.png",
-          "group": "Icon system — L"
+          "group": "Icon system"
         },
         {
           "id": "9323:38647",
@@ -14635,7 +14560,7 @@
           "bytes": 3119,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38647-thumb.png",
-          "group": "Icon system — L"
+          "group": "Icon system"
         },
         {
           "id": "9323:38650",
@@ -14650,7 +14575,7 @@
           "bytes": 2837,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38650-thumb.png",
-          "group": "Icon system — L"
+          "group": "Icon system"
         },
         {
           "id": "9323:38654",
@@ -14665,7 +14590,7 @@
           "bytes": 654,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38654-thumb.png",
-          "group": "Icon system — L"
+          "group": "Icon system"
         },
         {
           "id": "9323:38657",
@@ -14680,7 +14605,7 @@
           "bytes": 654,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38657-thumb.png",
-          "group": "Icon system — L"
+          "group": "Icon system"
         },
         {
           "id": "9323:38661",
@@ -14695,7 +14620,7 @@
           "bytes": 791,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38661-thumb.png",
-          "group": "Icon system — L"
+          "group": "Icon system"
         },
         {
           "id": "9323:38665",
@@ -14710,7 +14635,7 @@
           "bytes": 767,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38665-thumb.png",
-          "group": "Icon system — L"
+          "group": "Icon system"
         },
         {
           "id": "12801:16403",
@@ -14725,7 +14650,7 @@
           "bytes": 1443,
           "format": "png",
           "thumbnail": "gallery/icons/12801-16403-thumb.png",
-          "group": "Icon system — L"
+          "group": "Icon system"
         },
         {
           "id": "12801:16427",
@@ -14740,7 +14665,7 @@
           "bytes": 1443,
           "format": "png",
           "thumbnail": "gallery/icons/12801-16427-thumb.png",
-          "group": "Icon system — L"
+          "group": "Icon system"
         },
         {
           "id": "12801:16405",
@@ -14755,7 +14680,7 @@
           "bytes": 1422,
           "format": "png",
           "thumbnail": "gallery/icons/12801-16405-thumb.png",
-          "group": "Icon system — L"
+          "group": "Icon system"
         },
         {
           "id": "12801:16434",
@@ -14770,7 +14695,7 @@
           "bytes": 1422,
           "format": "png",
           "thumbnail": "gallery/icons/12801-16434-thumb.png",
-          "group": "Icon system — L"
+          "group": "Icon system"
         },
         {
           "id": "9323:39065",
@@ -14785,7 +14710,7 @@
           "bytes": 416,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39065-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39068",
@@ -14800,7 +14725,7 @@
           "bytes": 416,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39068-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39072",
@@ -14815,7 +14740,7 @@
           "bytes": 2545,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39072-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39075",
@@ -14830,7 +14755,7 @@
           "bytes": 1784,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39075-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39079",
@@ -14845,7 +14770,7 @@
           "bytes": 819,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39079-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39082",
@@ -14860,7 +14785,7 @@
           "bytes": 834,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39082-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39093",
@@ -14875,7 +14800,7 @@
           "bytes": 1956,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39093-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39096",
@@ -14890,7 +14815,7 @@
           "bytes": 1682,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39096-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39100",
@@ -14905,7 +14830,7 @@
           "bytes": 2414,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39100-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39103",
@@ -14920,7 +14845,7 @@
           "bytes": 2009,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39103-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39107",
@@ -14935,7 +14860,7 @@
           "bytes": 1993,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39107-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39110",
@@ -14950,7 +14875,7 @@
           "bytes": 1957,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39110-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39121",
@@ -14965,7 +14890,7 @@
           "bytes": 2598,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39121-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39124",
@@ -14980,7 +14905,7 @@
           "bytes": 1796,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39124-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39128",
@@ -14995,7 +14920,7 @@
           "bytes": 1408,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39128-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39131",
@@ -15010,7 +14935,7 @@
           "bytes": 1091,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39131-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39135",
@@ -15025,7 +14950,7 @@
           "bytes": 2048,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39135-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39138",
@@ -15040,7 +14965,7 @@
           "bytes": 2048,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39138-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39114",
@@ -15055,7 +14980,7 @@
           "bytes": 2275,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39114-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39117",
@@ -15070,7 +14995,7 @@
           "bytes": 1869,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39117-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39142",
@@ -15085,7 +15010,7 @@
           "bytes": 2036,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39142-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39145",
@@ -15100,7 +15025,7 @@
           "bytes": 1756,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39145-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39149",
@@ -15115,7 +15040,7 @@
           "bytes": 2009,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39149-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39152",
@@ -15130,7 +15055,7 @@
           "bytes": 1831,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39152-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39156",
@@ -15145,7 +15070,7 @@
           "bytes": 3046,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39156-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39159",
@@ -15160,7 +15085,7 @@
           "bytes": 2488,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39159-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39163",
@@ -15175,7 +15100,7 @@
           "bytes": 1526,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39163-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39166",
@@ -15190,7 +15115,7 @@
           "bytes": 1620,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39166-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39170",
@@ -15205,7 +15130,7 @@
           "bytes": 1677,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39170-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39173",
@@ -15220,7 +15145,7 @@
           "bytes": 1654,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39173-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39177",
@@ -15235,7 +15160,7 @@
           "bytes": 2767,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39177-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39179",
@@ -15250,7 +15175,7 @@
           "bytes": 1589,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39179-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39183",
@@ -15265,7 +15190,7 @@
           "bytes": 591,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39183-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:39188",
@@ -15280,7 +15205,7 @@
           "bytes": 591,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39188-thumb.png",
-          "group": "Icon system — M"
+          "group": "Icon system"
         },
         {
           "id": "9323:38675",
@@ -15295,7 +15220,7 @@
           "bytes": 892,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38675-thumb.png",
-          "group": "Icon system — O"
+          "group": "Icon system"
         },
         {
           "id": "9323:38678",
@@ -15310,7 +15235,7 @@
           "bytes": 811,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38678-thumb.png",
-          "group": "Icon system — O"
+          "group": "Icon system"
         },
         {
           "id": "9323:38684",
@@ -15325,7 +15250,7 @@
           "bytes": 556,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38684-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38687",
@@ -15340,7 +15265,7 @@
           "bytes": 556,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38687-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38691",
@@ -15355,7 +15280,7 @@
           "bytes": 2592,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38691-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38694",
@@ -15370,7 +15295,7 @@
           "bytes": 1946,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38694-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38698",
@@ -15385,7 +15310,7 @@
           "bytes": 907,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38698-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38701",
@@ -15400,7 +15325,7 @@
           "bytes": 949,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38701-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38705",
@@ -15415,7 +15340,7 @@
           "bytes": 919,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38705-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38708",
@@ -15430,7 +15355,7 @@
           "bytes": 957,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38708-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38712",
@@ -15445,7 +15370,7 @@
           "bytes": 903,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38712-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38715",
@@ -15460,7 +15385,7 @@
           "bytes": 817,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38715-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38719",
@@ -15475,7 +15400,7 @@
           "bytes": 2749,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38719-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38722",
@@ -15490,7 +15415,7 @@
           "bytes": 1921,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38722-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38726",
@@ -15505,7 +15430,7 @@
           "bytes": 1077,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38726-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38729",
@@ -15520,7 +15445,7 @@
           "bytes": 1020,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38729-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38733",
@@ -15535,7 +15460,7 @@
           "bytes": 1066,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38733-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38736",
@@ -15550,7 +15475,7 @@
           "bytes": 1004,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38736-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38740",
@@ -15565,7 +15490,7 @@
           "bytes": 559,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38740-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38743",
@@ -15580,7 +15505,7 @@
           "bytes": 507,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38743-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38747",
@@ -15595,7 +15520,7 @@
           "bytes": 2579,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38747-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38750",
@@ -15610,7 +15535,7 @@
           "bytes": 1829,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38750-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38754",
@@ -15625,7 +15550,7 @@
           "bytes": 2039,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38754-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38757",
@@ -15640,7 +15565,7 @@
           "bytes": 1393,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38757-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38761",
@@ -15655,7 +15580,7 @@
           "bytes": 2362,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38761-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38764",
@@ -15670,7 +15595,7 @@
           "bytes": 1742,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38764-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38768",
@@ -15685,7 +15610,7 @@
           "bytes": 2271,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38768-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38771",
@@ -15700,7 +15625,7 @@
           "bytes": 1874,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38771-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38775",
@@ -15715,7 +15640,7 @@
           "bytes": 2103,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38775-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38778",
@@ -15730,7 +15655,7 @@
           "bytes": 1446,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38778-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38782",
@@ -15745,7 +15670,7 @@
           "bytes": 2203,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38782-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38785",
@@ -15760,7 +15685,7 @@
           "bytes": 1551,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38785-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38789",
@@ -15775,7 +15700,7 @@
           "bytes": 2398,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38789-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38792",
@@ -15790,7 +15715,7 @@
           "bytes": 1685,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38792-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38796",
@@ -15805,7 +15730,7 @@
           "bytes": 3244,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38796-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38799",
@@ -15820,7 +15745,7 @@
           "bytes": 2877,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38799-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38803",
@@ -15835,7 +15760,7 @@
           "bytes": 1533,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38803-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38806",
@@ -15850,7 +15775,7 @@
           "bytes": 1186,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38806-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38810",
@@ -15865,7 +15790,7 @@
           "bytes": 2302,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38810-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38813",
@@ -15880,7 +15805,7 @@
           "bytes": 1902,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38813-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38817",
@@ -15895,7 +15820,7 @@
           "bytes": 1622,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38817-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38820",
@@ -15910,7 +15835,7 @@
           "bytes": 1622,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38820-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38824",
@@ -15925,7 +15850,7 @@
           "bytes": 1498,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38824-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38828",
@@ -15940,7 +15865,7 @@
           "bytes": 1191,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38828-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38832",
@@ -15955,7 +15880,7 @@
           "bytes": 2605,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38832-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38838",
@@ -15970,7 +15895,7 @@
           "bytes": 191,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38838-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38840",
@@ -15985,7 +15910,7 @@
           "bytes": 2283,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38840-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38845",
@@ -16000,7 +15925,7 @@
           "bytes": 191,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38845-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38848",
@@ -16015,7 +15940,7 @@
           "bytes": 1851,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38848-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38851",
@@ -16030,7 +15955,7 @@
           "bytes": 1851,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38851-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38855",
@@ -16045,7 +15970,7 @@
           "bytes": 698,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38855-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38858",
@@ -16060,7 +15985,7 @@
           "bytes": 661,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38858-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38862",
@@ -16075,7 +16000,7 @@
           "bytes": 900,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38862-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38865",
@@ -16090,7 +16015,7 @@
           "bytes": 1710,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38865-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38869",
@@ -16105,7 +16030,7 @@
           "bytes": 1337,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38869-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38872",
@@ -16120,7 +16045,7 @@
           "bytes": 1385,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38872-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38876",
@@ -16135,7 +16060,7 @@
           "bytes": 1203,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38876-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38879",
@@ -16150,7 +16075,7 @@
           "bytes": 1087,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38879-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38883",
@@ -16165,7 +16090,7 @@
           "bytes": 1299,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38883-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38886",
@@ -16180,7 +16105,7 @@
           "bytes": 1360,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38886-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38890",
@@ -16195,7 +16120,7 @@
           "bytes": 2402,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38890-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38893",
@@ -16210,7 +16135,7 @@
           "bytes": 1584,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38893-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38897",
@@ -16225,7 +16150,7 @@
           "bytes": 1649,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38897-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38900",
@@ -16240,7 +16165,7 @@
           "bytes": 1528,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38900-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38904",
@@ -16255,7 +16180,7 @@
           "bytes": 2564,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38904-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38907",
@@ -16270,7 +16195,7 @@
           "bytes": 1987,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38907-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38911",
@@ -16285,7 +16210,7 @@
           "bytes": 1109,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38911-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38914",
@@ -16300,7 +16225,7 @@
           "bytes": 1136,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38914-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38918",
@@ -16315,7 +16240,7 @@
           "bytes": 1121,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38918-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38921",
@@ -16330,7 +16255,7 @@
           "bytes": 1213,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38921-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38925",
@@ -16345,7 +16270,7 @@
           "bytes": 1397,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38925-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38928",
@@ -16360,7 +16285,7 @@
           "bytes": 1303,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38928-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38932",
@@ -16375,7 +16300,7 @@
           "bytes": 1599,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38932-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38935",
@@ -16390,7 +16315,7 @@
           "bytes": 1245,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38935-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38939",
@@ -16405,7 +16330,7 @@
           "bytes": 1653,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38939-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38942",
@@ -16420,7 +16345,7 @@
           "bytes": 2081,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38942-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38946",
@@ -16435,7 +16360,7 @@
           "bytes": 2315,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38946-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38949",
@@ -16450,7 +16375,7 @@
           "bytes": 1562,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38949-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38953",
@@ -16465,7 +16390,7 @@
           "bytes": 2127,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38953-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38956",
@@ -16480,7 +16405,7 @@
           "bytes": 1594,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38956-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38960",
@@ -16495,7 +16420,7 @@
           "bytes": 1330,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38960-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38963",
@@ -16510,7 +16435,7 @@
           "bytes": 934,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38963-thumb.png",
-          "group": "Icon system — P"
+          "group": "Icon system"
         },
         {
           "id": "9323:38971",
@@ -16525,7 +16450,7 @@
           "bytes": 645,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38971-thumb.png",
-          "group": "Icon system — Q"
+          "group": "Icon system"
         },
         {
           "id": "9323:38974",
@@ -16540,7 +16465,7 @@
           "bytes": 645,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38974-thumb.png",
-          "group": "Icon system — Q"
+          "group": "Icon system"
         },
         {
           "id": "9323:38978",
@@ -16555,7 +16480,7 @@
           "bytes": 2844,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38978-thumb.png",
-          "group": "Icon system — Q"
+          "group": "Icon system"
         },
         {
           "id": "9323:38981",
@@ -16570,7 +16495,7 @@
           "bytes": 2165,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38981-thumb.png",
-          "group": "Icon system — Q"
+          "group": "Icon system"
         },
         {
           "id": "9323:38985",
@@ -16585,7 +16510,7 @@
           "bytes": 1254,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38985-thumb.png",
-          "group": "Icon system — Q"
+          "group": "Icon system"
         },
         {
           "id": "9323:38988",
@@ -16600,7 +16525,7 @@
           "bytes": 1328,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38988-thumb.png",
-          "group": "Icon system — Q"
+          "group": "Icon system"
         },
         {
           "id": "9323:38992",
@@ -16615,7 +16540,7 @@
           "bytes": 1342,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38992-thumb.png",
-          "group": "Icon system — Q"
+          "group": "Icon system"
         },
         {
           "id": "9323:38995",
@@ -16630,7 +16555,7 @@
           "bytes": 1342,
           "format": "png",
           "thumbnail": "gallery/icons/9323-38995-thumb.png",
-          "group": "Icon system — Q"
+          "group": "Icon system"
         },
         {
           "id": "9323:39001",
@@ -16645,7 +16570,7 @@
           "bytes": 1089,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39001-thumb.png",
-          "group": "Icon system — R"
+          "group": "Icon system"
         },
         {
           "id": "9323:39004",
@@ -16660,7 +16585,7 @@
           "bytes": 969,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39004-thumb.png",
-          "group": "Icon system — R"
+          "group": "Icon system"
         },
         {
           "id": "9323:39008",
@@ -16675,7 +16600,7 @@
           "bytes": 1754,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39008-thumb.png",
-          "group": "Icon system — R"
+          "group": "Icon system"
         },
         {
           "id": "9323:39011",
@@ -16690,7 +16615,7 @@
           "bytes": 1712,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39011-thumb.png",
-          "group": "Icon system — R"
+          "group": "Icon system"
         },
         {
           "id": "9323:39015",
@@ -16705,7 +16630,7 @@
           "bytes": 1732,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39015-thumb.png",
-          "group": "Icon system — R"
+          "group": "Icon system"
         },
         {
           "id": "9323:39018",
@@ -16720,7 +16645,7 @@
           "bytes": 1674,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39018-thumb.png",
-          "group": "Icon system — R"
+          "group": "Icon system"
         },
         {
           "id": "9323:39022",
@@ -16735,7 +16660,7 @@
           "bytes": 1693,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39022-thumb.png",
-          "group": "Icon system — R"
+          "group": "Icon system"
         },
         {
           "id": "9323:39025",
@@ -16750,7 +16675,7 @@
           "bytes": 1342,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39025-thumb.png",
-          "group": "Icon system — R"
+          "group": "Icon system"
         },
         {
           "id": "9323:39029",
@@ -16765,7 +16690,7 @@
           "bytes": 1246,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39029-thumb.png",
-          "group": "Icon system — R"
+          "group": "Icon system"
         },
         {
           "id": "9323:39032",
@@ -16780,7 +16705,7 @@
           "bytes": 1057,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39032-thumb.png",
-          "group": "Icon system — R"
+          "group": "Icon system"
         },
         {
           "id": "9323:39036",
@@ -16795,7 +16720,7 @@
           "bytes": 943,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39036-thumb.png",
-          "group": "Icon system — R"
+          "group": "Icon system"
         },
         {
           "id": "9323:39039",
@@ -16810,7 +16735,7 @@
           "bytes": 943,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39039-thumb.png",
-          "group": "Icon system — R"
+          "group": "Icon system"
         },
         {
           "id": "9323:39043",
@@ -16825,7 +16750,7 @@
           "bytes": 949,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39043-thumb.png",
-          "group": "Icon system — R"
+          "group": "Icon system"
         },
         {
           "id": "9323:39046",
@@ -16840,7 +16765,7 @@
           "bytes": 949,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39046-thumb.png",
-          "group": "Icon system — R"
+          "group": "Icon system"
         },
         {
           "id": "9323:39050",
@@ -16855,7 +16780,7 @@
           "bytes": 918,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39050-thumb.png",
-          "group": "Icon system — R"
+          "group": "Icon system"
         },
         {
           "id": "9323:39053",
@@ -16870,7 +16795,7 @@
           "bytes": 918,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39053-thumb.png",
-          "group": "Icon system — R"
+          "group": "Icon system"
         },
         {
           "id": "9323:39057",
@@ -16885,7 +16810,7 @@
           "bytes": 888,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39057-thumb.png",
-          "group": "Icon system — R"
+          "group": "Icon system"
         },
         {
           "id": "9323:39060",
@@ -16900,7 +16825,7 @@
           "bytes": 888,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39060-thumb.png",
-          "group": "Icon system — R"
+          "group": "Icon system"
         },
         {
           "id": "9323:40159",
@@ -16915,7 +16840,7 @@
           "bytes": 2825,
           "format": "png",
           "thumbnail": "gallery/icons/9323-40159-thumb.png",
-          "group": "Icon system — R"
+          "group": "Icon system"
         },
         {
           "id": "11648:2973",
@@ -16930,7 +16855,7 @@
           "bytes": 2584,
           "format": "png",
           "thumbnail": "gallery/icons/11648-2973-thumb.png",
-          "group": "Icon system — R"
+          "group": "Icon system"
         },
         {
           "id": "9323:39198",
@@ -16945,7 +16870,7 @@
           "bytes": 1355,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39198-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39201",
@@ -16960,7 +16885,7 @@
           "bytes": 1057,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39201-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39205",
@@ -16975,7 +16900,7 @@
           "bytes": 1819,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39205-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39208",
@@ -16990,7 +16915,7 @@
           "bytes": 1494,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39208-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39212",
@@ -17005,7 +16930,7 @@
           "bytes": 966,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39212-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39215",
@@ -17020,7 +16945,7 @@
           "bytes": 966,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39215-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39219",
@@ -17035,7 +16960,7 @@
           "bytes": 674,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39219-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39222",
@@ -17048,7 +16973,7 @@
           "bytes": 649,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39222-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39226",
@@ -17061,7 +16986,7 @@
           "bytes": 2299,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39226-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39229",
@@ -17074,7 +16999,7 @@
           "bytes": 1551,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39229-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39233",
@@ -17087,7 +17012,7 @@
           "bytes": 1383,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39233-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39236",
@@ -17100,7 +17025,7 @@
           "bytes": 1060,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39236-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "11812:1316",
@@ -17113,7 +17038,7 @@
           "bytes": 2075,
           "format": "png",
           "thumbnail": "gallery/icons/11812-1316-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "11812:1318",
@@ -17126,7 +17051,7 @@
           "bytes": 1493,
           "format": "png",
           "thumbnail": "gallery/icons/11812-1318-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "11812:1317",
@@ -17139,7 +17064,7 @@
           "bytes": 2462,
           "format": "png",
           "thumbnail": "gallery/icons/11812-1317-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "11812:1319",
@@ -17152,7 +17077,7 @@
           "bytes": 1823,
           "format": "png",
           "thumbnail": "gallery/icons/11812-1319-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39240",
@@ -17165,7 +17090,7 @@
           "bytes": 1373,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39240-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39243",
@@ -17180,7 +17105,7 @@
           "bytes": 1259,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39243-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39247",
@@ -17195,7 +17120,7 @@
           "bytes": 1564,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39247-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39250",
@@ -17210,7 +17135,7 @@
           "bytes": 1546,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39250-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39254",
@@ -17225,7 +17150,7 @@
           "bytes": 1800,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39254-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39257",
@@ -17240,7 +17165,7 @@
           "bytes": 1418,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39257-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39261",
@@ -17253,7 +17178,7 @@
           "bytes": 1100,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39261-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39264",
@@ -17266,7 +17191,7 @@
           "bytes": 1139,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39264-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39268",
@@ -17279,7 +17204,7 @@
           "bytes": 1740,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39268-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39271",
@@ -17292,7 +17217,7 @@
           "bytes": 1367,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39271-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39275",
@@ -17305,7 +17230,7 @@
           "bytes": 2087,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39275-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39278",
@@ -17320,7 +17245,7 @@
           "bytes": 1828,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39278-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39282",
@@ -17335,7 +17260,7 @@
           "bytes": 2581,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39282-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39285",
@@ -17350,7 +17275,7 @@
           "bytes": 1851,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39285-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39289",
@@ -17365,7 +17290,7 @@
           "bytes": 2757,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39289-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39292",
@@ -17380,7 +17305,7 @@
           "bytes": 2024,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39292-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39296",
@@ -17393,7 +17318,7 @@
           "bytes": 1041,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39296-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39299",
@@ -17406,7 +17331,7 @@
           "bytes": 1223,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39299-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39303",
@@ -17419,7 +17344,7 @@
           "bytes": 2172,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39303-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39306",
@@ -17432,7 +17357,7 @@
           "bytes": 1837,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39306-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39310",
@@ -17445,7 +17370,7 @@
           "bytes": 2051,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39310-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39313",
@@ -17458,7 +17383,7 @@
           "bytes": 1781,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39313-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39317",
@@ -17471,7 +17396,7 @@
           "bytes": 674,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39317-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39320",
@@ -17484,7 +17409,7 @@
           "bytes": 644,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39320-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39324",
@@ -17497,7 +17422,7 @@
           "bytes": 2697,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39324-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39327",
@@ -17510,7 +17435,7 @@
           "bytes": 2002,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39327-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39331",
@@ -17523,7 +17448,7 @@
           "bytes": 2467,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39331-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39334",
@@ -17536,7 +17461,7 @@
           "bytes": 1765,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39334-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39339",
@@ -17549,7 +17474,7 @@
           "bytes": 959,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39339-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39342",
@@ -17562,7 +17487,7 @@
           "bytes": 807,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39342-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39346",
@@ -17575,7 +17500,7 @@
           "bytes": 605,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39346-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39349",
@@ -17588,7 +17513,7 @@
           "bytes": 605,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39349-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39353",
@@ -17601,7 +17526,7 @@
           "bytes": 635,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39353-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39356",
@@ -17614,7 +17539,7 @@
           "bytes": 635,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39356-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39360",
@@ -17627,7 +17552,7 @@
           "bytes": 601,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39360-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39363",
@@ -17640,7 +17565,7 @@
           "bytes": 601,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39363-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39367",
@@ -17653,7 +17578,7 @@
           "bytes": 569,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39367-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39370",
@@ -17666,7 +17591,7 @@
           "bytes": 569,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39370-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39374",
@@ -17679,7 +17604,7 @@
           "bytes": 620,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39374-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39377",
@@ -17692,7 +17617,7 @@
           "bytes": 551,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39377-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39381",
@@ -17705,7 +17630,7 @@
           "bytes": 2270,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39381-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39383",
@@ -17718,7 +17643,7 @@
           "bytes": 1610,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39383-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39391",
@@ -17731,7 +17656,7 @@
           "bytes": 1156,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39391-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39396",
@@ -17744,7 +17669,7 @@
           "bytes": 888,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39396-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39086",
@@ -17757,7 +17682,7 @@
           "bytes": 2174,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39086-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39089",
@@ -17770,7 +17695,7 @@
           "bytes": 2062,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39089-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "11498:1012",
@@ -17783,7 +17708,7 @@
           "bytes": 2485,
           "format": "png",
           "thumbnail": "gallery/icons/11498-1012-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "11648:2896",
@@ -17796,7 +17721,7 @@
           "bytes": 2485,
           "format": "png",
           "thumbnail": "gallery/icons/11648-2896-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:40179",
@@ -17809,7 +17734,7 @@
           "bytes": 3308,
           "format": "png",
           "thumbnail": "gallery/icons/9323-40179-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:40187",
@@ -17822,7 +17747,7 @@
           "bytes": 2924,
           "format": "png",
           "thumbnail": "gallery/icons/9323-40187-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "15739:35275",
@@ -17835,7 +17760,7 @@
           "bytes": 2229,
           "format": "png",
           "thumbnail": "gallery/icons/15739-35275-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "15739:35283",
@@ -17848,7 +17773,7 @@
           "bytes": 2229,
           "format": "png",
           "thumbnail": "gallery/icons/15739-35283-thumb.png",
-          "group": "Icon system — S"
+          "group": "Icon system"
         },
         {
           "id": "9323:39401",
@@ -17861,7 +17786,7 @@
           "bytes": 1607,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39401-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39404",
@@ -17874,7 +17799,7 @@
           "bytes": 1147,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39404-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39408",
@@ -17887,7 +17812,7 @@
           "bytes": 1498,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39408-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39411",
@@ -17900,7 +17825,7 @@
           "bytes": 1594,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39411-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39415",
@@ -17913,7 +17838,7 @@
           "bytes": 1948,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39415-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39418",
@@ -17926,7 +17851,7 @@
           "bytes": 1368,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39418-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39422",
@@ -17939,7 +17864,7 @@
           "bytes": 1968,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39422-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39425",
@@ -17952,7 +17877,7 @@
           "bytes": 1409,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39425-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39429",
@@ -17965,7 +17890,7 @@
           "bytes": 1396,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39429-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39432",
@@ -17978,7 +17903,7 @@
           "bytes": 1208,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39432-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39436",
@@ -17991,7 +17916,7 @@
           "bytes": 1392,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39436-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39439",
@@ -18004,7 +17929,7 @@
           "bytes": 1271,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39439-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39443",
@@ -18017,7 +17942,7 @@
           "bytes": 1479,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39443-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39446",
@@ -18030,7 +17955,7 @@
           "bytes": 1356,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39446-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39450",
@@ -18043,7 +17968,7 @@
           "bytes": 1479,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39450-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39453",
@@ -18056,7 +17981,7 @@
           "bytes": 1549,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39453-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39457",
@@ -18069,7 +17994,7 @@
           "bytes": 2379,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39457-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39460",
@@ -18082,7 +18007,7 @@
           "bytes": 2450,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39460-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39464",
@@ -18095,7 +18020,7 @@
           "bytes": 1336,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39464-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39467",
@@ -18108,7 +18033,7 @@
           "bytes": 1321,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39467-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39471",
@@ -18121,7 +18046,7 @@
           "bytes": 1371,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39471-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39474",
@@ -18134,7 +18059,7 @@
           "bytes": 1300,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39474-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39478",
@@ -18147,7 +18072,7 @@
           "bytes": 1786,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39478-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39481",
@@ -18160,7 +18085,7 @@
           "bytes": 1440,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39481-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39485",
@@ -18173,7 +18098,7 @@
           "bytes": 602,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39485-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39488",
@@ -18186,7 +18111,7 @@
           "bytes": 602,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39488-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39492",
@@ -18199,7 +18124,7 @@
           "bytes": 3027,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39492-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39495",
@@ -18212,7 +18137,7 @@
           "bytes": 1988,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39495-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39499",
@@ -18225,7 +18150,7 @@
           "bytes": 807,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39499-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39502",
@@ -18238,7 +18163,7 @@
           "bytes": 783,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39502-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39506",
@@ -18251,7 +18176,7 @@
           "bytes": 1168,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39506-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39509",
@@ -18264,7 +18189,7 @@
           "bytes": 1121,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39509-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39513",
@@ -18277,7 +18202,7 @@
           "bytes": 1301,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39513-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39516",
@@ -18290,7 +18215,7 @@
           "bytes": 1076,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39516-thumb.png",
-          "group": "Icon system — T"
+          "group": "Icon system"
         },
         {
           "id": "9323:39522",
@@ -18303,7 +18228,7 @@
           "bytes": 1885,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39522-thumb.png",
-          "group": "Icon system — U"
+          "group": "Icon system"
         },
         {
           "id": "9323:39528",
@@ -18316,7 +18241,7 @@
           "bytes": 1405,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39528-thumb.png",
-          "group": "Icon system — U"
+          "group": "Icon system"
         },
         {
           "id": "9323:39534",
@@ -18329,7 +18254,7 @@
           "bytes": 1021,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39534-thumb.png",
-          "group": "Icon system — V"
+          "group": "Icon system"
         },
         {
           "id": "9323:39537",
@@ -18342,7 +18267,7 @@
           "bytes": 904,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39537-thumb.png",
-          "group": "Icon system — V"
+          "group": "Icon system"
         },
         {
           "id": "9323:39541",
@@ -18355,7 +18280,7 @@
           "bytes": 1222,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39541-thumb.png",
-          "group": "Icon system — V"
+          "group": "Icon system"
         },
         {
           "id": "9323:39544",
@@ -18368,7 +18293,7 @@
           "bytes": 1204,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39544-thumb.png",
-          "group": "Icon system — V"
+          "group": "Icon system"
         },
         {
           "id": "9323:39548",
@@ -18381,7 +18306,7 @@
           "bytes": 1248,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39548-thumb.png",
-          "group": "Icon system — V"
+          "group": "Icon system"
         },
         {
           "id": "9323:39551",
@@ -18394,7 +18319,7 @@
           "bytes": 1276,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39551-thumb.png",
-          "group": "Icon system — V"
+          "group": "Icon system"
         },
         {
           "id": "9323:39555",
@@ -18407,7 +18332,7 @@
           "bytes": 2347,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39555-thumb.png",
-          "group": "Icon system — V"
+          "group": "Icon system"
         },
         {
           "id": "9323:39557",
@@ -18420,7 +18345,7 @@
           "bytes": 1438,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39557-thumb.png",
-          "group": "Icon system — V"
+          "group": "Icon system"
         },
         {
           "id": "9323:39567",
@@ -18433,7 +18358,7 @@
           "bytes": 2544,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39567-thumb.png",
-          "group": "Icon system — V"
+          "group": "Icon system"
         },
         {
           "id": "9323:39571",
@@ -18446,7 +18371,7 @@
           "bytes": 3235,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39571-thumb.png",
-          "group": "Icon system — V"
+          "group": "Icon system"
         },
         {
           "id": "9323:39576",
@@ -18459,7 +18384,7 @@
           "bytes": 3254,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39576-thumb.png",
-          "group": "Icon system — V"
+          "group": "Icon system"
         },
         {
           "id": "9323:39598",
@@ -18472,7 +18397,7 @@
           "bytes": 7410,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39598-thumb.png",
-          "group": "Icon system — V"
+          "group": "Icon system"
         },
         {
           "id": "9323:39623",
@@ -18485,7 +18410,7 @@
           "bytes": 1573,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39623-thumb.png",
-          "group": "Icon system — W"
+          "group": "Icon system"
         },
         {
           "id": "9323:39626",
@@ -18498,7 +18423,7 @@
           "bytes": 1573,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39626-thumb.png",
-          "group": "Icon system — W"
+          "group": "Icon system"
         },
         {
           "id": "14148:3332",
@@ -18511,7 +18436,7 @@
           "bytes": 2302,
           "format": "png",
           "thumbnail": "gallery/icons/14148-3332-thumb.png",
-          "group": "Icon system — W"
+          "group": "Icon system"
         },
         {
           "id": "14148:3340",
@@ -18524,7 +18449,7 @@
           "bytes": 2302,
           "format": "png",
           "thumbnail": "gallery/icons/14148-3340-thumb.png",
-          "group": "Icon system — W"
+          "group": "Icon system"
         },
         {
           "id": "9323:39630",
@@ -18537,7 +18462,7 @@
           "bytes": 1463,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39630-thumb.png",
-          "group": "Icon system — W"
+          "group": "Icon system"
         },
         {
           "id": "9323:39633",
@@ -18550,7 +18475,7 @@
           "bytes": 1192,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39633-thumb.png",
-          "group": "Icon system — W"
+          "group": "Icon system"
         },
         {
           "id": "9323:39637",
@@ -18563,7 +18488,7 @@
           "bytes": 2347,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39637-thumb.png",
-          "group": "Icon system — W"
+          "group": "Icon system"
         },
         {
           "id": "9323:39640",
@@ -18576,7 +18501,7 @@
           "bytes": 1831,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39640-thumb.png",
-          "group": "Icon system — W"
+          "group": "Icon system"
         },
         {
           "id": "9323:39644",
@@ -18589,7 +18514,7 @@
           "bytes": 1822,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39644-thumb.png",
-          "group": "Icon system — W"
+          "group": "Icon system"
         },
         {
           "id": "9323:39647",
@@ -18602,7 +18527,7 @@
           "bytes": 1386,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39647-thumb.png",
-          "group": "Icon system — W"
+          "group": "Icon system"
         },
         {
           "id": "9323:39651",
@@ -18615,7 +18540,7 @@
           "bytes": 975,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39651-thumb.png",
-          "group": "Icon system — W"
+          "group": "Icon system"
         },
         {
           "id": "9323:39654",
@@ -18628,7 +18553,7 @@
           "bytes": 728,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39654-thumb.png",
-          "group": "Icon system — W"
+          "group": "Icon system"
         },
         {
           "id": "9323:39658",
@@ -18641,7 +18566,7 @@
           "bytes": 1073,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39658-thumb.png",
-          "group": "Icon system — W"
+          "group": "Icon system"
         },
         {
           "id": "9323:39661",
@@ -18654,7 +18579,7 @@
           "bytes": 836,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39661-thumb.png",
-          "group": "Icon system — W"
+          "group": "Icon system"
         },
         {
           "id": "9323:39665",
@@ -18667,7 +18592,7 @@
           "bytes": 1985,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39665-thumb.png",
-          "group": "Icon system — W"
+          "group": "Icon system"
         },
         {
           "id": "9323:39668",
@@ -18680,7 +18605,7 @@
           "bytes": 1985,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39668-thumb.png",
-          "group": "Icon system — W"
+          "group": "Icon system"
         },
         {
           "id": "9323:39672",
@@ -18693,7 +18618,7 @@
           "bytes": 2453,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39672-thumb.png",
-          "group": "Icon system — W"
+          "group": "Icon system"
         },
         {
           "id": "9323:39675",
@@ -18706,7 +18631,7 @@
           "bytes": 1576,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39675-thumb.png",
-          "group": "Icon system — W"
+          "group": "Icon system"
         },
         {
           "id": "9323:39679",
@@ -18719,7 +18644,7 @@
           "bytes": 1941,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39679-thumb.png",
-          "group": "Icon system — W"
+          "group": "Icon system"
         },
         {
           "id": "9323:39681",
@@ -18732,7 +18657,7 @@
           "bytes": 1632,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39681-thumb.png",
-          "group": "Icon system — W"
+          "group": "Icon system"
         },
         {
           "id": "9323:39687",
@@ -18745,7 +18670,7 @@
           "bytes": 940,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39687-thumb.png",
-          "group": "Icon system — X"
+          "group": "Icon system"
         },
         {
           "id": "9323:39690",
@@ -18758,7 +18683,7 @@
           "bytes": 940,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39690-thumb.png",
-          "group": "Icon system — X"
+          "group": "Icon system"
         },
         {
           "id": "9323:39694",
@@ -18771,7 +18696,7 @@
           "bytes": 841,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39694-thumb.png",
-          "group": "Icon system — X"
+          "group": "Icon system"
         },
         {
           "id": "9323:39697",
@@ -18784,7 +18709,7 @@
           "bytes": 841,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39697-thumb.png",
-          "group": "Icon system — X"
+          "group": "Icon system"
         },
         {
           "id": "9323:39701",
@@ -18797,7 +18722,7 @@
           "bytes": 2782,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39701-thumb.png",
-          "group": "Icon system — X"
+          "group": "Icon system"
         },
         {
           "id": "9323:39704",
@@ -18810,7 +18735,7 @@
           "bytes": 2062,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39704-thumb.png",
-          "group": "Icon system — X"
+          "group": "Icon system"
         },
         {
           "id": "9323:39708",
@@ -18823,7 +18748,7 @@
           "bytes": 1104,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39708-thumb.png",
-          "group": "Icon system — X"
+          "group": "Icon system"
         },
         {
           "id": "9323:39711",
@@ -18836,7 +18761,7 @@
           "bytes": 1073,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39711-thumb.png",
-          "group": "Icon system — X"
+          "group": "Icon system"
         },
         {
           "id": "9323:39719",
@@ -18849,7 +18774,7 @@
           "bytes": 3257,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39719-thumb.png",
-          "group": "Icon system — Z"
+          "group": "Icon system"
         },
         {
           "id": "9323:39722",
@@ -18862,7 +18787,7 @@
           "bytes": 2560,
           "format": "png",
           "thumbnail": "gallery/icons/9323-39722-thumb.png",
-          "group": "Icon system — Z"
+          "group": "Icon system"
         },
         {
           "id": "20254:1999",
