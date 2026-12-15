@@ -216,7 +216,8 @@ export function renderMobileComponent(p,I,spec){
  const hasMultipleFamilies=spec.families.length>1;
  const {primary,extra}=pickDistinctExamples(codePreview.cases);
  const examplesBody=primary.map(c=>renderExampleBlock(c,spec,hasMultipleFamilies)).join('')+(extra.length?`<details class="more-examples"><summary>View ${extra.length} more variants</summary><div class="more-examples-list">${extra.map(c=>renderExampleBlock(c,spec,hasMultipleFamilies)).join('')}</div></details>`:'');
- const examplesSection=codePreview.cases.length>1?section('usage-examples','Examples',examplesBody):'';
+ const slugify=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ const examplesSection=spec.name==='Banner'&&hasMultipleFamilies?spec.families.map(f=>{const famCases=codePreview.cases.filter(c=>c.family===f.name);return famCases.length?section('banner-'+slugify(f.name),f.name,famCases.map(c=>renderExampleBlock(c,spec,false)).join('')):''}).join(''):(codePreview.cases.length>1?section('usage-examples','Examples',examplesBody):'');
 
  // 6. Props / API Reference
  const apiSection=renderSwiftUIApiReference(spec);
