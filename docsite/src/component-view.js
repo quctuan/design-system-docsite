@@ -146,6 +146,64 @@ function renderExampleBlock(c,spec,hasMultipleFamilies){
  </div>`;
 }
 
+// Banner family sections: design structure + one representative preview per type
+// (structure/description transcribed from the Figma Banner page annotations and variant anatomy).
+const BANNER_FAMILY_INFO={
+ 'Cross Sale Banner':{
+  description:'Banner ngang dẫn dắt khách hàng đến những sản phẩm liên quan — mua thêm data, nâng cấp gói, dùng gói VIP, roaming… Mỗi Type là một kịch bản cross-sale trên cùng một khung layout.',
+  repId:'11034:81239',
+  structure:[
+   ['Cross banner Icon','Slot “Cross banner Icon” đặt đầu banner — minh hoạ thay đổi theo Type (Buy more, VIP package, Roaming, Upgrade…)'],
+   ['Content','Khối text 14px/20px ở giữa: thông điệp chính của kịch bản, kèm mô tả quyền lợi khi cần'],
+   ['Action','Cụm nút “Xem ngay” (text 12px/16px) đặt ngay dưới nội dung'],
+   ['Nền & trang trí','Gradient theo Type, hoạ tiết trang trí bên phải; bo góc 20px, padding 12px, gap 12px']
+  ]},
+ 'Banner/ Feed news':{
+  description:'Banner nằm trong một bài đăng Feed/News: bài gồm header người đăng, tiêu đề chương trình, mô tả và một banner design ở giữa. Khối Banner design có 3 template (Template 01/02/03) dùng chung một cấu trúc slot.',
+  repId:'20281:12281',repName:'Mẫu bài đăng Feed/News',
+  structure:[
+   ['Header','Cụm Avatar + Tên Ami + Thời gian đăng bài — nằm trên cùng của bài Feed'],
+   ['Title','Tên chương trình — giới hạn tối đa 2 dòng'],
+   ['Description','Mô tả chương trình — giới hạn tối đa 2 dòng'],
+   ['Banner design','Khối banner ở giữa bài: nhãn “Nội dung tính năng” + nội dung phụ (Content phụ). Template 01, 02, 03 khác nhau ở màu nhãn và minh hoạ'],
+   ['Cụm Action đề xuất','Hàng action dưới banner (ví dụ “Xem chi tiết”, “Đặt vé ngay”) — bật/tắt tuỳ từng feed']
+  ]},
+ 'Banner/ Onboard gói cước':{
+  description:'Banner giới thiệu gói cước trong luồng onboard, gồm hai Type — Gói VIP và Gói GTGT — dùng chung một khung minh hoạ, chỉ đổi thông điệp quyền lợi.',
+  repId:'20288:9848',
+  structure:[
+   ['Minh hoạ','Khối hình gói cước phủ toàn bộ banner (ZStack), bo góc 16px'],
+   ['Badge','Chỉ Gói VIP: nhãn “Chỉ có ở gói VIP” kèm icon 20px — tạo yếu tố khan hiếm/độc quyền'],
+   ['Thông điệp quyền lợi','Text 16px/22px liệt kê quyền lợi — Gói VIP: “Chia sẻ Data, Truyền hình theo cá tính, Trò chuyện công nghệ cao”; Gói GTGT: “Liên lạc thông minh, giải trí mọi lúc, nhạc chờ theo gu”']
+  ]},
+ 'Banner/ Slider':{
+  description:'Slider banner quảng cáo và ưu đãi (template 1200×630px) hiển thị tại Home & Shop và Rewards. Cấu trúc gồm logo, heading, sub text và ảnh thay thế từ đối tác; màu nền theo mục đích banner (color rule).',
+  repId:'20309:18080',
+  structure:[
+   ['Logo','Logo VNPT đặt trên cùng; hiển thị kèm logo đối tác khi có (“Có logo đối tác”)'],
+   ['Heading','Độ dài tối đa 4 dòng'],
+   ['Sub text','Độ dài tối đa 1 dòng'],
+   ['Ảnh đối tác — Home & Shop','Replace ảnh từ đối tác, tỉ lệ 1:1 (khối ảnh bên phải banner)'],
+   ['Ảnh đối tác — Rewards','Replace ảnh từ đối tác, tỉ lệ 1200×630px (ảnh phủ toàn bộ banner)'],
+   ['Color rule — Formal','Dịch vụ, giới thiệu, hướng dẫn của VNPT — Type 01: xanh dương · Type 02: xanh lá'],
+   ['Color rule — Promotion','Ưu đãi, khuyến mại, quyền lợi — Type 01: vàng · Type 02: đỏ'],
+   ['Color rule — Partner','Random cho các đối tác khác — Type 01: tím · Type 02: hồng']
+  ]}
+};
+
+function renderBannerFamilySection(f,codePreview,spec,slugify){
+ const info=BANNER_FAMILY_INFO[f.name];
+ if(!info)return '';
+ const rep=codePreview.cases.find(c=>c.id===info.repId)||codePreview.cases.find(c=>c.family===f.name);
+ if(!rep)return '';
+ const repCase=info.repName?{...rep,name:info.repName}:rep;
+ const body=`<p class="banner-family-desc">${escape(info.description)}</p>`
+  +`<h3 class="banner-structure-title">Cấu trúc design</h3>`
+  +table(['Slot','Nội dung · Quy tắc'],info.structure.map(([slot,rule])=>[`<strong>${escape(slot)}</strong>`,escape(rule)]))
+  +renderExampleBlock(repCase,spec,false);
+ return section('banner-'+slugify(f.name),f.name,body);
+}
+
 export function renderMobileComponent(p,I,spec){
  const structName=`DS${pascalCase(spec.name)}`;
  const codePreview=I.codePreviews[spec.slug],defaultCase=codePreview.cases.find(c=>c.id===spec.defaultVariantId)||codePreview.cases[0];
@@ -217,7 +275,7 @@ export function renderMobileComponent(p,I,spec){
  const {primary,extra}=pickDistinctExamples(codePreview.cases);
  const examplesBody=primary.map(c=>renderExampleBlock(c,spec,hasMultipleFamilies)).join('')+(extra.length?`<details class="more-examples"><summary>View ${extra.length} more variants</summary><div class="more-examples-list">${extra.map(c=>renderExampleBlock(c,spec,hasMultipleFamilies)).join('')}</div></details>`:'');
  const slugify=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
- const bannerSections=spec.name==='Banner'&&hasMultipleFamilies?spec.families.map(f=>{const famCases=codePreview.cases.filter(c=>c.family===f.name);return famCases.length?section('banner-'+slugify(f.name),f.name,famCases.map(c=>renderExampleBlock(c,spec,false)).join('')):''}).join(''):(codePreview.cases.length>1?section('usage-examples','Examples',examplesBody):'');
+ const bannerSections=spec.name==='Banner'&&hasMultipleFamilies?spec.families.map(f=>renderBannerFamilySection(f,codePreview,spec,slugify)).join(''):'';
  const examplesSection=spec.name==='Banner'?'':(codePreview.cases.length>1?section('usage-examples','Examples',examplesBody):'');
 
  // 6. Props / API Reference

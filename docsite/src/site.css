@@ -107,6 +107,8 @@ input[type="search"]::-webkit-search-decoration,input[type="search"]::-webkit-se
 .more-examples{margin-top:28px;border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:var(--subtle)}
 .more-examples>summary{font:500 13px/20px var(--mono);color:var(--foreground)}
 .more-examples-list{margin-top:24px}
+.banner-structure-title{font-size:15px;font-weight:600;margin:28px 0 12px;letter-spacing:-.01em}
+.banner-family-desc{margin-top:0}
 table{font-variant-numeric:tabular-nums}
 
 /* Accessibility Figma Component Descriptions */
