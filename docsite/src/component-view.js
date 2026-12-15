@@ -161,6 +161,8 @@ const BANNER_FAMILY_INFO={
  'Banner/ Feed news':{
   description:'Banner nằm trong một bài đăng Feed/News: bài gồm header người đăng, tiêu đề chương trình, mô tả và một banner design ở giữa. Khối Banner design có 3 template (Template 01/02/03) dùng chung một cấu trúc slot.',
   repId:'20281:12281',repName:'Mẫu bài đăng Feed/News',
+  anatomyImage:'/source-previews/banner-feed-news-anatomy.png',
+  anatomyCaption:'Cấu trúc Feed/News, các variant Banner/Feed news và 3 template (Template 01 / 02 / 03) từ Figma.',
   structure:[
    ['Header','Cụm Avatar + Tên Ami + Thời gian đăng bài — nằm trên cùng của bài Feed'],
    ['Title','Tên chương trình — giới hạn tối đa 2 dòng'],
@@ -179,15 +181,17 @@ const BANNER_FAMILY_INFO={
  'Banner/ Slider':{
   description:'Slider banner quảng cáo và ưu đãi (template 1200×630px) hiển thị tại Home & Shop và Rewards. Cấu trúc gồm logo, heading, sub text và ảnh thay thế từ đối tác; màu nền theo mục đích banner (color rule).',
   repId:'20309:18080',
+  anatomyImage:'/source-previews/banner-promotional-anatomy.png',
+  anatomyCaption:'Cấu trúc Promotional Banner (Home & Shop · Rewards), 6 variant Banner/Slider và Color rule đã define trong Figma.',
   structure:[
    ['Logo','Logo VNPT đặt trên cùng; hiển thị kèm logo đối tác khi có (“Có logo đối tác”)'],
    ['Heading','Độ dài tối đa 4 dòng'],
    ['Sub text','Độ dài tối đa 1 dòng'],
    ['Ảnh đối tác — Home & Shop','Replace ảnh từ đối tác, tỉ lệ 1:1 (khối ảnh bên phải banner)'],
    ['Ảnh đối tác — Rewards','Replace ảnh từ đối tác, tỉ lệ 1200×630px (ảnh phủ toàn bộ banner)'],
-   ['Color rule — Formal','Dịch vụ, giới thiệu, hướng dẫn của VNPT — Type 01: xanh dương · Type 02: xanh lá'],
-   ['Color rule — Promotion','Ưu đãi, khuyến mại, quyền lợi — Type 01: vàng · Type 02: đỏ'],
-   ['Color rule — Partner','Random cho các đối tác khác — Type 01: tím · Type 02: hồng']
+   ['Color rule — Formal','Dịch vụ, giới thiệu, hướng dẫn của VNPT — <span class="swatch mini-swatch" style="--swatch:#9ec5fe"></span>Type 01: xanh dương · <span class="swatch mini-swatch" style="--swatch:#9ee6bf"></span>Type 02: xanh lá',true],
+   ['Color rule — Promotion','Ưu đãi, khuyến mại, quyền lợi — <span class="swatch mini-swatch" style="--swatch:#fcd177"></span>Type 01: vàng · <span class="swatch mini-swatch" style="--swatch:#f38a7c"></span>Type 02: đỏ',true],
+   ['Color rule — Partner','Random cho các đối tác khác — <span class="swatch mini-swatch" style="--swatch:#b5a4f7"></span>Type 01: tím · <span class="swatch mini-swatch" style="--swatch:#f9c3f5"></span>Type 02: hồng',true]
   ]}
 };
 
@@ -197,9 +201,13 @@ function renderBannerFamilySection(f,codePreview,spec,slugify){
  const rep=codePreview.cases.find(c=>c.id===info.repId)||codePreview.cases.find(c=>c.family===f.name);
  if(!rep)return '';
  const repCase=info.repName?{...rep,name:info.repName}:rep;
+ const anatomyFigure=info.anatomyImage
+  ?`<figure class="banner-anatomy-figure"><a href="${info.anatomyImage}" target="_blank" rel="noopener"><img src="${info.anatomyImage}" alt="${escape(info.anatomyCaption||f.name)}" loading="lazy"></a>${info.anatomyCaption?`<figcaption>${escape(info.anatomyCaption)}</figcaption>`:''}</figure>`
+  :'';
  const body=`<p class="banner-family-desc">${escape(info.description)}</p>`
   +`<h3 class="banner-structure-title">Cấu trúc design</h3>`
-  +table(['Slot','Nội dung · Quy tắc'],info.structure.map(([slot,rule])=>[`<strong>${escape(slot)}</strong>`,escape(rule)]))
+  +anatomyFigure
+  +table(['Slot','Nội dung · Quy tắc'],info.structure.map(([slot,rule,isHtml])=>[`<strong>${escape(slot)}</strong>`,isHtml?rule:escape(rule)]))
   +renderExampleBlock(repCase,spec,false);
  return section('banner-'+slugify(f.name),f.name,body);
 }

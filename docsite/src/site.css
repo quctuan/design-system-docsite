@@ -100,15 +100,22 @@ input[type="search"]::-webkit-search-decoration,input[type="search"]::-webkit-se
 .code-subtabs button{padding:5px 12px;border-radius:6px;font:500 12px/18px var(--mono);color:var(--muted)}
 .code-subtabs button[aria-selected="true"]{background:var(--background);color:var(--foreground);box-shadow:var(--shadow)}
 .swatch.mini-swatch{width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:middle}
-.example-item{margin-bottom:36px}
+.example-item{margin:28px 0 36px}
+.example-item:first-child,.doc-section>h2+.example-item{margin-top:0}
 .example-item:last-child{margin-bottom:0}
 .example-title{font-size:16px;font-weight:500;margin:0 0 12px;letter-spacing:-.01em}
 .example-preview-box .preview-panel{margin-top:12px}
 .more-examples{margin-top:28px;border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:var(--subtle)}
 .more-examples>summary{font:500 13px/20px var(--mono);color:var(--foreground)}
 .more-examples-list{margin-top:24px}
-.banner-structure-title{font-size:15px;font-weight:600;margin:28px 0 12px;letter-spacing:-.01em}
-.banner-family-desc{margin-top:0}
+.doc-section .table-wrap{margin:0 0 28px}
+.doc-section .table-wrap:last-child{margin-bottom:0}
+.banner-structure-title{font-size:15px;font-weight:600;margin:24px 0 12px;letter-spacing:-.01em}
+.banner-family-desc{margin:0 0 20px;line-height:1.65}
+.banner-anatomy-figure{margin:16px 0 24px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.banner-anatomy-figure>a{display:block;padding:16px;background:#fff}
+.banner-anatomy-figure img{display:block;width:100%;height:auto;border-radius:6px}
+.banner-anatomy-figure figcaption{padding:10px 14px;font-size:12px;line-height:1.5;color:var(--muted);border-top:1px solid var(--line);background:var(--subtle)}
 table{font-variant-numeric:tabular-nums}
 
 /* Accessibility Figma Component Descriptions */
