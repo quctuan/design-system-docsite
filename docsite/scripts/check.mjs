@@ -8,8 +8,8 @@ const tokens=JSON.parse(fs.readFileSync(path.join(base,'data/tokens.json')));
 const manifest=JSON.parse(fs.readFileSync(path.join(base,'build-manifest.json')));
 assert.equal(tokens.length,506);assert.equal(new Set(tokens.map(t=>t.figmaVariableId)).size,420);
 assert.equal(new Set(tokens.map(tokenVar)).size,420,'CSS names must retain separate identities');
-assert.equal(manifest.textNodeReferences,6297);assert.equal(manifest.components,2126);
-assert.equal(inventory.pages.length,60);
+assert.equal(manifest.textNodeReferences,6302);assert.equal(manifest.components,2128);
+assert.equal(inventory.pages.length,61);
 const errors=[];let pages=0;
 function exists(url){const p=path.join(base,url.split(/[?#]/)[0]);return fs.existsSync(p)||fs.existsSync(p+'.html')||url==='/'}
 for(const r of manifest.routes){
@@ -28,7 +28,7 @@ for(const f of fs.readdirSync(path.join(base,'assets'))){assert(fs.statSync(path
 for(const file of fs.readdirSync(path.join(base,'code'))){const code=fs.readFileSync(path.join(base,'code',file),'utf8');assert(!code.includes('https://www.figma.com/api/mcp/asset/'),'No temporary asset URLs');for(const [,url] of code.matchAll(/["'](\/assets\/[^"']+)["']/g))assert(exists(url),'Missing prototype asset '+url)}
 assert.deepEqual(errors,[],'Local page/asset links must resolve');
 const componentIndex=JSON.parse(fs.readFileSync(path.join(base,'data/component-index.json')));
-assert.equal(componentIndex.length,40);
+assert.equal(componentIndex.length,41);
 const variableRecords=new Map([...inventory.figmaVariables,...inventory.externalReferences.variables.map(r=>r.record),...inventory.externalReferences.aliasTargetVariables.map(r=>r.record)].filter(Boolean).map(v=>[v.id,v]));
 let normalizedVariants=0,exactRootBindings=0;
 for(const entry of componentIndex){
@@ -59,7 +59,7 @@ for(const entry of componentIndex){
  assert(spec.preview.url.startsWith('/prototype-previews/'),'No screenshot selection backgrounds');
  for(const file of assetManifest.files)assert(exists(file.url),'Component asset reference');
 }
-assert.equal(normalizedVariants,590);
+assert.equal(normalizedVariants,592);
 const alertSpec=JSON.parse(fs.readFileSync(path.join(base,'data/components/alert.json'))),neutral=alertSpec.variants.find(v=>v.id==='4:3780');
 assert.equal(neutral.rootFields.find(r=>r.property==='layoutSizingVertical').value,'HUG');
 assert.equal(neutral.bindings.find(b=>b.property==='itemSpacing').token.modes[0].value,12);
@@ -70,7 +70,7 @@ assert.deepEqual(fs.readFileSync(path.join(base,'brand/vnpt-app-icon.png')),logo
 assert.deepEqual(fs.readFileSync(path.join(base,'favicon.png')),logo,'Use exact supplied favicon');
 const gallery=JSON.parse(fs.readFileSync(path.join(base,'data/asset-gallery.json')));
 const coverage=JSON.parse(fs.readFileSync(path.join(base,'data/preview-coverage.json')));
-assert.equal(coverage.components,40);assert.equal(coverage.cases,590);assert.deepEqual(coverage.issues,[]);assert.deepEqual(coverage.unknownUtilities,[]);
+assert.equal(coverage.components,41);assert.equal(coverage.cases,592);assert.deepEqual(coverage.issues,[]);assert.deepEqual(coverage.unknownUtilities,[]);
 for(const entry of componentIndex){
  const spec=JSON.parse(fs.readFileSync(path.join(base,entry.spec))),preview=JSON.parse(fs.readFileSync(path.join(base,`data/previews/${spec.slug}.json`)));
  assert.deepEqual(preview.cases.map(c=>c.id),spec.variants.map(v=>v.id));
@@ -86,5 +86,5 @@ for(const page of gallery.pages){
  for(const image of page.items){assert(exists('/'+image.path)&&exists('/'+image.thumbnail),'Gallery image and thumbnail');assert(image.pixelWidth>0&&image.pixelHeight>0&&image.masterScale>0);galleryImages++;}
 }
 assert.equal(galleryImages,1382,'All gallery assets exported');
-const result={pagesChecked:pages,sourcePages:60,tokens:420,values:506,textNodeReferences:6297,components:2126,componentDocs:40,normalizedVariants,codePreviews:coverage.cases,exactRootBindings,assets:manifest.localAssets,galleryImages,brokenInternalLinks:errors.length};
+const result={pagesChecked:pages,sourcePages:61,tokens:420,values:506,textNodeReferences:6302,components:2128,componentDocs:41,normalizedVariants,codePreviews:coverage.cases,exactRootBindings,assets:manifest.localAssets,galleryImages,brokenInternalLinks:errors.length};
 fs.writeFileSync(path.join(base,'qa.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));

@@ -86,6 +86,9 @@ const fallbackFigmaDescriptions={
  'Mini App':[
   'Hệ thống thành phần giao diện dành cho Mini App trên My VNPT:\nQuản lý quyền truy cập (Danh bạ, Tin nhắn SMS, Thư viện ảnh, Vị trí, Bluetooth, Thông báo, Camera)\nThanh điều hướng và Menu tùy chọn Mini App\nHướng dẫn tạo lối tắt Thêm vào màn hình chính thiết bị\nĐánh giá chất lượng dịch vụ Mini App'
  ],
+ 'Select subscription':[
+  'Thẻ chọn thuê bao:\n1. Chọn nhóm (chỉ hiện nhóm do user tạo - user là chủ nhóm & được phân quyền)\n2. Chọn thành viên\n3. Chọn thuê bao của thành viên\n\nMặc định chọn: Nhóm số 1 (trong danh sách nhóm) / User login / Thuê bao login'
+ ],
  'Support - Native':[
   'Button Support trên Nav bar của native:\nKết nối nhanh Trung tâm hỗ trợ và Tạo yêu cầu hỗ trợ\nGọi trực tiếp Hotline Di động (1800 1091) và Hotline Internet/MyTV/Landline (1800 1166)'
  ]

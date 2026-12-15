@@ -135,4 +135,4 @@ fs.rmSync(previousOutput,{recursive:true,force:true});
 if(fs.existsSync(finalOutput))fs.renameSync(finalOutput,previousOutput);
 fs.renameSync(out,finalOutput);
 fs.rmSync(previousOutput,{recursive:true,force:true});
-console.log(`Built ${docs.length} documentation routes, 60 source pages, 506 token values, 2126 component records.`);
+console.log(`Built ${docs.length} documentation routes, 61 source pages, 506 token values, 2128 component records.`);

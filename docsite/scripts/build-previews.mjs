@@ -64,6 +64,7 @@ function semantics(dom,p,v){
  const btn=n=>{n.tagName=n.nodeName='button';set(n,'type','button');set(n,'aria-label',txt(n).trim()||p.displayName);if(disabled)set(n,'disabled','');set(n,'style',(attrs(n).style||'')+';cursor:pointer;font:inherit');};
  if(p.displayName==='Buttons'||p.displayName==='Circular Button')btn(root);
  if(p.displayName==='Toggle'){btn(root);set(root,'role','switch');set(root,'aria-checked',String((props.Active??props.Type)==='On'));}
+ if(p.displayName==='Select subscription'){btn(root);set(root,'aria-label','Select subscription');set(root,'aria-haspopup','listbox');}
  if(p.displayName==='Checkbox & Radio Option'){
   btn(root);set(root,'role',/radio/i.test(v.family)?'radio':'checkbox');set(root,'aria-checked',props.Indeterminate==='On'?'mixed':String(Object.values(props).some(x=>/^Active/.test(x))));
  }
